@@ -1,0 +1,105 @@
+[
+  {
+    "id": "orders",
+    "title": "My Orders",
+    "icon": "📦",
+    "type": "page",
+    "link": "orders.html"
+  },
+  {
+    "id": "cart",
+    "title": "Cart",
+    "icon": "🛒",
+    "type": "page",
+    "link": "cart.html"
+  },
+  {
+    "id": "wishlist",
+    "title": "Wishlist",
+    "icon": "❤️",
+    "type": "page",
+    "link": "wishlist.html"
+  },
+  {
+    "id": "address",
+    "title": "Saved Addresses",
+    "icon": "🏠",
+    "type": "page",
+    "link": "address.html"
+  },
+  {
+    "id": "payment",
+    "title": "Payment Methods",
+    "icon": "💳",
+    "type": "page",
+    "link": "payment.html"
+  },
+  {
+    "id": "systemTheme",
+    "title": "Use System Theme",
+    "icon": "🖥️",
+    "type": "toggle"
+  },
+  {
+    "id": "darkMode",
+    "title": "Dark Mode",
+    "icon": "🌙",
+    "type": "toggle"
+  },
+  {
+    "id": "notifications",
+    "title": "Notifications",
+    "icon": "🔔",
+    "type": "page",
+    "link": "notifications.html"
+  },
+  {
+    "id": "security",
+    "title": "Security",
+    "icon": "🔒",
+    "type": "page",
+    "link": "security.html"
+  },
+  {
+    "id": "language",
+    "title": "Language",
+    "icon": "🌐",
+    "type": "page",
+    "link": "language.html"
+  },
+  {
+    "id": "privacy",
+    "title": "Privacy Policy",
+    "icon": "🛡️",
+    "type": "page",
+    "link": "privacy.html"
+  },
+  {
+    "id": "terms",
+    "title": "Terms & Conditions",
+    "icon": "📄",
+    "type": "page",
+    "link": "terms.html"
+  },
+  {
+    "id": "about",
+    "title": "About SwiftKart",
+    "icon": "ℹ️",
+    "type": "page",
+    "link": "about.html"
+  },
+  {
+    "id": "support",
+    "title": "Help & Support",
+    "icon": "❓",
+    "type": "page",
+    "link": "support.html"
+  },
+  {
+    "id": "contact",
+    "title": "Contact Us",
+    "icon": "☎️",
+    "type": "page",
+    "link": "contact.html"
+  }
+]

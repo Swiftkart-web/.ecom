@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftKart Dashboard</title>
+     <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+ <link rel="stylesheet" href="global.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="mobile">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <div class="sk">
+                SK
+            </div>
+
+            <h2>SwiftKart</h2>
+
+        </div>
+
+        <div class="header-right">
+
+            <button class="icon-btn">
+              <a href="Notification.html">
+                <i class="fas fa-bell"></i>
+                </a>
+            </button>
+
+            <button class="icon-btn">
+        <a href="profile.html">
+       <!-- Solid user circle -->
+        <i class="fa-solid fa-circle-user"></i></a>
+            </button>
+            <button class="icon-btn">
+              <a href="app.html">
+              <i class="fa-solid fa-grip"></i>
+            </a>
+            </button>
+        </div>
+
+    </header>
+
+    <!-- ================= GREETING ================= -->
+
+    <div class="welcome">
+
+        <h3>Hello User 👋</h3>
+
+        <p>Discover today's best deals.</p>
+
+    </div>
+
+    <!-- ================= SEARCH ================= -->
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products..."
+            autocomplete="off"
+        >
+
+        <button id="searchBtn">
+        <i class="fas fa-search">
+           
+         </i>
+        </button>
+        <button class="ai">
+        
+          <i class="fa-solid fa-comments"
+          href="ai.html">
+          </i>
+        
+        </button>
+
+    </div>
+    <!-- ================= BANNER ================= -->
+
+    <section class="hero">
+        <img src="Images/BannerSK.png" alt="">
+
+    </section>
+
+    <!-- ================= FLASH DEAL ================= -->
+
+    <section class="section">
+
+        <div class="title-row">
+
+            <h2>
+                🔥 Flash Deals
+            </h2>
+
+            <a href="#">
+                View All
+            </a>
+
+        </div>
+
+        <div
+            class="horizontal-products"
+            id="flashDeals"
+        >
+
+        </div>
+
+    </section>
+
+    <!-- ================= NEW ARRIVAL ================= -->
+
+    <section class="section">
+
+        <div class="title-row">
+
+            <h2>
+                🛒 New Arrivals
+            </h2>
+
+            <a href="#">
+                View All
+            </a>
+
+        </div>
+
+        <div
+            class="product-grid"
+            id="newArrivals"
+        >
+
+        </div>
+
+    </section>
+
+    <!-- ================= TRENDING ================= -->
+
+    <section class="section">
+
+        <div class="title-row">
+
+            <h2>
+                ⭐ Trending Products
+            </h2>
+
+            <a href="#">
+                View All
+            </a>
+
+        </div>
+
+        <div
+            class="product-grid"
+            id="trendingProducts"
+        >
+
+        </div>
+
+    </section>
+
+    <!-- ================= RECOMMENDED ================= -->
+
+    <section class="section">
+
+        <div class="title-row">
+
+            <h2>
+                ❤️ Recommended For You
+            </h2>
+
+            <a href="#">
+                View All
+            </a>
+
+        </div>
+
+        <div
+            class="product-grid"
+            id="recommendedProducts"
+        >
+
+        </div>
+
+    </section>
+
+    <!-- ================= POPULAR STORE ================= -->
+
+    <section class="section">
+
+        <div class="title-row">
+
+            <h2>
+                🏪 Popular Stores
+            </h2>
+
+        </div>
+
+        <div class="stores">
+
+            <div class="store-card">
+
+                <img
+                    src="images/store1.png"
+                    alt=""
+                >
+
+                <div>
+
+                    <h3>
+                        TERON AND SONS MARKET
+                    </h3>
+
+                    <p>
+
+                        Grocery • Fresh Vegetables • Snacks
+
+                    </p>
+
+                    <button>
+
+                        Visit Store
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="store-card">
+
+                <img
+                    src="images/store2.png"
+                    alt=""
+                >
+
+                <div>
+
+                    <h3>
+
+                        SWIFT FRESH
+
+                    </h3>
+
+                    <p>
+
+                        Fruits • Milk • Bakery
+
+                    </p>
+
+                    <button>
+
+                        Visit Store
+
+                    </button>
+
+                </div>
+              
+            </div>
+       <div class="add">
+                  
+                </div>
+        </div>
+
+    </section>
+
+</div>
+<!-- ================= FOOTER ================= -->
+
+<nav class="bottom">
+
+    <a href="dashboard.html" class="tab active">
+        <span><i class="fa-solid fa-house"></i></span>
+        Home
+    </a>
+
+    <a href="store.html" class="tab">
+        <span><i class="fa-solid fa-store"></i></span>
+        Store
+    </a>
+
+    <a href="category.html" class="tab">
+        <span><i class="fa-solid fa-cubes"></i></span>
+        Categories
+    </a>
+
+    <a href="cart.html" class="tab">
+        <span><i class="fa-solid fa-cart-shopping"></i></span>
+        Cart
+    </a>
+
+    <a href="Setting.html" class="tab">
+        <span><i class="fa-solid fa-gear"></i></span>
+        Settings
+    </a>
+
+</nav>
+<script type="module" src="Js/global-settings.js"></script>
+<script type="module" src="Js/dashboard.js"></script>
+
+</body>
+</html>

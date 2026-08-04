@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftKart - Product</title>
+
+    <link rel="stylesheet" href="Item.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+     <link rel="stylesheet" href="global.css">
+</head>
+<body>
+
+<!-- Header -->
+
+<header>
+
+    <button class="back-btn" onclick="history.back()">
+        <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <h2>Product Details</h2>
+
+    <div class="header-icons">
+        <i class="fa-regular fa-heart" id="wishlistBtn"></i>
+        <i class="fa-solid fa-share-nodes" id="shareBtn"></i>
+    </div>
+
+</header>
+
+<!-- Product -->
+
+<section class="product-container">
+
+    <!-- Images -->
+
+<div class="image-section">
+
+    <div class="slider">
+
+        <div id="sliderTrack" class="slider-track">
+            <!-- Images will be added from JSON -->
+        </div>
+
+    </div>
+
+    <div id="dots" class="dots">
+        <!-- Dots will be added from JS -->
+    </div>
+
+</div>
+    <!-- Details -->
+
+    <div class="details">
+
+        <p class="category" id="category"></p>
+
+        <h1 id="name"></h1>
+
+        <p class="brand">
+            Brand :
+            <span id="brand"></span>
+        </p>
+
+        <div class="rating">
+
+            <span id="rating"></span>
+
+            <i class="fa-solid fa-star"></i>
+
+        </div>
+
+        <div class="price-box">
+
+            <span class="price" id="price"></span>
+
+            <span class="mrp" id="mrp"></span>
+
+        </div>
+
+        <div class="offer" id="offer"></div>
+
+        <div class="stock" id="stock"></div>
+
+        <p class="description" id="description"></p>
+
+    </div>
+
+</section>
+
+<!-- Highlights -->
+
+<section class="card">
+
+    <h3>Highlights</h3>
+
+    <ul id="highlights"></ul>
+
+</section>
+
+<!-- Specifications -->
+
+<section class="card">
+
+    <h3>Specifications</h3>
+
+    <table id="specifications"></table>
+
+</section>
+
+<!-- Reviews -->
+
+<section class="card">
+
+    <h3>Customer Reviews</h3>
+
+    <div id="reviews"></div>
+
+</section>
+<section class="card">
+
+    <h3>Related Products</h3>
+
+    <div id="relatedProducts" class="related-products">
+
+    </div>
+
+</section>
+<!-- Buttons -->
+
+<div class="bottom-bar">
+
+    <button id="cartBtn">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        Add to Cart
+
+    </button>
+
+    <button id="buyBtn">
+
+        <i class="fa-solid fa-bolt"></i>
+
+        Buy Now
+
+    </button>
+
+</div>
+
+<!-- Loading -->
+
+<div id="loader">
+
+    <div class="spinner"></div>
+
+</div>
+
+<script src="Js/Item.js"></script>
+<script type="module" src="Js/global-settings.js"></script>
+</body>
+</html>

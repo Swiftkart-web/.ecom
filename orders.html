@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="SwiftKart order confirmation"
+    >
+
+    <title>Order Confirmation | SwiftKart</title>
+
+    <link rel="stylesheet" href="order.css">
+ <link rel="stylesheet" href="global.css">
+    <!-- EmailJS -->
+
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         ORDER PAGE
+    ========================================== -->
+
+    <main class="order-container">
+
+        <img
+            src="Images/logo.jpg"
+            alt="SwiftKart Logo"
+            class="logo"
+        >
+
+        <h1>Complete Your Order</h1>
+
+        <p>
+            Your order is ready to be placed.
+        </p>
+
+        <button
+            id="placeOrderBtn"
+            type="button"
+        >
+            🛒 Place Order
+        </button>
+
+        <button
+            id="backBtn"
+            type="button"
+        >
+            ← Back to Checkout
+        </button>
+
+    </main>
+
+
+    <!-- =========================================
+         PROCESSING SCREEN
+    ========================================== -->
+
+    <section
+        id="processingScreen"
+        aria-hidden="true"
+    >
+
+        <div class="loader"></div>
+
+        <h2>Processing Your Order...</h2>
+
+        <p id="processingMessage">
+            Please wait...
+        </p>
+
+    </section>
+
+
+    <!-- =========================================
+         SUCCESS SCREEN
+    ========================================== -->
+
+    <section
+        id="successScreen"
+        aria-hidden="true"
+    >
+
+        <div class="circle">
+
+            <div class="checkmark">
+                ✓
+            </div>
+
+        </div>
+
+        <h1>Order Confirmed!</h1>
+
+        <p id="successMessage">
+            Your order has been confirmed.
+        </p>
+
+        <div class="order-id-box">
+
+            <span>Order ID</span>
+
+            <strong id="successOrderId">
+                —
+            </strong>
+
+        </div>
+
+        <p class="email-message">
+            Your order confirmation is being processed.
+        </p>
+
+    </section>
+
+
+    <!-- =========================================
+         SUCCESS VIDEO
+    ========================================== -->
+
+    <section
+        id="videoScreen"
+        aria-hidden="true"
+    >
+
+        <video
+            id="successVideo"
+            playsinline
+            muted
+            preload="auto"
+        >
+
+            <source
+                src="Video/OrderPlaced.mp4"
+                type="video/mp4"
+            >
+
+            Your browser does not support HTML5 video.
+
+        </video>
+
+        <button
+            id="skipBtn"
+            type="button"
+        >
+            Skip
+        </button>
+
+    </section>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script
+        type="module"
+        src="Js/Order.js"
+    ></script>
+<script
+    src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="module" src="Js/global-settings.js"></script>
+</body>
+
+</html>

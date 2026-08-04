@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="SwiftKart Notifications"
+    >
+
+    <title>Notifications | SwiftKart</title>
+
+    <link
+        rel="stylesheet"
+        href="notification.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ==============================
+         HEADER
+    =============================== -->
+
+    <header class="notification-header">
+
+        <button
+            class="back-btn"
+            onclick="history.back()"
+            aria-label="Go back"
+        >
+            ←
+        </button>
+
+
+        <div class="header-title">
+
+            <h1>Notifications</h1>
+
+            <span id="unreadCount">
+                0 unread
+            </span>
+
+        </div>
+
+
+        <button
+            id="markAllBtn"
+            class="mark-all-btn"
+            aria-label="Mark all as read"
+        >
+            ✓
+        </button>
+
+    </header>
+
+
+
+    <!-- ==============================
+         ACTION BAR
+    =============================== -->
+
+    <section class="notification-actions">
+
+        <button
+            id="markAllTextBtn"
+            class="action-btn"
+        >
+            Mark all as read
+        </button>
+
+
+        <button
+            id="clearAllBtn"
+            class="action-btn danger"
+        >
+            Clear all
+        </button>
+
+    </section>
+
+
+
+    <!-- ==============================
+         NOTIFICATION LIST
+    =============================== -->
+
+    <main id="notificationList">
+
+        <div
+            id="loading"
+            class="loading"
+        >
+            Loading notifications...
+        </div>
+
+    </main>
+
+
+
+    <!-- ==============================
+         EMPTY STATE
+    =============================== -->
+
+    <div
+        id="emptyState"
+        class="empty-state hidden"
+    >
+
+        <div class="empty-icon">
+            🔔
+        </div>
+
+
+        <h2>
+            No notifications
+        </h2>
+
+
+        <p>
+            You're all caught up!
+        </p>
+
+    </div>
+
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    =============================== -->
+
+    <script
+        type="module"
+        src="Js/notification.js"
+    ></script>
+
+
+</body>
+
+</html>

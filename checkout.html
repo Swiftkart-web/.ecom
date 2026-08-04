@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Complete your SwiftKart order securely.">
+
+    <title>Checkout | SwiftKart</title>
+ <link rel="stylesheet" href="global.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Checkout CSS -->
+    <link rel="stylesheet"
+          href="checkout.css">
+
+</head>
+
+<body>
+
+<!-- =====================================================
+HEADER
+===================================================== -->
+
+<header class="checkout-header">
+
+    <button class="back-btn"
+            onclick="goBackToCart()"
+            aria-label="Back to cart">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+    </button>
+
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            SK
+        </div>
+
+        <span>SwiftKart</span>
+
+    </div>
+
+
+    <div class="secure-badge">
+
+        <i class="fa-solid fa-lock"></i>
+
+        <span>Secure</span>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+CHECKOUT PROGRESS
+===================================================== -->
+
+<section class="checkout-progress">
+
+    <div class="progress-step active">
+
+        <div class="step-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+
+        <span>Cart</span>
+
+    </div>
+
+
+    <div class="progress-line active"></div>
+
+
+    <div class="progress-step active">
+
+        <div class="step-icon">
+            <i class="fa-solid fa-location-dot"></i>
+        </div>
+
+        <span>Details</span>
+
+    </div>
+
+
+    <div class="progress-line"></div>
+
+
+    <div class="progress-step">
+
+        <div class="step-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <span>Done</span>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+MAIN
+===================================================== -->
+
+<main class="checkout-container">
+
+    <div id="emptyCheckout"
+         class="empty-checkout">
+
+        <div class="empty-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+
+        <h2>Your checkout is empty</h2>
+
+        <p>
+            Add products to your cart before proceeding to checkout.
+        </p>
+
+        <button onclick="goToStore()"
+                class="primary-btn">
+
+            <i class="fa-solid fa-store"></i>
+
+            Continue Shopping
+
+        </button>
+
+    </div>
+
+
+    <div id="checkoutContent"
+         class="checkout-grid">
+
+
+        <!-- =================================================
+        LEFT SIDE
+        ================================================= -->
+
+        <section class="checkout-left">
+
+
+            <!-- DELIVERY ADDRESS -->
+
+            <div class="checkout-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <span class="section-number">
+                            1
+                        </span>
+
+                        <div>
+
+                            <h2>Delivery Address</h2>
+
+                            <p>
+                                Where should we deliver your order?
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <form id="addressForm"
+                      novalidate>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="fullName">
+                                Full Name
+                            </label>
+
+                            <div class="input-wrap">
+
+                                <i class="fa-regular fa-user"></i>
+
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    required>
+
+                            </div>
+
+                            <small class="error"
+                                   id="fullNameError"></small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Mobile Number
+                            </label>
+
+                            <div class="input-wrap">
+
+                                <i class="fa-solid fa-phone"></i>
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    placeholder="10-digit mobile number"
+                                    maxlength="10"
+                                    inputmode="numeric"
+                                    autocomplete="tel"
+                                    required>
+
+                            </div>
+
+                            <small class="error"
+                                   id="phoneError"></small>
+
+                        </div>
+
+                    </div>
+
+<div class="form-group">
+
+    <label for="email">
+        Email Address
+    </label>
+
+    <div class="input-wrap">
+
+        <i class="fa-regular fa-envelope"></i>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required>
+
+    </div>
+
+    <small
+        class="error"
+        id="emailError">
+    </small>
+
+</div>
+                    <div class="form-group">
+
+                        <label for="address">
+                            Address
+                        </label>
+
+                        <div class="input-wrap textarea-wrap">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <textarea
+                                id="address"
+                                placeholder="House no., street, area"
+                                rows="3"
+                                required></textarea>
+
+                        </div>
+
+                        <small class="error"
+                               id="addressError"></small>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="city">
+                                City
+                            </label>
+
+                            <div class="input-wrap">
+
+                                <i class="fa-solid fa-city"></i>
+
+                                <input
+                                    type="text"
+                                    id="city"
+                                    placeholder="City"
+                                    required>
+
+                            </div>
+
+                            <small class="error"
+                                   id="cityError"></small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="state">
+                                State
+                            </label>
+
+                            <div class="input-wrap">
+
+                                <i class="fa-solid fa-map"></i>
+
+                                <input
+                                    type="text"
+                                    id="state"
+                                    placeholder="State"
+                                    required>
+
+                            </div>
+
+                            <small class="error"
+                                   id="stateError"></small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="pincode">
+                                PIN Code
+                            </label>
+
+                            <div class="input-wrap">
+
+                                <i class="fa-solid fa-location-crosshairs"></i>
+
+                                <input
+                                    type="text"
+                                    id="pincode"
+                                    placeholder="6-digit PIN"
+                                    maxlength="6"
+                                    inputmode="numeric"
+                                    required>
+
+                            </div>
+
+                            <small class="error"
+                                   id="pincodeError"></small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="landmark">
+                                Landmark
+                                <span>(Optional)</span>
+                            </label>
+
+                            <div class="input-wrap">
+
+                                <i class="fa-solid fa-map-pin"></i>
+
+                                <input
+                                    type="text"
+                                    id="landmark"
+                                    placeholder="Nearby landmark">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="address-type">
+
+                        <label>
+                            Address Type
+                        </label>
+
+
+                        <div class="address-options">
+
+                            <label class="address-option">
+
+                                <input
+                                    type="radio"
+                                    name="addressType"
+                                    value="Home"
+                                    checked>
+
+                                <span>
+                                    <i class="fa-solid fa-house"></i>
+                                    Home
+                                </span>
+
+                            </label>
+
+
+                            <label class="address-option">
+
+                                <input
+                                    type="radio"
+                                    name="addressType"
+                                    value="Work">
+
+                                <span>
+                                    <i class="fa-solid fa-briefcase"></i>
+                                    Work
+                                </span>
+
+                            </label>
+
+
+                            <label class="address-option">
+
+                                <input
+                                    type="radio"
+                                    name="addressType"
+                                    value="Other">
+
+                                <span>
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    Other
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- PAYMENT -->
+
+            <div class="checkout-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <span class="section-number">
+                            2
+                        </span>
+
+                        <div>
+
+                            <h2>Payment Method</h2>
+
+                            <p>
+                                Choose how you want to pay.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="payment-methods">
+
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="cod"
+                            checked>
+
+                        <div class="payment-icon cod">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                        </div>
+
+                        <div class="payment-info">
+
+                            <strong>
+                                Cash on Delivery
+                            </strong>
+
+                            <span>
+                                Pay when your order arrives
+                            </span>
+
+                        </div>
+
+                        <i class="fa-solid fa-circle-check selected-icon"></i>
+
+                    </label>
+
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="upi">
+
+                        <div class="payment-icon upi">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+
+                        <div class="payment-info">
+
+                            <strong>
+                                UPI
+                            </strong>
+
+                            <span>
+                                Google Pay, PhonePe, Paytm etc.
+                            </span>
+
+                        </div>
+
+                        <i class="fa-solid fa-circle-check selected-icon"></i>
+
+                    </label>
+
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="card">
+
+                        <div class="payment-icon card">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+
+                        <div class="payment-info">
+
+                            <strong>
+                                Credit / Debit Card
+                            </strong>
+
+                            <span>
+                                Pay securely using your card
+                            </span>
+
+                        </div>
+
+                        <i class="fa-solid fa-circle-check selected-icon"></i>
+
+                    </label>
+
+                </div>
+
+
+                <div class="payment-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Your payment information is handled securely.
+
+                </div>
+
+            </div>
+
+
+            <!-- ORDER NOTE -->
+
+            <div class="checkout-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <span class="section-number">
+                            3
+                        </span>
+
+                        <div>
+
+                            <h2>Order Note</h2>
+
+                            <p>
+                                Anything you want the seller to know?
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <textarea
+                    id="orderNote"
+                    class="order-note"
+                    rows="4"
+                    maxlength="300"
+                    placeholder="Example: Please deliver after 5 PM..."></textarea>
+
+                <div class="note-count">
+
+                    <span id="noteCount">0</span>/300
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+        RIGHT SIDE
+        ================================================= -->
+
+        <aside class="checkout-right">
+
+
+            <!-- ORDER ITEMS -->
+
+            <div class="checkout-card">
+
+                <div class="summary-title">
+
+                    <h2>
+                        Order Summary
+                    </h2>
+
+                    <span id="summaryItemCount">
+                        0 items
+                    </span>
+
+                </div>
+
+
+                <div id="checkoutItems"
+                     class="checkout-items">
+                </div>
+
+            </div>
+
+
+            <!-- PRICE SUMMARY -->
+
+            <div class="checkout-card price-card">
+
+                <h3>
+                    Price Details
+                </h3>
+
+
+                <div class="price-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <strong id="checkoutSubtotal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="price-row discount-row">
+
+                    <span>
+                        Discount
+                    </span>
+
+                    <strong id="checkoutDiscount">
+                        - ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="price-row">
+
+                    <span>
+                        Delivery
+                    </span>
+
+                    <strong id="checkoutDelivery">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div id="couponDisplay"
+                     class="coupon-display">
+
+                    <i class="fa-solid fa-tag"></i>
+
+                    <span id="couponText"></span>
+
+                </div>
+
+
+                <div class="price-divider"></div>
+
+
+                <div class="total-row">
+
+                    <span>
+                        Total Amount
+                    </span>
+
+                    <strong id="checkoutTotal">
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <button
+                    id="placeOrderBtn"
+                    class="place-order-btn"
+                    type="button"
+                    onclick="placeOrder()">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <span>
+                        Place Order
+                    </span>
+
+                </button>
+
+
+                <p class="secure-text">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Safe & secure checkout
+
+                </p>
+
+            </div>
+
+
+            <!-- BENEFITS -->
+
+            <div class="checkout-benefits">
+
+                <div>
+
+                    <i class="fa-solid fa-truck-fast"></i>
+
+                    <span>
+                        Fast Delivery
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <i class="fa-solid fa-rotate-left"></i>
+
+                    <span>
+                        Easy Returns
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <i class="fa-solid fa-headset"></i>
+
+                    <span>
+                        Customer Support
+                    </span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+SUCCESS MODAL
+===================================================== -->
+
+<div id="successModal"
+     class="modal-overlay">
+
+    <div class="success-modal">
+
+        <div class="success-icon">
+
+            <i class="fa-solid fa-check"></i>
+
+        </div>
+
+        <h2>
+            Order Placed!
+        </h2>
+
+        <p>
+            Your SwiftKart order has been placed successfully.
+        </p>
+
+        <div class="order-id-box">
+
+            <span>
+                Order ID
+            </span>
+
+            <strong id="generatedOrderId">
+                SKOR0000000001
+            </strong>
+
+        </div>
+<a href="orders.html">
+        <button
+            class="primary-btn"
+            onclick="continueAfterOrder(order.html)">
+      
+            Continue
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+</a>
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+TOAST
+===================================================== -->
+
+<div id="toast"
+     class="toast">
+
+</div>
+
+
+<!-- =====================================================
+JAVASCRIPT
+===================================================== -->
+
+<script type="module" src="Js/checkout.js"></script>
+<script type="module" src="Js/global-settings.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="SwiftKart Store - Shop products, groceries, electronics, fashion and more."
+    >
+
+    <title>SwiftKart Store</title>
+ <link rel="stylesheet" href="global.css">
+
+    <!-- =====================================================
+         CSS
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="store.css"
+    >
+
+
+    <!-- =====================================================
+         GOOGLE FONT
+    ====================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =====================================================
+         FONT AWESOME
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="header">
+<a href="dashboard.html">
+    <button
+        class="back-btn"
+        id="backBtn"
+        type="button"
+        aria-label="Go back"
+        
+    >
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+    </button>
+</a>
+
+    <h2>SwiftKart Store</h2>
+
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+    >
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+</header>
+
+
+
+<!-- =========================================================
+     SIDE MENU OVERLAY
+========================================================= -->
+
+<div
+    class="overlay"
+    id="overlay"
+    aria-hidden="true"
+></div>
+
+
+
+<!-- =========================================================
+     SIDE MENU
+========================================================= -->
+
+<nav
+    class="side-menu"
+    id="sideMenu"
+    aria-hidden="true"
+>
+
+    <div class="menu-top">
+
+        <h2>SwiftKart</h2>
+
+
+        <button
+            id="closeMenu"
+            type="button"
+            aria-label="Close menu"
+        >
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+
+    <a href="cart.html">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        <span>Cart</span>
+
+        <span
+            class="cart-count"
+            id="menuCartCount"
+        >
+            0
+        </span>
+
+    </a>
+
+
+    <a href="Order-history.html">
+
+        <i class="fa-solid fa-box"></i>
+
+        <span>My Orders</span>
+
+    </a>
+
+
+    <a href="wishlist.html">
+
+        <i class="fa-solid fa-heart"></i>
+
+        <span>Wishlist</span>
+
+    </a>
+
+
+    <a href="profile.html">
+
+        <i class="fa-solid fa-user"></i>
+
+        <span>Profile</span>
+
+    </a>
+
+
+    <a href="notifications.html">
+
+        <i class="fa-solid fa-bell"></i>
+
+        <span>Notifications</span>
+
+    </a>
+
+
+    <a href="coupon.html">
+
+        <i class="fa-solid fa-ticket"></i>
+
+        <span>Coupons</span>
+
+    </a>
+
+
+    <a href="settings.html">
+
+        <i class="fa-solid fa-gear"></i>
+
+        <span>Settings</span>
+
+    </a>
+
+
+    <a href="help.html">
+
+        <i class="fa-solid fa-headset"></i>
+
+        <span>Help &amp; Support</span>
+
+    </a>
+
+
+    <a href="about.html">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <span>About SwiftKart</span>
+
+    </a>
+
+
+    <a href="logout.html">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        <span>Logout</span>
+
+    </a>
+
+</nav>
+
+
+
+<!-- =========================================================
+     SEARCH
+========================================================= -->
+
+<section class="search-area">
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+
+        <input
+            id="storeSearch"
+            type="search"
+            placeholder="Search products..."
+            autocomplete="off"
+            aria-label="Search products"
+        >
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     MAIN BANNER SLIDER
+========================================================= -->
+
+<section
+    class="slider"
+    aria-label="SwiftKart offers"
+>
+
+    <div class="slides" id="storeSlides">
+
+        <img
+            src="images/store/banner1.jpg"
+            alt="SwiftKart Banner 1"
+        >
+
+        <img
+            src="images/store/banner2.jpg"
+            alt="SwiftKart Banner 2"
+        >
+
+        <img
+            src="images/store/banner3.jpg"
+            alt="SwiftKart Banner 3"
+        >
+
+        <img
+            src="images/store/banner4.jpg"
+            alt="SwiftKart Banner 4"
+        >
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     CATEGORY AD CARDS
+========================================================= -->
+
+<section class="category-ads">
+
+
+    <!-- GROCERIES -->
+
+    <div class="ad-card grocery">
+
+        <div class="text">
+
+            <h2>Groceries</h2>
+
+            <p>
+                Fresh Fruits, Vegetables &amp; Daily Essentials
+            </p>
+
+            <button
+                type="button"
+                class="category-btn"
+                data-page="groceries.html"
+            >
+                Shop Now
+            </button>
+
+        </div>
+
+
+        <img
+            src="images/store/grocery.png"
+            alt="Groceries"
+        >
+
+    </div>
+
+
+
+    <!-- CLOTHING -->
+
+    <div class="ad-card fashion">
+
+        <div class="text">
+
+            <h2>Clothing</h2>
+
+            <p>
+                New Fashion Collection Up To 60% OFF
+            </p>
+
+            <button
+                type="button"
+                class="category-btn"
+                data-page="clothing.html"
+            >
+                Explore
+            </button>
+
+        </div>
+
+
+        <img
+            src="images/store/fashion.png"
+            alt="Fashion"
+        >
+
+    </div>
+
+
+
+    <!-- ELECTRONICS -->
+
+    <div class="ad-card electronic">
+
+        <div class="text">
+
+            <h2>Electronics</h2>
+
+            <p>
+                Mobiles, Laptops &amp; Accessories
+            </p>
+
+            <button
+                type="button"
+                class="category-btn"
+                data-page="electronics.html"
+            >
+                Buy Now
+            </button>
+
+        </div>
+
+
+        <img
+            src="images/store/electronics.png"
+            alt="Electronics"
+        >
+
+    </div>
+
+
+
+    <!-- FOOD -->
+
+    <div class="ad-card food">
+
+        <div class="text">
+
+            <h2>Foods</h2>
+
+            <p>
+                Burgers, Pizza, French Fries
+            </p>
+
+            <button
+                type="button"
+                class="category-btn"
+                data-page="food.html"
+            >
+                Order Now
+            </button>
+
+        </div>
+
+
+        <img
+            src="images/store/electronics.png"
+            alt="Food"
+        >
+
+    </div>
+
+
+
+    <!-- STATIONERY -->
+
+    <div class="ad-card stationary">
+
+        <div class="text">
+
+            <h2>Stationary</h2>
+
+            <p>
+                Pens, Copies &amp; Colour
+            </p>
+
+            <button
+                type="button"
+                class="category-btn"
+                data-page="stationery.html"
+            >
+                Buy Now
+            </button>
+
+        </div>
+
+
+        <img
+            src="images/store/electronics.png"
+            alt="Stationery"
+        >
+
+    </div>
+
+
+
+    <!-- FOOTWEAR -->
+
+    <div class="ad-card footwear">
+
+        <div class="text">
+
+            <h2>Footwear</h2>
+
+            <p>
+                Shoes, Slippers &amp; Socks
+            </p>
+
+            <button
+                type="button"
+                class="category-btn"
+                data-page="footwear.html"
+            >
+                Buy Now
+            </button>
+
+        </div>
+
+
+        <img
+            src="images/store/electronics.png"
+            alt="Footwear"
+        >
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     SHOP BY CATEGORY
+========================================================= -->
+
+<section class="categories">
+
+    <h3>
+
+        <i class="fa-solid fa-layer-group"></i>
+
+        Shop By Category
+
+    </h3>
+
+
+    <div class="category-list">
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="groceries.html"
+        >
+            🛒 Groceries
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="clothing.html"
+        >
+            👕 Clothing
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="electronics.html"
+        >
+            📱 Electronics
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="food.html"
+        >
+            🍔 Food
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="beauty.html"
+        >
+            💄 Beauty
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="home.html"
+        >
+            🏠 Home &amp; Kitchen
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="toys.html"
+        >
+            🧸 Toys
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="books.html"
+        >
+            📚 Books
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="gaming.html"
+        >
+            🎮 Gaming
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="watches.html"
+        >
+            ⌚ Watches
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="footwear.html"
+        >
+            👟 Footwear
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="pets.html"
+        >
+            🐶 Pets
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="automotive.html"
+        >
+            🚗 Automotive
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="gardening.html"
+        >
+            🌱 Gardening
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="babycare.html"
+        >
+            🍼 Baby Care
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="beverages.html"
+        >
+            🥤 Beverages
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="gifts.html"
+        >
+            🎁 Gifts
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="travel.html"
+        >
+            ✈ Travel Essentials
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="luggage.html"
+        >
+            🧳 Luggage &amp; Bags
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="stationery.html"
+        >
+            🎨 Stationery &amp; Office
+        </button>
+
+
+        <button
+            type="button"
+            class="category-btn"
+            data-page="flowers.html"
+        >
+            🌼 Flowers &amp; Plants
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FLASH SALE
+========================================================= -->
+
+<section
+    class="flash-sale"
+    id="flashSale"
+>
+
+    <div class="title">
+
+        <h2>🔥 Flash Sale</h2>
+
+        <a href="product.html">
+            View All
+        </a>
+
+    </div>
+
+
+    <div class="product-row">
+
+
+        <!-- PRODUCT 1 -->
+
+        <div
+            class="product-card"
+            data-product-id="SK001"
+        >
+
+            <span class="discount">
+                -50%
+            </span>
+
+
+            <img
+                src="images/products/product1.jpg"
+                alt="Wireless Earbuds"
+            >
+
+
+            <h4>
+                Wireless Earbuds
+            </h4>
+
+
+            <p>
+                ₹999
+            </p>
+
+
+            <button
+                type="button"
+                class="add-cart-btn"
+                data-product-id="SK001"
+                data-product-name="Wireless Earbuds"
+                data-product-price="999"
+                data-product-old-price="1999"
+                data-product-image="images/products/product1.jpg"
+                data-product-description="Wireless Bluetooth Earbuds"
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                Add to Cart
+
+            </button>
+
+        </div>
+
+
+
+        <!-- PRODUCT 2 -->
+
+        <div
+            class="product-card"
+            data-product-id="SK002"
+        >
+
+            <span class="discount">
+                -35%
+            </span>
+
+
+            <img
+                src="images/products/product2.jpg"
+                alt="Smart Watch"
+            >
+
+
+            <h4>
+                Smart Watch
+            </h4>
+
+
+            <p>
+                ₹1,499
+            </p>
+
+
+            <button
+                type="button"
+                class="add-cart-btn"
+                data-product-id="SK002"
+                data-product-name="Smart Watch"
+                data-product-price="1499"
+                data-product-old-price="2299"
+                data-product-image="images/products/product2.jpg"
+                data-product-description="Smart fitness watch"
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                Add to Cart
+
+            </button>
+
+        </div>
+
+
+
+        <!-- PRODUCT 3 -->
+
+        <div
+            class="product-card"
+            data-product-id="SK003"
+        >
+
+            <span class="discount">
+                -40%
+            </span>
+
+
+            <img
+                src="images/products/product3.jpg"
+                alt="Running Shoes"
+            >
+
+
+            <h4>
+                Running Shoes
+            </h4>
+
+
+            <p>
+                ₹899
+            </p>
+
+
+            <button
+                type="button"
+                class="add-cart-btn"
+                data-product-id="SK003"
+                data-product-name="Running Shoes"
+                data-product-price="899"
+                data-product-old-price="1499"
+                data-product-image="images/products/product3.jpg"
+                data-product-description="Comfortable running shoes"
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                Add to Cart
+
+            </button>
+
+        </div>
+
+
+
+        <!-- PRODUCT 4 -->
+
+        <div
+            class="product-card"
+            data-product-id="SK004"
+        >
+
+            <span class="discount">
+                -60%
+            </span>
+
+
+            <img
+                src="images/products/product4.jpg"
+                alt="Bluetooth Speaker"
+            >
+
+
+            <h4>
+                Bluetooth Speaker
+            </h4>
+
+
+            <p>
+                ₹699
+            </p>
+
+
+            <button
+                type="button"
+                class="add-cart-btn"
+                data-product-id="SK004"
+                data-product-name="Bluetooth Speaker"
+                data-product-price="699"
+                data-product-old-price="1699"
+                data-product-image="images/products/product4.jpg"
+                data-product-description="Portable Bluetooth speaker"
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                Add to Cart
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     SPONSORED ADS
+========================================================= -->
+
+<section class="ads-section">
+
+    <h2>
+        Sponsored Offers
+    </h2>
+
+
+    <div class="big-ad">
+
+        <img
+            src="images/ads/ad1.jpg"
+            alt="Sponsored offer"
+        >
+
+    </div>
+
+
+    <div class="double-ads">
+
+        <img
+            src="images/ads/ad2.jpg"
+            alt="Sponsored offer"
+        >
+
+
+        <img
+            src="images/ads/ad3.jpg"
+            alt="Sponsored offer"
+        >
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FEATURED STORES
+========================================================= -->
+
+<section class="featured-store">
+
+    <h2>
+        Featured Stores
+    </h2>
+
+
+    <div class="store-grid">
+
+
+        <div class="store-card">
+
+            <img
+                src="images/store/grocery-store.jpg"
+                alt="Fresh Grocery"
+            >
+
+            <h4>
+                Fresh Grocery
+            </h4>
+
+            <button
+                type="button"
+                class="store-btn"
+                data-page="groceries.html"
+            >
+                Visit Store
+            </button>
+
+        </div>
+
+
+
+        <div class="store-card">
+
+            <img
+                src="images/store/fashion-store.jpg"
+                alt="Fashion Hub"
+            >
+
+            <h4>
+                Fashion Hub
+            </h4>
+
+            <button
+                type="button"
+                class="store-btn"
+                data-page="clothing.html"
+            >
+                Visit Store
+            </button>
+
+        </div>
+
+
+
+        <div class="store-card">
+
+            <img
+                src="images/store/electronic-store.jpg"
+                alt="Electro World"
+            >
+
+            <h4>
+                Electro World
+            </h4>
+
+            <button
+                type="button"
+                class="store-btn"
+                data-page="electronics.html"
+            >
+                Visit Store
+            </button>
+
+        </div>
+
+
+
+        <div class="store-card">
+
+            <img
+                src="images/store/home-store.jpg"
+                alt="Home Essentials"
+            >
+
+            <h4>
+                Home Essentials
+            </h4>
+
+            <button
+                type="button"
+                class="store-btn"
+                data-page="home.html"
+            >
+                Visit Store
+            </button>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     TOP BRANDS
+========================================================= -->
+
+<section class="brands">
+
+    <h2>
+        Top Brands
+    </h2>
+
+
+    <div class="brand-list">
+
+        <div class="brand">
+            Apple
+        </div>
+
+        <div class="brand">
+            Samsung
+        </div>
+
+        <div class="brand">
+            Nike
+        </div>
+
+        <div class="brand">
+            Sony
+        </div>
+
+        <div class="brand">
+            LG
+        </div>
+
+        <div class="brand">
+            Boat
+        </div>
+
+        <div class="brand">
+            Xiaomi
+        </div>
+
+        <div class="brand">
+            Puma
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     NEW ARRIVALS
+========================================================= -->
+
+<section
+    class="new-arrivals"
+    id="newArrivals"
+>
+
+    <h2>
+        New Arrivals
+    </h2>
+
+
+    <div class="product-row">
+
+
+        <!-- GAMING MOUSE -->
+
+        <div
+            class="product-card"
+            data-product-id="SK005"
+        >
+
+            <img
+                src="images/products/new1.jpg"
+                alt="Gaming Mouse"
+            >
+
+
+            <h4>
+                Gaming Mouse
+            </h4>
+
+
+            <p>
+                ₹799
+            </p>
+
+
+            <button
+                type="button"
+                class="add-cart-btn"
+                data-product-id="SK005"
+                data-product-name="Gaming Mouse"
+                data-product-price="799"
+                data-product-old-price="1199"
+                data-product-image="images/products/new1.jpg"
+                data-product-description="RGB Gaming Mouse"
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                Add to Cart
+
+            </button>
+
+        </div>
+
+
+
+        <!-- SCHOOL BAG -->
+
+        <div
+            class="product-card"
+            data-product-id="SK006"
+        >
+
+            <img
+                src="images/products/new2.jpg"
+                alt="School Bag"
+            >
+
+
+            <h4>
+                School Bag
+            </h4>
+
+
+            <p>
+                ₹699
+            </p>
+
+
+            <button
+                type="button"
+                class="add-cart-btn"
+                data-product-id="SK006"
+                data-product-name="School Bag"
+                data-product-price="699"
+                data-product-old-price="999"
+                data-product-image="images/products/new2.jpg"
+                data-product-description="Durable school backpack"
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                Add to Cart
+
+            </button>
+
+        </div>
+
+
+
+        <!-- KITCHEN SET -->
+
+        <div
+            class="product-card"
+            data-product-id="SK007"
+        >
+
+            <img
+                src="images/products/new3.jpg"
+                alt="Kitchen Set"
+            >
+
+
+            <h4>
+                Kitchen Set
+            </h4>
+
+
+            <p>
+                ₹1,299
+            </p>
+
+
+            <button
+                type="button"
+                class="add-cart-btn"
+                data-product-id="SK007"
+                data-product-name="Kitchen Set"
+                data-product-price="1299"
+                data-product-old-price="1799"
+                data-product-image="images/products/new3.jpg"
+                data-product-description="Useful kitchen accessories set"
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                Add to Cart
+
+            </button>
+
+        </div>
+
+
+
+        <!-- HEADPHONES -->
+
+        <div
+            class="product-card"
+            data-product-id="SK008"
+        >
+
+            <img
+                src="images/products/new4.jpg"
+                alt="Headphones"
+            >
+
+
+            <h4>
+                Headphones
+            </h4>
+
+
+            <p>
+                ₹1,999
+            </p>
+
+
+            <button
+                type="button"
+                class="add-cart-btn"
+                data-product-id="SK008"
+                data-product-name="Headphones"
+                data-product-price="1999"
+                data-product-old-price="2499"
+                data-product-image="images/products/new4.jpg"
+                data-product-description="Wireless headphones"
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                Add to Cart
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     RECOMMENDED
+========================================================= -->
+
+<section class="recommended">
+
+    <h2>
+        Recommended For You
+    </h2>
+
+
+    <div class="recommend-grid">
+
+
+        <div class="recommend-card">
+
+            <img
+                src="images/products/r1.jpg"
+                alt="Smartphone"
+            >
+
+            <h4>
+                Smartphone
+            </h4>
+
+            <p>
+                ₹12,999
+            </p>
+
+        </div>
+
+
+
+        <div class="recommend-card">
+
+            <img
+                src="images/products/r2.jpg"
+                alt="Backpack"
+            >
+
+            <h4>
+                Backpack
+            </h4>
+
+            <p>
+                ₹899
+            </p>
+
+        </div>
+
+
+
+        <div class="recommend-card">
+
+            <img
+                src="images/products/r3.jpg"
+                alt="Coffee Maker"
+            >
+
+            <h4>
+                Coffee Maker
+            </h4>
+
+            <p>
+                ₹2,299
+            </p>
+
+        </div>
+
+
+
+        <div class="recommend-card">
+
+            <img
+                src="images/products/r4.jpg"
+                alt="Office Chair"
+            >
+
+            <h4>
+                Office Chair
+            </h4>
+
+            <p>
+                ₹4,999
+            </p>
+
+        </div>
+
+
+
+        <div class="recommend-card">
+
+            <img
+                src="images/products/r5.jpg"
+                alt="Air Fryer"
+            >
+
+            <h4>
+                Air Fryer
+            </h4>
+
+            <p>
+                ₹3,499
+            </p>
+
+        </div>
+
+
+
+        <div class="recommend-card">
+
+            <img
+                src="images/products/r6.jpg"
+                alt="Bluetooth Neckband"
+            >
+
+            <h4>
+                Bluetooth Neckband
+            </h4>
+
+            <p>
+                ₹999
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     STORE TOAST
+========================================================= -->
+
+<div
+    id="storeToast"
+    role="status"
+    aria-live="polite"
+></div>
+
+
+
+<!-- =========================================================
+     BACK TO TOP
+========================================================= -->
+
+<button
+    id="backToTop"
+    type="button"
+    aria-label="Back to top"
+>
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script
+    type="module"
+    src="Js/Store.js"
+></script>
+
+<script type="module" src="Js/global-settings.js"></script>
+</body>
+
+</html>

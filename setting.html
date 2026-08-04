@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Manage your SwiftKart account settings, appearance, notifications and preferences.">
+
+    <title>Settings | SwiftKart</title>
+
+    <!-- =====================================================
+         FONT AWESOME
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- =====================================================
+         SETTINGS CSS
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="settings.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header class="settings-header">
+
+    <button
+        id="backBtn"
+        class="back-btn"
+        type="button"
+        aria-label="Go back"
+    >
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+    </button>
+
+
+    <h1>
+        Settings
+    </h1>
+
+</header>
+
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="settings-container">
+
+
+    <!-- =====================================================
+         PROFILE CARD
+    ====================================================== -->
+
+    <section class="profile-card">
+
+        <img
+            id="profileAvatar"
+            class="profile-avatar"
+            src="Images/profile.png"
+            alt="Profile picture"
+            onerror="this.src='Images/logo.jpg'"
+        >
+
+
+        <div class="profile-info">
+
+            <h2 id="profileName">
+                SwiftKart User
+            </h2>
+
+            <p id="profileEmail">
+                Email not added
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         APPEARANCE
+    ====================================================== -->
+
+    <section class="settings-section">
+
+        <div class="settings-title">
+
+            <i class="fa-solid fa-palette"></i>
+
+            Appearance
+
+        </div>
+
+
+        <!-- DARK MODE -->
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+
+                <h3>
+                    Dark Mode
+                </h3>
+
+                <p>
+                    Use a darker appearance throughout SwiftKart.
+                </p>
+
+            </div>
+
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="darkModeToggle"
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+
+
+        <!-- FONT SIZE -->
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+
+                <h3>
+                    Font Size
+                </h3>
+
+                <p>
+                    Change the text size used by SwiftKart.
+                </p>
+
+            </div>
+
+
+            <select
+                id="fontSizeSelect"
+                class="setting-select"
+                aria-label="Font size"
+            >
+
+                <option value="small">
+                    Small
+                </option>
+
+                <option value="medium">
+                    Medium
+                </option>
+
+                <option value="large">
+                    Large
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <!-- THEME -->
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+
+                <h3>
+                    Theme Color
+                </h3>
+
+                <p>
+                    Choose your preferred SwiftKart color.
+                </p>
+
+            </div>
+
+
+            <div class="theme-options">
+
+                <button
+                    type="button"
+                    class="theme-btn theme-blue"
+                    data-theme="BLUE"
+                    aria-label="Blue theme"
+                    title="Blue"
+                ></button>
+
+
+                <button
+                    type="button"
+                    class="theme-btn theme-green"
+                    data-theme="GREEN"
+                    aria-label="Green theme"
+                    title="Green"
+                ></button>
+
+
+                <button
+                    type="button"
+                    class="theme-btn theme-white"
+                    data-theme="WHITE"
+                    aria-label="white theme"
+                    title="white"
+                ></button>
+
+
+                <button
+                    type="button"
+                    class="theme-btn theme-red"
+                    data-theme="RED"
+                    aria-label="Red theme"
+                    title="Red"
+                ></button>
+
+
+                <button
+                    type="button"
+                    class="theme-btn theme-orange"
+                    data-theme="ORANGE"
+                    aria-label="Orange theme"
+                    title="Orange"
+                ></button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         NOTIFICATIONS
+    ====================================================== -->
+
+    <section class="settings-section">
+
+        <div class="settings-title">
+
+            <i class="fa-solid fa-bell"></i>
+
+            Notifications
+
+        </div>
+
+
+        <!-- GENERAL -->
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+
+                <h3>
+                    Notifications
+                </h3>
+
+                <p>
+                    Allow SwiftKart notifications.
+                </p>
+
+            </div>
+
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="notificationToggle"
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+
+
+        <!-- EMAIL -->
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+
+                <h3>
+                    Email Notifications
+                </h3>
+
+                <p>
+                    Receive important updates by email.
+                </p>
+
+            </div>
+
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="emailNotificationToggle"
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+
+
+        <!-- ORDER -->
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+
+                <h3>
+                    Order Notifications
+                </h3>
+
+                <p>
+                    Get updates about your orders and delivery.
+                </p>
+
+            </div>
+
+
+            <label class="switch">
+
+                <input
+                    type="checkbox"
+                    id="orderNotificationToggle"
+                >
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ACCOUNT
+    ====================================================== -->
+
+    <section class="settings-section">
+
+        <div class="settings-title">
+
+            <i class="fa-solid fa-user"></i>
+
+            Account
+
+        </div>
+
+
+        <!-- PROFILE -->
+
+        <button
+            type="button"
+            class="settings-button"
+            onclick="window.location.href='profile.html'"
+        >
+
+            <i class="fa-solid fa-id-card"></i>
+
+            &nbsp;
+
+            Edit Profile
+
+        </button>
+
+
+        <!-- ORDER HISTORY -->
+
+        <button
+            type="button"
+            class="settings-button"
+            onclick="window.location.href='order-history.html'"
+        >
+
+            <i class="fa-solid fa-box"></i>
+
+            &nbsp;
+
+            Order History
+
+        </button>
+
+
+        <!-- ADDRESS -->
+
+        <button
+            type="button"
+            class="settings-button"
+            onclick="window.location.href='address.html'"
+        >
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            &nbsp;
+
+            Saved Addresses
+
+        </button>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PRIVACY & SECURITY
+    ====================================================== -->
+
+    <section class="settings-section">
+
+        <div class="settings-title">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            Privacy & Security
+
+        </div>
+
+
+        <button
+            type="button"
+            class="settings-button"
+            onclick="window.location.href='privacy.html'"
+        >
+
+            <i class="fa-solid fa-lock"></i>
+
+            &nbsp;
+
+            Privacy Policy
+
+        </button>
+
+
+        <button
+            type="button"
+            class="settings-button"
+            onclick="window.location.href='terms.html'"
+        >
+
+            <i class="fa-solid fa-file-contract"></i>
+
+            &nbsp;
+
+            Terms & Conditions
+
+        </button>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SETTINGS ACTIONS
+    ====================================================== -->
+
+    <section class="settings-section">
+
+        <div class="settings-title">
+
+            <i class="fa-solid fa-sliders"></i>
+
+            Settings Actions
+
+        </div>
+
+
+        <!-- SAVE -->
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+
+                <h3>
+                    Save Preferences
+                </h3>
+
+                <p>
+                    Save your current SwiftKart settings.
+                </p>
+
+            </div>
+
+
+            <button
+                id="saveSettingsBtn"
+                class="save-settings-btn"
+                type="button"
+            >
+
+                Save
+
+            </button>
+
+        </div>
+
+
+        <!-- RESET -->
+
+        <div class="setting-row">
+
+            <div class="setting-info">
+
+                <h3>
+                    Reset Settings
+                </h3>
+
+                <p>
+                    Restore all settings to their default values.
+                </p>
+
+            </div>
+
+
+            <button
+                id="resetSettingsBtn"
+                class="reset-settings-btn"
+                type="button"
+            >
+
+                Reset
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         LOGOUT
+    ====================================================== -->
+
+    <section class="settings-section">
+
+        <div class="settings-title">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Account Access
+
+        </div>
+
+
+        <button
+            id="logoutBtn"
+            class="settings-button danger"
+            type="button"
+        >
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            &nbsp;
+
+            Logout
+
+        </button>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="settings-footer">
+
+        <p>
+            <strong>SwiftKart</strong>
+        </p>
+
+        <p>
+            Your trusted shopping experience.
+        </p>
+
+        <p>
+            Settings & Preferences
+        </p>
+
+    </footer>
+
+
+</main>
+
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    id="settingsToast"
+    role="status"
+    aria-live="polite"
+>
+</div>
+
+
+
+<!-- =========================================================
+     SETTINGS JS
+========================================================= -->
+
+<script
+    type="module"
+    src="Js/settings.js"
+></script>
+
+</body>
+
+</html>

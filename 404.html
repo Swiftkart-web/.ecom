@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#00a8ff">
+
+    <title>404 - Page Not Found | SwiftKart</title>
+
+    <link rel="stylesheet" href="css/404.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         MAIN 404 CONTAINER
+    ========================== -->
+    <main class="error-page">
+
+        <div class="error-card">
+
+            <!-- Logo -->
+            <div class="logo">
+                <div class="logo-icon">SK</div>
+                <span>SwiftKart</span>
+            </div>
+
+            <!-- Error Number -->
+            <div class="error-number">
+                404
+            </div>
+
+            <!-- Message -->
+            <h1>Oops! Page Not Found</h1>
+
+            <p class="error-message">
+                The page you're looking for doesn't exist,
+                has been moved, or may no longer be available.
+            </p>
+
+            <!-- Current URL -->
+            <div class="url-box">
+                <span id="current-url">Checking page...</span>
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+
+                <button
+                    type="button"
+                    class="home-btn"
+                    id="homeBtn">
+                    🏠 Go to Home
+                </button>
+
+                <button
+                    type="button"
+                    class="back-btn"
+                    id="backBtn">
+                    ← Go Back
+                </button>
+
+            </div>
+
+            <!-- Search -->
+            <div class="search-section">
+
+                <p>Or search for something</p>
+
+                <div class="search-box">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search products..."
+                        autocomplete="off">
+
+                    <button
+                        type="button"
+                        id="searchBtn">
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Quick Links -->
+            <div class="quick-links">
+
+                <a href="index.html">Home</a>
+
+                <a href="categories.html">Categories</a>
+
+                <a href="cart.html">Cart</a>
+
+                <a href="wishlist.html">Wishlist</a>
+
+            </div>
+
+            <!-- Footer -->
+            <footer>
+                © <span id="year"></span> SwiftKart.
+                All rights reserved.
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="js/404.js"></script>
+
+</body>
+</html>

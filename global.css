@@ -1,0 +1,4699 @@
+/* ==========================================================
+   SWIFTKART GLOBAL.CSS
+   ==========================================================
+
+   Works with:
+   Js/global-settings.js
+
+   FIREBASE SETTINGS CLASSES:
+
+   Dark Mode:
+   body.dark-mode
+
+   Font:
+   body.font-small
+   body.font-medium
+   body.font-large
+
+   Themes:
+   body.theme-blue
+   body.theme-green
+   body.theme-white
+   body.theme-red
+   body.theme-orange
+
+   This file contains shared SwiftKart styles.
+   Page-specific CSS should remain in:
+   dashboard.css
+   product.css
+   cart.css
+   checkout.css
+   etc.
+
+   ========================================================== */
+
+
+/* ==========================================================
+   1. GLOBAL RESET
+   ========================================================== */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    font-family:
+        'Inter',
+        'Poppins',
+        Arial,
+        sans-serif;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+html,
+body {
+
+    width: 100%;
+
+    min-height: 100%;
+
+}
+
+
+/* ==========================================================
+   2. GLOBAL VARIABLES
+   ========================================================== */
+
+:root {
+
+    /* Main colors */
+
+    --swift-primary: #2874f0;
+
+    --swift-primary-dark: #1565c0;
+
+    --swift-secondary: #ff9800;
+
+
+    /* Background */
+
+    --swift-bg: #e0e0f0;
+
+    --swift-surface: #ffffff;
+
+    --swift-surface-2: #f7f7f7;
+
+
+    /* Text */
+
+    --swift-text: #111111;
+
+    --swift-text-secondary: #666666;
+
+    --swift-text-muted: #888888;
+
+
+    /* Borders */
+
+    --swift-border: #e5e5e5;
+
+    --swift-border-dark: #d5d5d5;
+
+
+    /* Shadows */
+
+    --swift-shadow:
+        0 4px 15px rgba(0,0,0,.08);
+
+    --swift-shadow-heavy:
+        0 8px 25px rgba(0,0,0,.14);
+
+
+    /* Radius */
+
+    --swift-radius-small: 8px;
+
+    --swift-radius-medium: 14px;
+
+    --swift-radius-large: 18px;
+
+    --swift-radius-round: 50px;
+
+
+    /* Header */
+
+    --swift-header:
+        var(--swift-primary);
+
+
+    /* Bottom navigation */
+
+    --swift-bottom:
+        #ffffff;
+
+}
+
+
+/* ==========================================================
+   3. BODY
+   ========================================================== */
+
+body {
+
+    background:
+        var(--swift-bg);
+
+    color:
+        var(--swift-text);
+
+    font-size:
+        16px;
+
+    line-height:
+        1.5;
+
+    transition:
+
+        background-color .25s ease,
+
+        color .25s ease;
+
+}
+
+
+/* ==========================================================
+   4. LINKS
+   ========================================================== */
+
+a {
+
+    color:
+        inherit;
+
+    text-decoration:
+        none;
+
+}
+
+
+/* ==========================================================
+   5. IMAGES
+   ========================================================== */
+
+img {
+
+    display:
+        block;
+
+    max-width:
+        100%;
+
+}
+
+
+/* ==========================================================
+   6. BUTTONS
+   ========================================================== */
+
+button {
+
+    font-family:
+        inherit;
+
+    cursor:
+        pointer;
+
+    border:
+        none;
+
+    outline:
+        none;
+
+    transition:
+        .25s ease;
+
+}
+
+
+button:active {
+
+    transform:
+        scale(.96);
+
+}
+
+
+/* ==========================================================
+   7. INPUTS / SELECT / TEXTAREA
+   ========================================================== */
+
+input,
+select,
+textarea {
+
+    font-family:
+        inherit;
+
+    color:
+        var(--swift-text);
+
+}
+
+
+input:focus,
+select:focus,
+textarea:focus {
+
+    outline:
+        none;
+
+}
+
+
+/* ==========================================================
+   8. MOBILE APP CONTAINER
+   ========================================================== */
+
+.mobile {
+
+    width:
+        100%;
+
+    max-width:
+        430px;
+
+    min-height:
+        100vh;
+
+    margin:
+        0 auto;
+
+    background:
+        var(--swift-surface);
+
+    color:
+        var(--swift-text);
+
+    overflow:
+        hidden;
+
+    transition:
+
+        background-color .25s ease,
+
+        color .25s ease;
+
+}
+
+
+/* ==========================================================
+   9. GLOBAL HEADER
+   ========================================================== */
+
+.header {
+
+    position:
+        sticky;
+
+    top:
+        0;
+
+    z-index:
+        1000;
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    padding:
+        14px 16px;
+
+    background:
+        var(--swift-header);
+
+    color:
+        #ffffff;
+
+    box-shadow:
+        0 3px 12px rgba(0,0,0,.18);
+
+    transition:
+        background-color .25s ease;
+
+}
+
+
+.logo {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+}
+
+
+.sk {
+
+    width:
+        45px;
+
+    height:
+        45px;
+
+    border-radius:
+        50%;
+
+    background:
+        #ffffff;
+
+    color:
+        var(--swift-primary);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    font-weight:
+        800;
+
+}
+
+
+.logo h2 {
+
+    font-size:
+        22px;
+
+    font-weight:
+        800;
+
+}
+
+
+/* ==========================================================
+   10. HEADER ICON BUTTON
+   ========================================================== */
+
+.icon-btn {
+
+    width:
+        42px;
+
+    height:
+        42px;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(255,255,255,.18);
+
+    color:
+        #ffffff;
+
+    font-size:
+        19px;
+
+}
+
+
+.icon-btn:hover {
+
+    background:
+        rgba(255,255,255,.28);
+
+    transform:
+        scale(1.05);
+
+}
+
+
+/* ==========================================================
+   11. COMMON CARD
+   ========================================================== */
+
+.card {
+
+    background:
+        var(--swift-surface);
+
+    color:
+        var(--swift-text);
+
+    border:
+        1px solid var(--swift-border);
+
+    border-radius:
+        var(--swift-radius-medium);
+
+    box-shadow:
+        var(--swift-shadow);
+
+    transition:
+
+        background-color .25s ease,
+
+        color .25s ease,
+
+        border-color .25s ease;
+
+}
+
+
+/* ==========================================================
+   12. COMMON SECTION
+   ========================================================== */
+
+.section {
+
+    margin-top:
+        20px;
+
+}
+
+
+.title-row {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    padding:
+        0 16px 12px;
+
+}
+
+
+.title-row h2 {
+
+    color:
+        var(--swift-text);
+
+}
+
+
+.title-row a {
+
+    color:
+        var(--swift-primary);
+
+    font-weight:
+        700;
+
+}
+
+
+/* ==========================================================
+   13. COMMON INPUT
+   ========================================================== */
+
+.global-input {
+
+    width:
+        100%;
+
+    padding:
+        13px 15px;
+
+    border:
+        1px solid var(--swift-border);
+
+    border-radius:
+        12px;
+
+    background:
+        var(--swift-surface);
+
+    color:
+        var(--swift-text);
+
+}
+
+
+.global-input::placeholder {
+
+    color:
+        var(--swift-text-muted);
+
+}
+
+
+.global-input:focus {
+
+    border-color:
+        var(--swift-primary);
+
+}
+
+
+/* ==========================================================
+   14. COMMON PRIMARY BUTTON
+   ========================================================== */
+
+.primary-btn {
+
+    background:
+        var(--swift-primary);
+
+    color:
+        #ffffff;
+
+    padding:
+        11px 18px;
+
+    border-radius:
+        10px;
+
+    font-weight:
+        700;
+
+}
+
+
+.primary-btn:hover {
+
+    background:
+        var(--swift-primary-dark);
+
+}
+
+
+/* ==========================================================
+   15. COMMON SECONDARY BUTTON
+   ========================================================== */
+
+.secondary-btn {
+
+    background:
+        var(--swift-secondary);
+
+    color:
+        #ffffff;
+
+    padding:
+        11px 18px;
+
+    border-radius:
+        10px;
+
+    font-weight:
+        700;
+
+}
+
+
+/* ==========================================================
+   16. SEARCH BOX
+   ========================================================== */
+
+.search-box {
+
+    background:
+        var(--swift-surface);
+
+    border-color:
+        var(--swift-primary);
+
+}
+
+
+.search-box input {
+
+    color:
+        var(--swift-text);
+
+}
+
+
+.search-box input::placeholder {
+
+    color:
+        var(--swift-text-muted);
+
+}
+
+
+/* ==========================================================
+   17. CATEGORIES
+   ========================================================== */
+
+.category {
+
+    background:
+        var(--swift-surface);
+
+    color:
+        var(--swift-text);
+
+    border:
+        1px solid var(--swift-border);
+
+}
+
+
+.category.active {
+
+    background:
+        var(--swift-primary);
+
+    color:
+        #ffffff;
+
+    border-color:
+        var(--swift-primary);
+
+}
+
+
+/* ==========================================================
+   18. PRODUCT CARDS
+   ========================================================== */
+
+.product-card {
+
+    background:
+        var(--swift-surface);
+
+    color:
+        var(--swift-text);
+
+    border:
+        1px solid var(--swift-border);
+
+}
+
+
+.product-name {
+
+    color:
+        var(--swift-text);
+
+}
+
+
+.new-price {
+
+    color:
+        var(--swift-text);
+
+}
+
+
+.old-price {
+
+    color:
+        var(--swift-text-muted);
+
+}
+
+
+/* ==========================================================
+   19. STORE CARDS
+   ========================================================== */
+
+.store-card {
+
+    background:
+        var(--swift-surface);
+
+    color:
+        var(--swift-text);
+
+    border:
+        1px solid var(--swift-border);
+
+}
+
+
+.store-card h3 {
+
+    color:
+        var(--swift-text);
+
+}
+
+
+.store-card p {
+
+    color:
+        var(--swift-text-secondary);
+
+}
+
+
+/* ==========================================================
+   20. BOTTOM NAVIGATION
+   ========================================================== */
+
+.bottom {
+
+    background:
+        var(--swift-bottom);
+
+    color:
+        var(--swift-text);
+
+    border-top:
+        1px solid var(--swift-border);
+
+}
+
+
+.tab,
+.tab a {
+
+    color:
+        var(--swift-text-secondary);
+
+}
+
+
+.tab.active,
+.tab.active a {
+
+    color:
+        var(--swift-primary);
+
+}
+
+
+/* ==========================================================
+   21. CART BADGE
+   ========================================================== */
+
+#cartBadge {
+
+    background:
+        #e53935;
+
+    color:
+        #ffffff;
+
+}
+
+
+/* ==========================================================
+   22. TOAST
+   ========================================================== */
+
+.toast {
+
+    background:
+        #222222;
+
+    color:
+        #ffffff;
+
+}
+
+
+/* ==========================================================
+   23. DARK MODE
+   ========================================================== */
+
+body.dark-mode {
+
+    --swift-bg:
+        #121212;
+
+    --swift-surface:
+        #1e1e1e;
+
+    --swift-surface-2:
+        #252525;
+
+    --swift-text:
+        #ffffff;
+
+    --swift-text-secondary:
+        #bdbdbd;
+
+    --swift-text-muted:
+        #999999;
+
+    --swift-border:
+        #333333;
+
+    --swift-border-dark:
+        #444444;
+
+    --swift-bottom:
+        #1e1e1e;
+
+    background:
+        #121212;
+
+    color:
+        #ffffff;
+
+}
+
+
+/* ==========================================================
+   24. DARK MODE - MOBILE
+   ========================================================== */
+
+body.dark-mode .mobile {
+
+    background:
+        #121212;
+
+    color:
+        #ffffff;
+
+}
+
+
+/* ==========================================================
+   25. DARK MODE - INPUTS
+   ========================================================== */
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+
+    background:
+        #1e1e1e;
+
+    color:
+        #ffffff;
+
+    border-color:
+        #3a3a3a;
+
+}
+
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+
+    color:
+        #000;
+
+}
+
+
+/* ==========================================================
+   26. DARK MODE - SEARCH
+   ========================================================== */
+
+body.dark-mode .search-box {
+
+    background: #bbbbbbe3;
+        color: #ffff;
+
+}
+
+
+body.dark-mode .search-box input {
+
+    background:
+        transparent;
+
+    color:
+        #ffffff;
+
+}
+
+
+/* ==========================================================
+   27. DARK MODE - CATEGORY
+   ========================================================== */
+
+body.dark-mode .category {
+
+    background:
+        #1e1e1e;
+
+    color:
+        #ffffff;
+
+    border-color:
+        #333333;
+
+}
+
+
+/* ==========================================================
+   28. DARK MODE - PRODUCT
+   ========================================================== */
+
+body.dark-mode .product-card {
+
+    background:
+        #1e1e1e;
+
+    color:
+        #ffffff;
+
+}
+
+
+body.dark-mode .product-info {
+
+    color:
+        #ffffff;
+
+}
+
+
+body.dark-mode .product-name {
+
+    color:
+        #ffffff;
+
+}
+
+
+body.dark-mode .new-price {
+
+    color:
+        #ffffff;
+
+}
+
+
+/* ==========================================================
+   29. DARK MODE - STORE
+   ========================================================== */
+
+body.dark-mode .store-card {
+
+    background:
+        #1e1e1e;
+
+    color:
+        #ffffff;
+
+}
+
+
+body.dark-mode .store-card h3 {
+
+    color:
+        #ffffff;
+
+}
+
+
+body.dark-mode .store-card p {
+
+    color:
+        #aaaaaa;
+
+}
+
+
+/* ==========================================================
+   30. DARK MODE - BOTTOM NAV
+   ========================================================== */
+
+body.dark-mode .bottom {
+
+    background:
+        #1e1e1e;
+
+    border-top-color:
+        #333333;
+
+}
+
+
+body.dark-mode .tab,
+body.dark-mode .tab a {
+
+    color:
+        #ddd9;
+
+}
+
+
+/* ==========================================================
+   31. DARK MODE - TOAST
+   ========================================================== */
+
+body.dark-mode .toast {
+
+    background:
+        #ffffff;
+
+    color:
+        #999f9;
+
+}
+
+
+/* ==========================================================
+   32. FONT SIZE - SMALL
+   ========================================================== */
+
+body.font-small {
+
+    font-size:
+        14px;
+
+}
+
+
+body.font-small button,
+body.font-small input,
+body.font-small select,
+body.font-small textarea {
+
+    font-size:
+        14px;
+
+}
+
+
+/* ==========================================================
+   33. FONT SIZE - MEDIUM
+   ========================================================== */
+
+body.font-medium {
+
+    font-size:
+        16px;
+
+}
+
+
+body.font-medium button,
+body.font-medium input,
+body.font-medium select,
+body.font-medium textarea {
+
+    font-size:
+        16px;
+
+}
+
+
+/* ==========================================================
+   34. FONT SIZE - LARGE
+   ========================================================== */
+
+body.font-large {
+
+    font-size:
+        18px;
+
+}
+
+
+body.font-large button,
+body.font-large input,
+body.font-large select,
+body.font-large textarea {
+
+    font-size:
+        18px;
+
+}
+
+
+/* ==========================================================
+   35. BLUE THEME
+   ========================================================== */
+
+body.theme-blue {
+
+    --swift-primary:
+        #2874f0;
+
+    --swift-primary-dark:
+        #1565c0;
+
+}
+
+
+body.theme-blue .header {
+
+    background:
+        #2874f0;
+
+}
+
+
+body.theme-blue .search-box {
+
+    border-color:
+        #2874f0;
+
+}
+
+
+body.theme-blue .search-box button {
+
+    background:
+        #2874f0;
+
+}
+
+
+body.theme-blue .category.active {
+
+    background:
+        #2874f0;
+
+}
+
+
+body.theme-blue .primary-btn {
+
+    background:
+        #2874f0;
+
+}
+
+
+body.theme-blue .tab.active,
+body.theme-blue .tab.active a {
+
+    color:
+        #2874f0;
+
+}
+
+
+/* ==========================================================
+   36. GREEN THEME
+   ========================================================== */
+
+body.theme-green {
+
+    --swift-primary:
+        #16a085;
+
+    --swift-primary-dark:
+        #0e7c66;
+
+}
+
+
+body.theme-green .header {
+
+    background:
+        #16a085;
+
+}
+
+
+body.theme-green .search-box {
+
+    border-color:
+        #16a085;
+
+}
+
+
+body.theme-green .search-box button {
+
+    background:
+        #16a085;
+
+}
+
+
+body.theme-green .category.active {
+
+    background:
+        #16a085;
+
+}
+
+
+body.theme-green .primary-btn {
+
+    background:
+        #16a085;
+
+}
+
+
+body.theme-green .tab.active,
+body.theme-green .tab.active a {
+
+    color:
+        #16a085;
+
+}
+
+
+/* ==========================================================
+   37. RED THEME
+   ========================================================== */
+
+body.theme-red {
+
+    --swift-primary:
+        #e53935;
+
+    --swift-primary-dark:
+        #c62828;
+
+}
+
+
+body.theme-red .header {
+
+    background:
+        #e53935;
+
+}
+
+
+body.theme-red .search-box {
+
+    border-color:
+        #e53935;
+
+}
+
+
+body.theme-red .search-box button {
+
+    background:
+        #e53935;
+
+}
+
+
+body.theme-red .category.active {
+
+    background:
+        #e53935;
+
+}
+
+
+body.theme-red .primary-btn {
+
+    background:
+        #e53935;
+
+}
+
+
+body.theme-red .tab.active,
+body.theme-red .tab.active a {
+
+    color:
+        #e53935;
+
+}
+
+
+/* ==========================================================
+   38. ORANGE THEME
+   ========================================================== */
+
+body.theme-orange {
+
+    --swift-primary:
+        #ff9800;
+
+    --swift-primary-dark:
+        #ef6c00;
+
+}
+
+
+body.theme-orange .header {
+
+    background:
+        #ff9800;
+
+}
+
+
+body.theme-orange .search-box {
+
+    border-color:
+        #ff9800;
+
+}
+
+
+body.theme-orange .search-box button {
+
+    background:
+        #ff9800;
+
+}
+
+
+body.theme-orange .category.active {
+
+    background:
+        #ff9800;
+
+}
+
+
+body.theme-orange .primary-btn {
+
+    background:
+        #ff9800;
+
+}
+
+
+body.theme-orange .tab.active,
+body.theme-orange .tab.active a {
+
+    color:
+        #ff9800;
+
+}
+
+
+/* ==========================================================
+   39. WHITE THEME
+   ========================================================== */
+
+body.theme-white {
+
+    --swift-primary:
+        #2874f0;
+
+    --swift-primary-dark:
+        #1565c0;
+
+}
+
+
+body.theme-white .header {
+
+    background:
+        #2874f0;
+
+}
+
+
+/* ==========================================================
+   40. THEME + DARK MODE COMBINATION
+   ========================================================== */
+
+/*
+   Theme controls accent colors.
+   Dark mode controls background/text.
+
+   Therefore:
+
+   body.dark-mode.theme-blue
+   body.dark-mode.theme-green
+   body.dark-mode.theme-red
+   body.dark-mode.theme-orange
+
+   can all work together.
+*/
+
+
+body.dark-mode.theme-blue {
+
+    --swift-primary:
+        #4d8dff;
+
+}
+
+
+body.dark-mode.theme-green {
+
+    --swift-primary:
+        #20c997;
+
+}
+
+
+body.dark-mode.theme-red {
+
+    --swift-primary:
+        #ff5c5c;
+
+}
+
+
+body.dark-mode.theme-orange {
+
+    --swift-primary:
+        #ffb74d;
+
+}
+
+
+/* ==========================================================
+   41. COMMON DIVIDER
+   ========================================================== */
+
+.divider {
+
+    width:
+        100%;
+
+    height:
+        1px;
+
+    background:
+        var(--swift-border);
+
+    margin:
+        15px 0;
+
+}
+
+
+/* ==========================================================
+   42. LOADING
+   ========================================================== */
+
+.loading {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        30px;
+
+    color:
+        var(--swift-text-secondary);
+
+}
+
+
+.spinner {
+
+    width:
+        30px;
+
+    height:
+        30px;
+
+    border:
+        3px solid var(--swift-border);
+
+    border-top-color:
+        var(--swift-primary);
+
+    border-radius:
+        50%;
+
+    animation:
+        swiftSpin .8s linear infinite;
+
+}
+
+
+@keyframes swiftSpin {
+
+    to {
+
+        transform:
+            rotate(360deg);
+
+    }
+
+}
+
+
+/* ==========================================================
+   43. HIDDEN
+   ========================================================== */
+
+.hidden {
+
+    display:
+        none !important;
+
+}
+
+
+/* ==========================================================
+   44. TEXT UTILITIES
+   ========================================================== */
+
+.text-center {
+
+    text-align:
+        center;
+
+}
+
+
+.text-muted {
+
+    color:
+        var(--swift-text-muted);
+
+}
+
+
+.text-secondary {
+
+    color:
+        var(--swift-text-secondary);
+
+}
+
+
+/* ==========================================================
+   45. SCROLLBAR
+   ========================================================== */
+
+::-webkit-scrollbar {
+
+    width:
+        6px;
+
+    height:
+        6px;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background:
+        var(--swift-primary);
+
+    border-radius:
+        20px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background:
+        var(--swift-surface-2);
+
+}
+
+
+/* ==========================================================
+   46. SELECTION
+   ========================================================== */
+
+::selection {
+
+    background:
+        var(--swift-primary);
+
+    color:
+        #ffffff;
+
+}
+
+
+/* ==========================================================
+   47. RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 390px) {
+
+    .logo h2 {
+
+        font-size:
+            19px;
+            
+
+    }
+
+
+    .mobile {
+
+        width:
+            100%;
+
+    }
+
+}
+
+
+@media (min-width: 431px) {
+
+    body {
+       color: #000;
+        background:
+            #dfe6e9;
+
+    }
+
+
+    body.dark-mode {
+        color: #ffff;
+        background:
+            #090909;
+
+    }
+
+
+    .mobile {
+
+        border-radius:
+            20px 20px 0 0;
+
+        box-shadow:
+            0 10px 35px rgba(0,0,0,.15);
+
+    }
+
+}
+
+
+/* ==========================================================
+   48. ACCESSIBILITY
+   ========================================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+
+    outline:
+        2px solid var(--swift-primary);
+
+    outline-offset:
+        2px;
+
+}
+
+
+/* ==========================================================
+   END SWIFTKART GLOBAL.CSS
+   ========================================================== */
+   /* ==========================================================
+   SWIFTKART GLOBAL.CSS
+   CART PAGE VERSION
+   ==========================================================
+
+   Works with:
+
+   global-settings.js
+
+   Dark:
+   body.dark-mode
+
+   Font:
+   body.font-small
+   body.font-medium
+   body.font-large
+
+   Themes:
+   body.theme-blue
+   body.theme-green
+   body.theme-red
+   body.theme-orange
+   body.theme-white
+
+   ========================================================== */
+
+
+/* ==========================================================
+   GLOBAL RESET
+   ========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter','Poppins',Arial,sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+html,
+body{
+    width:100%;
+    min-height:100%;
+}
+
+
+/* ==========================================================
+   GLOBAL VARIABLES
+   ========================================================== */
+
+:root{
+
+    --sk-primary:#087cff;
+    --sk-primary-dark:#0067d9;
+
+    --sk-bg:#f4f7f9;
+
+    --sk-surface:#ffffff;
+
+    --sk-surface-2:#f8fafc;
+
+    --sk-text:#111827;
+
+    --sk-text-secondary:#6b7280;
+
+    --sk-text-muted:#9ca3af;
+
+    --sk-border:#e5e7eb;
+
+    --sk-border-light:#edf0f3;
+
+    --sk-input:#ffffff;
+
+    --sk-header:#ffffff;
+
+    --sk-icon-bg:#eef7ff;
+
+    --sk-icon-color:#087cff;
+
+    --sk-success:#16a34a;
+
+    --sk-danger:#ef4444;
+
+    --sk-warning:#ff9f00;
+
+    --sk-warning-text:#111827;
+
+    --sk-shadow:
+        0 3px 15px rgba(0,0,0,.05);
+
+}
+
+
+/* ==========================================================
+   BODY
+   ========================================================== */
+
+body{
+
+    background:
+        var(--sk-bg);
+
+    color:
+        var(--sk-text);
+
+    min-height:100vh;
+
+    transition:
+        background-color .25s ease,
+        color .25s ease;
+
+}
+
+
+/* ==========================================================
+   LINKS
+   ========================================================== */
+
+a{
+
+    color:inherit;
+
+    text-decoration:none;
+
+}
+
+
+/* ==========================================================
+   BUTTONS
+   ========================================================== */
+
+button{
+
+    font-family:inherit;
+
+    cursor:pointer;
+
+    border:0;
+
+    outline:none;
+
+    transition:.25s ease;
+
+}
+
+button:active{
+
+    transform:scale(.96);
+
+}
+
+
+/* ==========================================================
+   INPUTS
+   ========================================================== */
+
+input,
+select,
+textarea{
+
+    font-family:inherit;
+
+    color:var(--sk-text);
+
+}
+
+
+/* ==========================================================
+   CART HEADER
+   ========================================================== */
+
+.header{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+    height:64px;
+
+    background:
+        var(--sk-header);
+
+    display:flex;
+
+    align-items:center;
+
+    padding:0 15px;
+
+    border-bottom:
+        1px solid var(--sk-border);
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,.06);
+
+    transition:
+        background-color .25s ease,
+        border-color .25s ease;
+
+}
+
+
+.header-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    flex:1;
+
+}
+
+
+/* ==========================================================
+   BACK BUTTON
+   ========================================================== */
+
+.back-btn{
+
+    width:40px;
+
+    height:40px;
+
+    background:
+        var(--sk-surface-2);
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:
+        var(--sk-text);
+
+    font-size:17px;
+
+}
+
+
+.back-btn:hover{
+
+    background:
+        var(--sk-primary);
+
+    color:#ffffff;
+
+}
+
+
+/* ==========================================================
+   LOGO
+   ========================================================== */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+
+.logo-icon{
+
+    width:38px;
+
+    height:38px;
+
+    background:
+        var(--sk-primary);
+
+    color:#ffffff;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:14px;
+
+    font-weight:800;
+
+}
+
+
+.logo-text{
+
+    color:
+        var(--sk-text);
+
+    font-size:19px;
+
+    font-weight:800;
+
+}
+
+
+/* ==========================================================
+   CART HEADER BUTTON
+   ========================================================== */
+
+.cart-header{
+
+    position:relative;
+
+    width:42px;
+
+    height:42px;
+
+    background:
+        var(--sk-icon-bg);
+
+    color:
+        var(--sk-icon-color);
+
+    border-radius:50%;
+
+    font-size:18px;
+
+}
+
+
+.cart-header:hover{
+
+    transform:scale(1.05);
+
+}
+
+
+/* ==========================================================
+   CART COUNT
+   ========================================================== */
+
+.cart-count{
+
+    position:absolute;
+
+    top:-3px;
+
+    right:-3px;
+
+    min-width:19px;
+
+    height:19px;
+
+    padding:0 5px;
+
+    background:#ff3b30;
+
+    color:#ffffff;
+
+    border-radius:20px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:10px;
+
+    font-weight:700;
+
+}
+
+
+/* ==========================================================
+   MAIN CONTAINER
+   ========================================================== */
+
+.container{
+
+    width:100%;
+
+    max-width:1100px;
+
+    margin:auto;
+
+    padding:20px 15px 100px;
+
+}
+
+
+/* ==========================================================
+   PAGE TITLE
+   ========================================================== */
+
+.page-title{
+
+    font-size:25px;
+
+    font-weight:800;
+
+    margin-bottom:5px;
+
+    color:
+        var(--sk-text);
+
+}
+
+
+.page-subtitle{
+
+    color:
+        var(--sk-text-secondary);
+
+    font-size:13px;
+
+    margin-bottom:20px;
+
+}
+
+
+/* ==========================================================
+   EMPTY CART
+   ========================================================== */
+
+.empty-cart{
+
+    display:none;
+
+    background:
+        var(--sk-surface);
+
+    color:
+        var(--sk-text);
+
+    border-radius:18px;
+
+    padding:55px 20px;
+
+    text-align:center;
+
+    box-shadow:
+        var(--sk-shadow);
+
+}
+
+
+.empty-icon{
+
+    width:90px;
+
+    height:90px;
+
+    margin:0 auto 20px;
+
+    background:
+        var(--sk-icon-bg);
+
+    color:
+        var(--sk-primary);
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:38px;
+
+}
+
+
+.empty-cart h2{
+
+    font-size:20px;
+
+    margin-bottom:8px;
+
+}
+
+
+.empty-cart p{
+
+    color:
+        var(--sk-text-secondary);
+
+    font-size:14px;
+
+    margin-bottom:22px;
+
+}
+
+
+/* ==========================================================
+   SHOP BUTTON
+   ========================================================== */
+
+.shop-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    background:
+        var(--sk-primary);
+
+    color:#ffffff;
+
+    border-radius:10px;
+
+    padding:12px 20px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+}
+
+
+.shop-btn:hover{
+
+    background:
+        var(--sk-primary-dark);
+
+}
+
+
+/* ==========================================================
+   CART LAYOUT
+   ========================================================== */
+
+.cart-layout{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 350px;
+
+    gap:20px;
+
+    align-items:start;
+
+}
+
+
+/* ==========================================================
+   CART CARD
+   ========================================================== */
+
+.cart-card{
+
+    background:
+        var(--sk-surface);
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    box-shadow:
+        var(--sk-shadow);
+
+}
+
+
+.cart-card-header{
+
+    padding:16px;
+
+    border-bottom:
+        1px solid var(--sk-border-light);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+
+.cart-card-header strong{
+
+    color:
+        var(--sk-text);
+
+    font-size:16px;
+
+}
+
+
+/* ==========================================================
+   CLEAR BUTTON
+   ========================================================== */
+
+.clear-btn{
+
+    background:none;
+
+    color:
+        var(--sk-danger);
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+
+.clear-btn:hover{
+
+    opacity:.75;
+
+}
+
+
+/* ==========================================================
+   CART ITEM
+   ========================================================== */
+
+.cart-item{
+
+    display:flex;
+
+    gap:14px;
+
+    padding:16px;
+
+    border-bottom:
+        1px solid var(--sk-border-light);
+
+}
+
+
+.cart-item:last-child{
+
+    border-bottom:0;
+
+}
+
+
+/* ==========================================================
+   PRODUCT IMAGE
+   ========================================================== */
+
+.product-image{
+
+    width:95px;
+
+    height:95px;
+
+    flex-shrink:0;
+
+    background:
+        var(--sk-surface-2);
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.product-image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+}
+
+
+/* ==========================================================
+   PRODUCT DETAILS
+   ========================================================== */
+
+.product-details{
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+
+.product-name{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    line-height:1.4;
+
+    margin-bottom:5px;
+
+    color:
+        var(--sk-text);
+
+}
+
+
+.product-description{
+
+    font-size:11px;
+
+    color:
+        var(--sk-text-secondary);
+
+    margin-bottom:7px;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+
+
+/* ==========================================================
+   PRICE
+   ========================================================== */
+
+.product-price{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    margin-bottom:10px;
+
+}
+
+
+.current-price{
+
+    font-size:15px;
+
+    font-weight:800;
+
+    color:
+        var(--sk-text);
+
+}
+
+
+.old-price{
+
+    color:
+        var(--sk-text-muted);
+
+    text-decoration:line-through;
+
+    font-size:11px;
+
+}
+
+
+.discount{
+
+    color:
+        var(--sk-success);
+
+    font-size:10px;
+
+    font-weight:700;
+
+}
+
+
+/* ==========================================================
+   ITEM BOTTOM
+   ========================================================== */
+
+.item-bottom{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+}
+
+
+/* ==========================================================
+   QUANTITY
+   ========================================================== */
+
+.quantity-box{
+
+    display:flex;
+
+    align-items:center;
+
+    border:
+        1px solid var(--sk-border);
+
+    border-radius:8px;
+
+    overflow:hidden;
+
+}
+
+
+.qty-btn{
+
+    width:29px;
+
+    height:29px;
+
+    background:
+        var(--sk-surface-2);
+
+    color:
+        var(--sk-text);
+
+    font-size:13px;
+
+}
+
+
+.qty-btn:hover{
+
+    background:
+        var(--sk-primary);
+
+    color:#ffffff;
+
+}
+
+
+.qty-value{
+
+    width:30px;
+
+    text-align:center;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    color:
+        var(--sk-text);
+
+}
+
+
+/* ==========================================================
+   ACTION BUTTONS
+   ========================================================== */
+
+.item-actions{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+
+.action-btn{
+
+    background:none;
+
+    font-size:11px;
+
+    color:
+        var(--sk-text-secondary);
+
+}
+
+
+.action-btn:hover{
+
+    color:
+        var(--sk-primary);
+
+}
+
+
+.remove-btn:hover{
+
+    color:
+        var(--sk-danger);
+
+}
+
+
+/* ==========================================================
+   SUMMARY CARD
+   ========================================================== */
+
+.summary-card{
+
+    background:
+        var(--sk-surface);
+
+    color:
+        var(--sk-text);
+
+    border-radius:16px;
+
+    padding:18px;
+
+    box-shadow:
+        var(--sk-shadow);
+
+    position:sticky;
+
+    top:84px;
+
+}
+
+
+.summary-title{
+
+    font-size:17px;
+
+    font-weight:800;
+
+    margin-bottom:17px;
+
+    color:
+        var(--sk-text);
+
+}
+
+
+/* ==========================================================
+   SUMMARY ROW
+   ========================================================== */
+
+.summary-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    font-size:13px;
+
+    margin-bottom:13px;
+
+}
+
+
+.summary-row span:first-child{
+
+    color:
+        var(--sk-text-secondary);
+
+}
+
+
+.summary-row span:last-child{
+
+    font-weight:600;
+
+    color:
+        var(--sk-text);
+
+}
+
+
+.discount-row span:last-child{
+
+    color:
+        var(--sk-success);
+
+}
+
+
+.delivery-free{
+
+    color:
+        var(--sk-success) !important;
+
+}
+
+
+/* ==========================================================
+   TOTAL
+   ========================================================== */
+
+.total-row{
+
+    border-top:
+        1px dashed var(--sk-border);
+
+    padding-top:15px;
+
+    margin-top:5px;
+
+    font-size:16px;
+
+}
+
+
+.total-row span:first-child{
+
+    color:
+        var(--sk-text);
+
+    font-weight:800;
+
+}
+
+
+.total-row span:last-child{
+
+    font-size:19px;
+
+    font-weight:800;
+
+    color:
+        var(--sk-text);
+
+}
+
+
+/* ==========================================================
+   COUPON
+   ========================================================== */
+
+.coupon-title{
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:
+        var(--sk-text);
+
+    margin:20px 0 8px;
+
+}
+
+
+.coupon-box{
+
+    display:flex;
+
+    gap:7px;
+
+}
+
+
+.coupon-box input{
+
+    flex:1;
+
+    min-width:0;
+
+    height:40px;
+
+    border:
+        1px solid var(--sk-border);
+
+    border-radius:8px;
+
+    padding:0 11px;
+
+    outline:none;
+
+    font-size:12px;
+
+    background:
+        var(--sk-input);
+
+    color:
+        var(--sk-text);
+
+}
+
+
+.coupon-box input::placeholder{
+
+    color:
+        var(--sk-text-muted);
+
+}
+
+
+.coupon-box input:focus{
+
+    border-color:
+        var(--sk-primary);
+
+}
+
+
+/* ==========================================================
+   APPLY COUPON
+   ========================================================== */
+
+.apply-btn{
+
+    height:40px;
+
+    padding:0 13px;
+
+    border-radius:8px;
+
+    background:
+        var(--sk-primary);
+
+    color:#ffffff;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+
+.apply-btn:hover{
+
+    background:
+        var(--sk-primary-dark);
+
+}
+
+
+/* ==========================================================
+   COUPON MESSAGE
+   ========================================================== */
+
+.coupon-message{
+
+    font-size:11px;
+
+    margin-top:7px;
+
+    min-height:14px;
+
+    color:
+        var(--sk-text-secondary);
+
+}
+
+
+/* ==========================================================
+   CHECKOUT BUTTON
+   ========================================================== */
+
+.checkout-btn{
+
+    width:100%;
+
+    height:48px;
+
+    margin-top:20px;
+
+    border-radius:10px;
+
+    background:
+        var(--sk-warning);
+
+    color:
+        var(--sk-warning-text);
+
+    font-size:14px;
+
+    font-weight:800;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+}
+
+
+.checkout-btn:hover{
+
+    filter:brightness(.95);
+
+}
+
+
+/* ==========================================================
+   CONTINUE SHOPPING
+   ========================================================== */
+
+.continue-btn{
+
+    width:100%;
+
+    height:42px;
+
+    margin-top:10px;
+
+    border:
+        1px solid var(--sk-primary);
+
+    background:
+        var(--sk-surface);
+
+    color:
+        var(--sk-primary);
+
+    border-radius:10px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+
+.continue-btn:hover{
+
+    background:
+        var(--sk-primary);
+
+    color:#ffffff;
+
+}
+
+
+/* ==========================================================
+   BENEFITS
+   ========================================================== */
+
+.benefits{
+
+    margin-top:15px;
+
+    padding-top:15px;
+
+    border-top:
+        1px solid var(--sk-border-light);
+
+}
+
+
+.benefit{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:12px;
+
+}
+
+
+.benefit:last-child{
+
+    margin-bottom:0;
+
+}
+
+
+.benefit-icon{
+
+    width:30px;
+
+    height:30px;
+
+    border-radius:50%;
+
+    background:
+        var(--sk-icon-bg);
+
+    color:
+        var(--sk-primary);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:12px;
+
+}
+
+
+.benefit-text{
+
+    font-size:11px;
+
+    color:
+        var(--sk-text-secondary);
+
+}
+
+
+.benefit-text strong{
+
+    display:block;
+
+    color:
+        var(--sk-text);
+
+    margin-bottom:2px;
+
+}
+
+
+/* ==========================================================
+   TOAST
+   ========================================================== */
+
+.toast{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:25px;
+
+    transform:
+        translate(-50%,120px);
+
+    z-index:9999;
+
+    background:#111827;
+
+    color:#ffffff;
+
+    padding:12px 17px;
+
+    border-radius:9px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.2);
+
+    transition:.3s;
+
+    white-space:nowrap;
+
+}
+
+
+.toast.show{
+
+    transform:
+        translate(-50%,0);
+
+}
+
+
+/* ==========================================================
+   DARK MODE
+   ========================================================== */
+
+body.dark-mode{
+
+    --sk-bg:#101010;
+
+    --sk-surface:#1c1c1c;
+
+    --sk-surface-2:#252525;
+
+    --sk-text:#ffffff;
+
+    --sk-text-secondary:#b8b8b8;
+
+    --sk-text-muted:#8d8d8d;
+
+    --sk-border:#353535;
+
+    --sk-border-light:#303030;
+
+    --sk-input:#202020;
+
+    --sk-header:#1b1b1b;
+
+    --sk-icon-bg:#202d3b;
+
+}
+
+
+/* ==========================================================
+   DARK MODE - BODY
+   ========================================================== */
+
+body.dark-mode{
+
+    background:
+        var(--sk-bg);
+
+    color:
+        var(--sk-text);
+
+}
+
+
+/* ==========================================================
+   DARK MODE - HEADER
+   ========================================================== */
+
+body.dark-mode .header{
+
+    background:
+        var(--sk-header);
+
+    border-bottom-color:
+        var(--sk-border);
+
+}
+
+
+body.dark-mode .logo-text{
+
+    color:#ffffff;
+
+}
+
+
+body.dark-mode .back-btn{
+
+    background:
+        #252525;
+
+    color:#ffffff;
+
+}
+
+
+/* ==========================================================
+   DARK MODE - CART
+   ========================================================== */
+
+body.dark-mode .cart-card,
+body.dark-mode .summary-card,
+body.dark-mode .empty-cart{
+
+    background:
+        var(--sk-surface);
+
+    color:
+        #ffffff;
+
+}
+
+
+body.dark-mode .cart-card-header{
+
+    border-bottom-color:
+        var(--sk-border-light);
+
+}
+
+
+body.dark-mode .cart-item{
+
+    border-bottom-color:
+        var(--sk-border-light);
+
+}
+
+
+/* ==========================================================
+   DARK MODE - PRODUCT
+   ========================================================== */
+
+body.dark-mode .product-name,
+body.dark-mode .current-price,
+body.dark-mode .total-row span:first-child,
+body.dark-mode .total-row span:last-child,
+body.dark-mode .summary-title,
+body.dark-mode .coupon-title,
+body.dark-mode .benefit-text strong{
+
+    color:#ffffff;
+
+}
+
+
+/* ==========================================================
+   DARK MODE - QUANTITY
+   ========================================================== */
+
+body.dark-mode .quantity-box{
+
+    border-color:
+        var(--sk-border);
+
+}
+
+
+body.dark-mode .qty-btn{
+
+    background:
+        #252525;
+
+    color:#ffffff;
+
+}
+
+
+/* ==========================================================
+   DARK MODE - INPUT
+   ========================================================== */
+
+body.dark-mode .coupon-box input{
+
+    background:
+        var(--sk-input);
+
+    color:#ffffff;
+
+    border-color:
+        var(--sk-border);
+
+}
+
+
+/* ==========================================================
+   DARK MODE - CONTINUE
+   ========================================================== */
+
+body.dark-mode .continue-btn{
+
+    background:
+        var(--sk-surface);
+
+}
+
+
+/* ==========================================================
+   DARK MODE - TOAST
+   ========================================================== */
+
+body.dark-mode .toast{
+
+    background:#ffffff;
+
+    color:#111111;
+
+}
+
+
+/* ==========================================================
+   FONT SIZE - SMALL
+   ========================================================== */
+
+body.font-small{
+
+    font-size:14px;
+
+}
+
+
+body.font-small .page-title{
+
+    font-size:22px;
+
+}
+
+
+body.font-small .page-subtitle{
+
+    font-size:12px;
+
+}
+
+
+body.font-small .product-name{
+
+    font-size:13px;
+
+}
+
+
+/* ==========================================================
+   FONT SIZE - MEDIUM
+   ========================================================== */
+
+body.font-medium{
+
+    font-size:16px;
+
+}
+
+
+body.font-medium .page-title{
+
+    font-size:25px;
+
+}
+
+
+/* ==========================================================
+   FONT SIZE - LARGE
+   ========================================================== */
+
+body.font-large{
+
+    font-size:18px;
+
+}
+
+
+body.font-large .page-title{
+
+    font-size:28px;
+
+}
+
+
+body.font-large .page-subtitle{
+
+    font-size:15px;
+
+}
+
+
+body.font-large .product-name{
+
+    font-size:16px;
+
+}
+
+
+body.font-large .summary-title{
+
+    font-size:19px;
+
+}
+
+
+/* ==========================================================
+   BLUE THEME
+   ========================================================== */
+
+body.theme-blue{
+
+    --sk-primary:#087cff;
+
+    --sk-primary-dark:#0067d9;
+
+    --sk-icon-color:#087cff;
+
+}
+
+
+body.theme-blue .logo-icon{
+
+    background:#087cff;
+
+}
+
+
+body.theme-blue .apply-btn,
+body.theme-blue .shop-btn{
+
+    background:#087cff;
+
+}
+
+
+body.theme-blue .back-btn:hover{
+
+    background:#087cff;
+
+    color:#ffffff;
+
+}
+
+
+/* ==========================================================
+   GREEN THEME
+   ========================================================== */
+
+body.theme-green{
+
+    --sk-primary:#16a085;
+
+    --sk-primary-dark:#0e7c66;
+
+    --sk-icon-color:#16a085;
+
+}
+
+
+body.theme-green .logo-icon{
+
+    background:#16a085;
+
+}
+
+
+body.theme-green .apply-btn,
+body.theme-green .shop-btn{
+
+    background:#16a085;
+
+}
+
+
+/* ==========================================================
+   RED THEME
+   ========================================================== */
+
+body.theme-red{
+
+    --sk-primary:#e53935;
+
+    --sk-primary-dark:#c62828;
+
+    --sk-icon-color:#e53935;
+
+}
+
+
+body.theme-red .logo-icon{
+
+    background:#e53935;
+
+}
+
+
+body.theme-red .apply-btn,
+body.theme-red .shop-btn{
+
+    background:#e53935;
+
+}
+
+
+/* ==========================================================
+   ORANGE THEME
+   ========================================================== */
+
+body.theme-orange{
+
+    --sk-primary:#ff9800;
+
+    --sk-primary-dark:#ef6c00;
+
+    --sk-icon-color:#ff9800;
+
+}
+
+
+body.theme-orange .logo-icon{
+
+    background:#ff9800;
+
+}
+
+
+body.theme-orange .apply-btn,
+body.theme-orange .shop-btn{
+
+    background:#ff9800;
+
+}
+
+
+/* ==========================================================
+   WHITE THEME
+   ========================================================== */
+
+body.theme-white{
+
+    --sk-primary:#087cff;
+
+    --sk-primary-dark:#0067d9;
+
+    --sk-icon-color:#087cff;
+
+}
+
+
+/* ==========================================================
+   DARK + THEME ACCENT
+   ========================================================== */
+
+body.dark-mode.theme-blue{
+
+    --sk-primary:#4d8dff;
+
+}
+
+
+body.dark-mode.theme-green{
+
+    --sk-primary:#20c997;
+
+}
+
+
+body.dark-mode.theme-red{
+
+    --sk-primary:#ff5c5c;
+
+}
+
+
+body.dark-mode.theme-orange{
+
+    --sk-primary:#ffb74d;
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media(max-width:700px){
+
+    .container{
+
+        padding:
+            17px 10px 90px;
+
+    }
+
+
+    .cart-layout{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .summary-card{
+
+        position:static;
+
+    }
+
+
+    .page-title{
+
+        font-size:22px;
+
+    }
+
+
+    .product-image{
+
+        width:82px;
+
+        height:82px;
+
+    }
+
+
+    .cart-item{
+
+        gap:11px;
+
+        padding:13px;
+
+    }
+
+
+    .product-name{
+
+        font-size:13px;
+
+    }
+
+
+    .summary-card{
+
+        padding:16px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   SMALL PHONES
+   ========================================================== */
+
+@media(max-width:380px){
+
+    .logo-text{
+
+        font-size:17px;
+
+    }
+
+
+    .back-btn{
+
+        width:36px;
+
+        height:36px;
+
+    }
+
+
+    .cart-header{
+
+        width:38px;
+
+        height:38px;
+
+    }
+
+
+    .product-image{
+
+        width:72px;
+
+        height:72px;
+
+    }
+
+
+    .item-actions{
+
+        gap:5px;
+
+    }
+
+
+    .action-btn{
+
+        font-size:10px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   SCROLLBAR
+   ========================================================== */
+
+::-webkit-scrollbar{
+
+    width:6px;
+
+    height:6px;
+
+}
+
+
+::-webkit-scrollbar-thumb{
+
+    background:
+        var(--sk-primary);
+
+    border-radius:20px;
+
+}
+
+
+::-webkit-scrollbar-track{
+
+    background:
+        var(--sk-surface-2);
+
+}
+
+
+/* ==========================================================
+   SELECTION
+   ========================================================== */
+
+::selection{
+
+    background:
+        var(--sk-primary);
+
+    color:#ffffff;
+
+}
+
+/* ==========================================================
+   SWIFTKART WELCOME SECTION
+   ========================================================== */
+
+.welcome {
+    background: #ffffff !important;
+    color: #111827;
+
+    padding: 18px 16px;
+    margin: 15px 10px;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 3px 15px rgba(0,0,0,.05);
+
+    border: 1px solid #edf0f3;
+}
+
+.welcome h3 {
+    color: #111827 !important;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    margin-bottom: 4px;
+}
+
+.welcome p {
+    color: #6b7280 !important;
+
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* ==========================================================
+   DARK MODE
+   ========================================================== */
+
+body.dark-mode .welcome {
+    background: #1c1c1c !important;
+    color: #ffffff;
+    border-color: #353535;
+}
+
+body.dark-mode .welcome h3 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .welcome p {
+    color: #b8b8b8 !important;
+}
+
+
+/* ==========================================================
+   THEME SUPPORT
+   ========================================================== */
+
+body.theme-blue .welcome {
+    border-left: 4px solid #087cff;
+}
+
+body.theme-green .welcome {
+    border-left: 4px solid #16a085;
+}
+
+body.theme-red .welcome {
+    border-left: 4px solid #e53935;
+}
+
+body.theme-orange .welcome {
+    border-left: 4px solid #ff9800;
+}
+/* ==========================================================
+   END
+   ========================================================== */
+   /* ==========================================================
+   SWIFTKART SIGNUP PAGE
+   GLOBAL.CSS SUPPORT
+   ========================================================== */
+
+
+/* ==========================================================
+   SIGNUP PAGE BACKGROUND
+   ========================================================== */
+
+.signup-page {
+    width: 100%;
+    min-height: 100vh;
+
+    background: var(--sk-bg);
+
+    color: var(--sk-text);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        background-color .25s ease,
+        color .25s ease;
+}
+
+
+/* ==========================================================
+   SIGNUP CARD
+   ========================================================== */
+
+.signup-card {
+    background: var(--sk-surface);
+
+    color: var(--sk-text);
+
+    border: 1px solid var(--sk-border);
+
+    box-shadow: var(--sk-shadow);
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease;
+}
+
+
+/* ==========================================================
+   LOGO
+   ========================================================== */
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-container .logo {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+
+/* ==========================================================
+   SIGNUP TITLE
+   ========================================================== */
+
+.signup-card h1 {
+    color: var(--sk-text);
+}
+
+.signup-card .subtitle {
+    color: var(--sk-text-secondary);
+}
+
+
+/* ==========================================================
+   FORM LABELS
+   ========================================================== */
+
+.signup-card label {
+    color: var(--sk-text);
+}
+
+
+/* ==========================================================
+   INPUTS
+   ========================================================== */
+
+.signup-card input {
+    background: var(--sk-input);
+
+    color: var(--sk-text);
+
+    border-color: var(--sk-border);
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease;
+}
+
+
+.signup-card input::placeholder {
+    color: var(--sk-text-muted);
+}
+
+
+.signup-card input:focus {
+    border-color: var(--sk-primary);
+}
+
+
+/* ==========================================================
+   PASSWORD BOX
+   ========================================================== */
+
+.password-box {
+    background: var(--sk-input);
+
+    border-color: var(--sk-border);
+}
+
+
+.password-box input {
+    background: transparent;
+
+    border-color: transparent;
+}
+
+
+/* ==========================================================
+   SHOW PASSWORD
+   ========================================================== */
+
+.show-password {
+    color: var(--sk-text-secondary);
+
+    background: transparent;
+}
+
+
+.show-password:hover {
+    color: var(--sk-primary);
+}
+
+
+/* ==========================================================
+   TERMS CHECKBOX
+   ========================================================== */
+
+.terms input[type="checkbox"] {
+    accent-color: var(--sk-primary);
+}
+
+
+/* ==========================================================
+   SIGNUP BUTTON
+   ========================================================== */
+
+.signup-btn {
+    background: var(--sk-primary);
+
+    color: #ffffff;
+}
+
+
+.signup-btn:hover {
+    background: var(--sk-primary-dark);
+}
+
+
+/* ==========================================================
+   LOGIN LINK
+   ========================================================== */
+
+.login-link {
+    color: var(--sk-text-secondary);
+}
+
+
+.login-link a {
+    color: var(--sk-primary);
+
+    font-weight: 700;
+}
+
+
+.login-link a:hover {
+    color: var(--sk-primary-dark);
+}
+
+
+/* ==========================================================
+   HOME LINK
+   ========================================================== */
+
+.home-link {
+    color: var(--sk-primary);
+
+    font-weight: 600;
+}
+
+
+.home-link:hover {
+    color: var(--sk-primary-dark);
+}
+
+
+/* ==========================================================
+   MESSAGE BOX
+   ========================================================== */
+
+.message-box {
+    color: var(--sk-text);
+}
+
+
+/* ==========================================================
+   BUTTON LOADER
+   ========================================================== */
+
+.button-loader {
+    border-color: rgba(255,255,255,.35);
+
+    border-top-color: #ffffff;
+}
+
+
+/* ==========================================================
+   DARK MODE
+   ========================================================== */
+
+body.dark-mode .signup-page {
+    background: var(--sk-bg);
+    color: var(--sk-text);
+}
+
+
+body.dark-mode .signup-card {
+    background: var(--sk-surface);
+    color: var(--sk-text);
+
+    border-color: var(--sk-border);
+}
+
+
+body.dark-mode .signup-card h1 {
+    color: #ffffff;
+}
+
+
+body.dark-mode .signup-card .subtitle {
+    color: var(--sk-text-secondary);
+}
+
+
+body.dark-mode .signup-card label {
+    color: #ffffff;
+}
+
+
+body.dark-mode .signup-card input {
+    background: var(--sk-input);
+
+    color: #ffffff;
+
+    border-color: var(--sk-border);
+}
+
+
+body.dark-mode .signup-card input::placeholder {
+    color: var(--sk-text-muted);
+}
+
+
+body.dark-mode .password-box {
+    background: var(--sk-input);
+
+    border-color: var(--sk-border);
+}
+
+
+body.dark-mode .show-password {
+    color: var(--sk-text-secondary);
+}
+
+
+body.dark-mode .terms {
+    color: var(--sk-text-secondary);
+}
+
+
+body.dark-mode .login-link {
+    color: var(--sk-text-secondary);
+}
+
+
+/* ==========================================================
+   BLUE THEME
+   ========================================================== */
+
+body.theme-blue .signup-btn {
+    background: #087cff;
+}
+
+body.theme-blue .signup-card input:focus {
+    border-color: #087cff;
+}
+
+
+/* ==========================================================
+   GREEN THEME
+   ========================================================== */
+
+body.theme-green .signup-btn {
+    background: #16a085;
+}
+
+body.theme-green .signup-card input:focus {
+    border-color: #16a085;
+}
+
+
+/* ==========================================================
+   RED THEME
+   ========================================================== */
+
+body.theme-red .signup-btn {
+    background: #e53935;
+}
+
+body.theme-red .signup-card input:focus {
+    border-color: #e53935;
+}
+
+
+/* ==========================================================
+   ORANGE THEME
+   ========================================================== */
+
+body.theme-orange .signup-btn {
+    background: #ff9800;
+}
+
+body.theme-orange .signup-card input:focus {
+    border-color: #ff9800;
+}
+
+
+/* ==========================================================
+   WHITE THEME
+   ========================================================== */
+
+body.theme-white .signup-btn {
+    background: #087cff;
+}
+
+body.theme-white .signup-card input:focus {
+    border-color: #087cff;
+}
+
+
+/* ==========================================================
+   FONT SIZE SUPPORT
+   ========================================================== */
+
+body.font-small .signup-card {
+    font-size: 14px;
+}
+
+
+body.font-medium .signup-card {
+    font-size: 16px;
+}
+
+
+body.font-large .signup-card {
+    font-size: 18px;
+}
+
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width: 600px) {
+
+    .signup-page {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+}
+/* ==========================================================
+   SWIFTKART LOGIN PAGE
+   GLOBAL.CSS SUPPORT
+   ========================================================== */
+
+
+/* ==========================================================
+   LOGIN PAGE
+   ========================================================== */
+
+.login-page {
+
+    width: 100%;
+    min-height: 100vh;
+
+    background: var(--sk-bg);
+    color: var(--sk-text);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        background-color .25s ease,
+        color .25s ease;
+}
+
+
+/* ==========================================================
+   LOGIN CARD
+   ========================================================== */
+
+.login-card {
+
+    background: var(--sk-surface);
+    color: var(--sk-text);
+
+    border: 1px solid var(--sk-border);
+
+    box-shadow: var(--sk-shadow);
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease;
+}
+
+
+/* ==========================================================
+   LOGO
+   ========================================================== */
+
+.login-card .logo-container {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.login-card .logo {
+
+    max-width: 100%;
+    object-fit: contain;
+
+}
+
+
+/* ==========================================================
+   TITLE
+   ========================================================== */
+
+.login-card h1 {
+
+    color: var(--sk-text);
+
+}
+
+.login-card .subtitle {
+
+    color: var(--sk-text-secondary);
+
+}
+
+
+/* ==========================================================
+   LABELS
+   ========================================================== */
+
+.login-card label {
+
+    color: var(--sk-text);
+
+}
+
+
+/* ==========================================================
+   INPUTS
+   ========================================================== */
+
+.login-card input {
+
+    background: var(--sk-input);
+
+    color: var(--sk-text);
+
+    border-color: var(--sk-border);
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease;
+
+}
+
+
+.login-card input::placeholder {
+
+    color: var(--sk-text-muted);
+
+}
+
+
+.login-card input:focus {
+
+    border-color: var(--sk-primary);
+
+}
+
+
+/* ==========================================================
+   PASSWORD BOX
+   ========================================================== */
+
+.login-card .password-box {
+
+    background: var(--sk-input);
+
+    border-color: var(--sk-border);
+
+}
+
+
+.login-card .password-box input {
+
+    background: transparent;
+
+    border-color: transparent;
+
+}
+
+
+/* ==========================================================
+   SHOW PASSWORD
+   ========================================================== */
+
+.login-card .show-password {
+
+    background: transparent;
+
+    color: var(--sk-text-secondary);
+
+}
+
+
+.login-card .show-password:hover {
+
+    color: var(--sk-primary);
+
+}
+
+
+/* ==========================================================
+   REMEMBER ME
+   ========================================================== */
+
+.login-card .remember input[type="checkbox"] {
+
+    accent-color: var(--sk-primary);
+
+}
+
+
+/* ==========================================================
+   FORGOT PASSWORD
+   ========================================================== */
+
+.login-card .forgot-link {
+
+    color: var(--sk-primary);
+
+    font-weight: 600;
+
+}
+
+
+.login-card .forgot-link:hover {
+
+    color: var(--sk-primary-dark);
+
+}
+
+
+/* ==========================================================
+   LOGIN BUTTON
+   ========================================================== */
+
+.login-btn {
+
+    background: var(--sk-primary);
+
+    color: #ffffff;
+
+}
+
+
+.login-btn:hover {
+
+    background: var(--sk-primary-dark);
+
+}
+
+
+/* ==========================================================
+   SIGNUP LINK
+   ========================================================== */
+
+.login-card .signup-link {
+
+    color: var(--sk-text-secondary);
+
+}
+
+
+.login-card .signup-link a {
+
+    color: var(--sk-primary);
+
+    font-weight: 700;
+
+}
+
+
+.login-card .signup-link a:hover {
+
+    color: var(--sk-primary-dark);
+
+}
+
+
+/* ==========================================================
+   HOME LINK
+   ========================================================== */
+
+.login-card .home-link {
+
+    color: var(--sk-primary);
+
+    font-weight: 600;
+
+}
+
+
+.login-card .home-link:hover {
+
+    color: var(--sk-primary-dark);
+
+}
+
+
+/* ==========================================================
+   MESSAGE BOX
+   ========================================================== */
+
+.login-card .message-box {
+
+    color: var(--sk-text);
+
+}
+
+
+/* ==========================================================
+   BUTTON LOADER
+   ========================================================== */
+
+.login-card .button-loader {
+
+    border-color: rgba(255,255,255,.35);
+
+    border-top-color: #ffffff;
+
+}
+
+
+/* ==========================================================
+   DARK MODE
+   ========================================================== */
+
+body.dark-mode .login-page {
+
+    background: var(--sk-bg);
+
+    color: var(--sk-text);
+
+}
+
+
+body.dark-mode .login-card {
+
+    background: var(--sk-surface);
+
+    color: var(--sk-text);
+
+    border-color: var(--sk-border);
+
+}
+
+
+body.dark-mode .login-card h1 {
+
+    color: #ffffff;
+
+}
+
+
+body.dark-mode .login-card .subtitle {
+
+    color: var(--sk-text-secondary);
+
+}
+
+
+body.dark-mode .login-card label {
+
+    color: #ffffff;
+
+}
+
+
+body.dark-mode .login-card input {
+
+    background: var(--sk-input);
+
+    color: #ffffff;
+
+    border-color: var(--sk-border);
+
+}
+
+
+body.dark-mode .login-card input::placeholder {
+
+    color: var(--sk-text-muted);
+
+}
+
+
+body.dark-mode .login-card .password-box {
+
+    background: var(--sk-input);
+
+    border-color: var(--sk-border);
+
+}
+
+
+body.dark-mode .login-card .show-password {
+
+    color: var(--sk-text-secondary);
+
+}
+
+
+body.dark-mode .login-card .remember {
+
+    color: #ffffff;
+
+}
+
+
+body.dark-mode .login-card .signup-link {
+
+    color: var(--sk-text-secondary);
+
+}
+
+
+/* ==========================================================
+   BLUE THEME
+   ========================================================== */
+
+body.theme-blue .login-btn {
+
+    background: #087cff;
+
+}
+
+
+body.theme-blue .login-card input:focus {
+
+    border-color: #087cff;
+
+}
+
+
+/* ==========================================================
+   GREEN THEME
+   ========================================================== */
+
+body.theme-green .login-btn {
+
+    background: #16a085;
+
+}
+
+
+body.theme-green .login-card input:focus {
+
+    border-color: #16a085;
+
+}
+
+
+/* ==========================================================
+   RED THEME
+   ========================================================== */
+
+body.theme-red .login-btn {
+
+    background: #e53935;
+
+}
+
+
+body.theme-red .login-card input:focus {
+
+    border-color: #e53935;
+
+}
+
+
+/* ==========================================================
+   ORANGE THEME
+   ========================================================== */
+
+body.theme-orange .login-btn {
+
+    background: #ff9800;
+
+}
+
+
+body.theme-orange .login-card input:focus {
+
+    border-color: #ff9800;
+
+}
+
+
+/* ==========================================================
+   WHITE THEME
+   ========================================================== */
+
+body.theme-white .login-btn {
+
+    background: #087cff;
+
+}
+
+
+body.theme-white .login-card input:focus {
+
+    border-color: #087cff;
+
+}
+
+
+/* ==========================================================
+   FONT SIZE SUPPORT
+   ========================================================== */
+
+body.font-small .login-card {
+
+    font-size: 14px;
+
+}
+
+
+body.font-medium .login-card {
+
+    font-size: 16px;
+
+}
+
+
+body.font-large .login-card {
+
+    font-size: 18px;
+
+}
+
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width: 600px) {
+
+    .login-page {
+
+        padding: 15px;
+
+        align-items: flex-start;
+
+    }
+
+}

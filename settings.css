@@ -1,0 +1,1226 @@
+/* ==========================================================
+   SWIFTKART SETTINGS.CSS
+   Complete Settings Page
+   Compatible with settings.html + settings.js
+   ========================================================== */
+
+
+/* ==========================================================
+   RESET
+   ========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    color: #222;
+    min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+
+.settings-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 18px;
+
+    background: #131921;
+    color: white;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.back-btn {
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.2s;
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.settings-header h1 {
+    margin-left: 12px;
+    font-size: 22px;
+}
+
+
+/* ==========================================================
+   MAIN CONTAINER
+   ========================================================== */
+
+.settings-container {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 25px auto;
+
+    padding: 0 15px 40px;
+}
+
+
+/* ==========================================================
+   PROFILE MINI CARD
+   ========================================================== */
+
+.profile-card {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    margin-bottom: 20px;
+
+    background: white;
+
+    border-radius: 14px;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.profile-avatar {
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    background: #00a8ff;
+
+    border: 3px solid #00a8ff;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.profile-info p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* ==========================================================
+   SETTINGS SECTION
+   ========================================================== */
+
+.settings-section {
+    background: white;
+
+    border-radius: 14px;
+
+    margin-bottom: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+}
+
+.settings-title {
+    padding: 17px 20px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    border-bottom: 1px solid #eee;
+}
+
+
+/* ==========================================================
+   SETTING ROW
+   ========================================================== */
+
+.setting-row {
+    min-height: 65px;
+
+    padding: 14px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    border-bottom: 1px solid #eee;
+}
+
+.setting-row:last-child {
+    border-bottom: none;
+}
+
+.setting-info {
+    flex: 1;
+}
+
+.setting-info h3 {
+    font-size: 16px;
+
+    margin-bottom: 4px;
+}
+
+.setting-info p {
+    font-size: 13px;
+
+    color: #777;
+
+    line-height: 1.4;
+}
+
+
+/* ==========================================================
+   SELECT
+   ========================================================== */
+
+.setting-select {
+    min-width: 140px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 8px;
+
+    background: white;
+
+    color: #222;
+
+    font-size: 14px;
+
+    outline: none;
+
+    cursor: pointer;
+}
+
+.setting-select:focus {
+    border-color: #00a8ff;
+}
+
+
+/* ==========================================================
+   TOGGLE SWITCH
+   ========================================================== */
+
+.switch {
+    position: relative;
+
+    width: 52px;
+    height: 30px;
+
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+
+    inset: 0;
+
+    cursor: pointer;
+
+    background: #ccc;
+
+    border-radius: 30px;
+
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+
+    position: absolute;
+
+    width: 22px;
+    height: 22px;
+
+    left: 4px;
+    top: 4px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    transition: 0.3s;
+
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+
+.switch input:checked + .slider {
+    background: #00a8ff;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(22px);
+}
+
+
+/* ==========================================================
+   COLOR THEME
+   ========================================================== */
+
+.theme-options {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.theme-btn {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    border: 3px solid transparent;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.theme-btn:hover {
+    transform: scale(1.08);
+}
+
+.theme-btn.active {
+    border-color: #111;
+
+    box-shadow: 0 0 0 2px white,
+                0 0 0 4px #111;
+}
+
+.theme-blue {
+    background: #00a8ff;
+}
+
+.theme-green {
+    background: #2ecc71;
+}
+
+.theme-white {
+    background: #fff;
+}
+
+.theme-red {
+    background: #e74c3c;
+}
+
+.theme-orange {
+    background: #ff9900;
+}
+
+
+/* ==========================================================
+   ACTION BUTTONS
+   ========================================================== */
+
+.settings-button {
+    width: 100%;
+
+    padding: 14px 18px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #222;
+
+    text-align: left;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.settings-button:hover {
+    background: #f2f2f2;
+}
+
+.settings-button.danger {
+    color: #e53935;
+}
+
+
+/* ==========================================================
+   SAVE BUTTON
+   ========================================================== */
+
+.save-settings-btn {
+    width: 100%;
+
+    padding: 15px;
+
+    margin-top: 5px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #00a8ff;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.save-settings-btn:hover {
+    transform: translateY(-1px);
+
+    opacity: 0.9;
+}
+
+.save-settings-btn:active {
+    transform: scale(0.98);
+}
+
+
+/* ==========================================================
+   RESET BUTTON
+   ========================================================== */
+
+.reset-settings-btn {
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 10px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 10px;
+
+    background: white;
+
+    color: #333;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+.reset-settings-btn:hover {
+    background: #f5f5f5;
+}
+
+
+/* ==========================================================
+   VERSION / FOOTER
+   ========================================================== */
+
+.settings-footer {
+    text-align: center;
+
+    padding: 20px 10px;
+
+    color: #888;
+
+    font-size: 13px;
+}
+
+.settings-footer strong {
+    color: #00a8ff;
+}
+
+
+/* ==========================================================
+   TOAST MESSAGE
+   ========================================================== */
+
+#settingsToast {
+    position: fixed;
+
+    left: 50%;
+
+    bottom: 25px;
+
+    transform: translate(-50%, 100px);
+
+    min-width: 240px;
+
+    max-width: 90%;
+
+    padding: 13px 18px;
+
+    background: #222;
+
+    color: white;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    opacity: 0;
+
+    z-index: 9999;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+#settingsToast.show {
+    transform: translate(-50%, 0);
+
+    opacity: 1;
+}
+
+
+/* ==========================================================
+   DARK MODE
+   ========================================================== */
+
+body.dark-mode {
+    background: #101418;
+
+    color: #f5f5f5;
+}
+
+body.dark-mode .profile-card,
+body.dark-mode .settings-section {
+    background: #1b2229;
+
+    color: #f5f5f5;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,0.35);
+}
+
+body.dark-mode .settings-title {
+    border-bottom-color: #303840;
+}
+
+body.dark-mode .setting-row {
+    border-bottom-color: #303840;
+}
+
+body.dark-mode .setting-info p,
+body.dark-mode .profile-info p {
+    color: #aaa;
+}
+
+body.dark-mode .setting-select {
+    background: #252d35;
+
+    color: white;
+
+    border-color: #444;
+}
+
+body.dark-mode .settings-button {
+    color: white;
+}
+
+body.dark-mode .settings-button:hover {
+    background: #252d35;
+}
+
+body.dark-mode .reset-settings-btn {
+    background: #252d35;
+
+    color: white;
+
+    border-color: #444;
+}
+
+
+/* ==========================================================
+   FONT SIZE SETTINGS
+   ========================================================== */
+
+body.font-small {
+    font-size: 14px;
+}
+
+body.font-medium {
+    font-size: 18px;
+}
+
+body.font-large {
+    font-size: 22px;
+}
+
+body.font-large .setting-info h3 {
+    font-size: 18px;
+}
+
+body.font-large .setting-info p {
+    font-size: 14px;
+}
+
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width: 600px) {
+
+    .settings-header {
+        height: 58px;
+
+        padding: 0 12px;
+    }
+
+    .settings-header h1 {
+        font-size: 19px;
+    }
+
+    .settings-container {
+        margin-top: 15px;
+
+        padding: 0 10px 30px;
+    }
+
+    .profile-card {
+        padding: 16px;
+
+        border-radius: 12px;
+    }
+
+    .profile-avatar {
+        width: 55px;
+        height: 55px;
+    }
+
+    .profile-info h2 {
+        font-size: 17px;
+    }
+
+    .settings-title {
+        padding: 15px;
+
+        font-size: 16px;
+    }
+
+    .setting-row {
+        padding: 14px 15px;
+
+        min-height: 62px;
+    }
+
+    .setting-info h3 {
+        font-size: 15px;
+    }
+
+    .setting-info p {
+        font-size: 12px;
+    }
+
+    .setting-select {
+        min-width: 110px;
+
+        max-width: 130px;
+
+        padding: 8px;
+
+        font-size: 13px;
+    }
+
+    .theme-btn {
+        width: 34px;
+        height: 34px;
+    }
+
+}
+
+
+/* ==========================================================
+   VERY SMALL PHONES
+   ========================================================== */
+
+@media (max-width: 380px) {
+
+    .setting-row {
+        align-items: flex-start;
+    }
+
+    .setting-select {
+        min-width: 95px;
+    }
+
+    .switch {
+        width: 46px;
+        height: 27px;
+    }
+
+    .slider::before {
+        width: 19px;
+        height: 19px;
+
+        top: 4px;
+        left: 4px;
+    }
+
+    .switch input:checked + .slider::before {
+        transform: translateX(19px);
+    }
+
+}
+/* ==========================================================
+   SWIFTKART GLOBAL.CSS
+   Shared styles for:
+   Dashboard
+   Cart
+   Store
+   Product
+   Wishlist
+   Checkout
+   Settings
+   ========================================================== */
+
+
+/* ==========================================================
+   GLOBAL RESET
+   ========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',Arial,sans-serif;
+    min-height:100vh;
+
+    background:var(--sk-bg);
+    color:var(--sk-text);
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        font-size .2s ease;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button,
+input,
+select,
+textarea{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+
+/* ==========================================================
+   GLOBAL SETTINGS VARIABLES
+   Compatible with global-settings.js
+   ========================================================== */
+
+:root{
+
+    --sk-bg:#f4f7f9;
+    --sk-surface:#ffffff;
+    --sk-surface-2:#f8fafc;
+
+    --sk-text:#111827;
+    --sk-text-secondary:#6b7280;
+    --sk-border:#e5e7eb;
+
+    --sk-primary:#087cff;
+    --sk-primary-dark:#0666d6;
+
+    --sk-success:#16a34a;
+    --sk-danger:#ef4444;
+    --sk-warning:#ff9f00;
+
+    --sk-shadow:
+        0 3px 15px rgba(0,0,0,.05);
+
+    --sk-radius:16px;
+}
+
+
+/* ==========================================================
+   DARK MODE
+   global-settings.js adds:
+   body.dark-mode
+   ========================================================== */
+
+body.dark-mode{
+
+    --sk-bg:#121212;
+    --sk-surface:#1e1e1e;
+    --sk-surface-2:#252525;
+
+    --sk-text:#ffffff;
+    --sk-text-secondary:#b8b8b8;
+    --sk-border:#383838;
+
+    --sk-shadow:
+        0 4px 18px rgba(0,0,0,.35);
+}
+
+
+/* ==========================================================
+   FONT SIZE
+   global-settings.js adds:
+   body.font-small
+   body.font-medium
+   body.font-large
+   ========================================================== */
+
+body.font-small{
+    font-size:14px;
+}
+
+body.font-medium{
+    font-size:16px;
+}
+
+body.font-large{
+    font-size:18px;
+}
+
+
+/* ==========================================================
+   THEME COLORS
+   Compatible with:
+   theme-blue
+   theme-green
+   theme-white
+   theme-red
+   theme-orange
+   ========================================================== */
+
+body.theme-blue{
+    --sk-primary:#087cff;
+    --sk-primary-dark:#0666d6;
+}
+
+body.theme-green{
+    --sk-primary:#16a34a;
+    --sk-primary-dark:#12813b;
+}
+
+body.theme-white{
+    --sk-primary:#444444;
+    --sk-primary-dark:#222222;
+}
+
+body.theme-red{
+    --sk-primary:#ef4444;
+    --sk-primary-dark:#d92f2f;
+}
+
+body.theme-orange{
+    --sk-primary:#ff9800;
+    --sk-primary-dark:#e68900;
+}
+
+
+/* ==========================================================
+   COMMON CONTAINER
+   ========================================================== */
+
+.container{
+    width:100%;
+    max-width:1100px;
+    margin:0 auto;
+    padding:20px 15px 100px;
+}
+
+
+/* ==========================================================
+   DASHBOARD WELCOME
+   Works with:
+
+   <div class="welcome">
+       <h3>Hello User 👋</h3>
+       <p>Discover today's best deals.</p>
+   </div>
+   ========================================================== */
+
+.welcome{
+
+    padding:18px 16px 10px;
+
+    background:transparent;
+
+    transition:
+        background-color .25s ease,
+        color .25s ease;
+}
+
+.welcome h3{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    line-height:1.3;
+
+    color:var(--sk-text);
+
+    margin:0;
+}
+
+.welcome p{
+
+    margin-top:6px;
+
+    color:var(--sk-text-secondary);
+
+    font-size:15px;
+
+    line-height:1.5;
+
+    margin-bottom:0;
+}
+
+
+/* ==========================================================
+   GLOBAL CARDS
+   ========================================================== */
+
+.card,
+.cart-card,
+.summary-card,
+.product-card,
+.store-card,
+.empty-cart{
+
+    background:var(--sk-surface);
+
+    color:var(--sk-text);
+
+    border-color:var(--sk-border);
+
+    box-shadow:var(--sk-shadow);
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+
+/* ==========================================================
+   GLOBAL INPUTS
+   ========================================================== */
+
+input,
+select,
+textarea{
+
+    background:var(--sk-surface);
+
+    color:var(--sk-text);
+
+    border:1px solid var(--sk-border);
+
+    outline:none;
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease;
+}
+
+input::placeholder,
+textarea::placeholder{
+
+    color:var(--sk-text-secondary);
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    border-color:var(--sk-primary);
+}
+
+
+/* ==========================================================
+   GLOBAL BUTTON
+   ========================================================== */
+
+.primary-btn,
+.shop-btn,
+.apply-btn{
+
+    background:var(--sk-primary);
+
+    color:#fff;
+
+    border:none;
+
+    transition:
+        background-color .2s ease,
+        transform .2s ease;
+}
+
+.primary-btn:hover,
+.shop-btn:hover,
+.apply-btn:hover{
+
+    background:var(--sk-primary-dark);
+
+}
+
+button:active{
+
+    transform:scale(.97);
+
+}
+
+
+/* ==========================================================
+   PAGE TITLES
+   ========================================================== */
+
+.page-title{
+
+    color:var(--sk-text);
+
+    font-weight:800;
+}
+
+.page-subtitle{
+
+    color:var(--sk-text-secondary);
+
+}
+
+
+/* ==========================================================
+   DASHBOARD SECTION TITLE
+   ========================================================== */
+
+.title-row h2{
+
+    color:var(--sk-text);
+
+}
+
+.title-row a{
+
+    color:var(--sk-primary);
+
+}
+
+
+/* ==========================================================
+   DASHBOARD SEARCH
+   ========================================================== */
+
+.search-box{
+
+    background:var(--sk-surface);
+
+    border-color:var(--sk-primary);
+
+    box-shadow:var(--sk-shadow);
+}
+
+.search-box input{
+
+    background:transparent;
+
+    color:var(--sk-text);
+
+    border:none;
+}
+
+.search-box input::placeholder{
+
+    color:var(--sk-text-secondary);
+
+}
+
+.search-box button{
+
+    background:var(--sk-primary);
+
+    color:#fff;
+
+}
+
+.search-box button:hover{
+
+    background:var(--sk-primary-dark);
+
+}
+
+
+/* ==========================================================
+   CATEGORY
+   ========================================================== */
+
+.category{
+
+    background:var(--sk-surface);
+
+    color:var(--sk-text);
+
+    border-color:var(--sk-border);
+
+}
+
+.category.active{
+
+    background:var(--sk-primary);
+
+    color:#fff;
+
+}
+
+
+/* ==========================================================
+   CART ITEM
+   ========================================================== */
+
+.cart-item{
+
+    border-color:var(--sk-border);
+
+}
+
+.product-name,
+.product-price,
+.current-price,
+.summary-title,
+.summary-row,
+.cart-card-header strong{
+
+    color:var(--sk-text);
+
+}
+
+.product-description,
+.page-subtitle,
+.benefit-text{
+
+    color:var(--sk-text-secondary);
+
+}
+
+
+/* ==========================================================
+   CART QUANTITY
+   ========================================================== */
+
+.quantity-box{
+
+    border-color:var(--sk-border);
+
+}
+
+.qty-btn{
+
+    background:var(--sk-surface-2);
+
+    color:var(--sk-text);
+
+}
+
+
+/* ==========================================================
+   CART SUMMARY
+   ========================================================== */
+
+.summary-row span:first-child{
+
+    color:var(--sk-text-secondary);
+
+}
+
+.total-row{
+
+    border-color:var(--sk-border);
+
+}
+
+.total-row span:first-child{
+
+    color:var(--sk-text);
+
+}
+
+
+/* ==========================================================
+   CONTINUE SHOPPING
+   ========================================================== */
+
+.continue-btn{
+
+    background:var(--sk-surface

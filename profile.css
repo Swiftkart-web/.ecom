@@ -1,0 +1,1241 @@
+/* ==========================================================
+   SWIFTKART PROFILE.CSS
+   ========================================================== */
+
+
+/* ==========================================================
+   RESET
+   ========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #9eeedb,
+            #dffcf5
+        );
+
+    color: #222;
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+}
+
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+
+.profile-header {
+
+    height: 65px;
+
+    width: 100%;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 16px;
+
+    background: rgba(255,255,255,.95);
+
+    backdrop-filter: blur(12px);
+
+    border-bottom:
+        1px solid rgba(0,0,0,.08);
+
+}
+
+
+.header-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.header-left h1 {
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+}
+
+
+.back-btn,
+.header-settings {
+
+    width: 42px;
+
+    height: 42px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f2f2f2;
+
+    color: #222;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    transition: .2s;
+
+}
+
+
+.back-btn:active,
+.header-settings:active {
+
+    transform: scale(.9);
+
+}
+
+
+/* ==========================================================
+   MAIN
+   ========================================================== */
+
+.profile-page {
+
+    width: 100%;
+
+    max-width: 600px;
+
+    margin: auto;
+
+    padding:
+        20px
+        15px
+        50px;
+
+}
+
+
+/* ==========================================================
+   PROFILE CARD
+   ========================================================== */
+
+.profile-card {
+
+    background: rgba(255,255,255,.95);
+
+    border-radius: 25px;
+
+    padding: 30px 20px;
+
+    text-align: center;
+
+    box-shadow:
+        0 10px 35px
+        rgba(0,0,0,.10);
+
+    margin-bottom: 18px;
+
+}
+
+
+.profile-photo-container {
+
+    width: 110px;
+
+    height: 110px;
+
+    position: relative;
+
+    margin:
+        0 auto
+        18px;
+
+}
+
+
+.profile-photo {
+
+    width: 110px;
+
+    height: 110px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border:
+        4px solid #fff;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,.18);
+
+}
+
+
+.change-photo-btn {
+
+    position: absolute;
+
+    right: -2px;
+
+    bottom: -2px;
+
+    width: 36px;
+
+    height: 36px;
+
+    border: 3px solid #fff;
+
+    border-radius: 50%;
+
+    background: #00a8ff;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+}
+
+
+.profile-card h2 {
+
+    font-size: 24px;
+
+    margin-bottom: 7px;
+
+}
+
+
+.profile-email {
+
+    font-size: 14px;
+
+    color: #777;
+
+    word-break: break-word;
+
+}
+
+
+.account-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding:
+        7px
+        12px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    margin-top: 13px;
+
+    font-weight: 600;
+
+}
+
+
+.account-status i {
+
+    font-size: 7px;
+
+}
+
+
+.account-status.guest {
+
+    color: #777;
+
+    background: #f1f1f1;
+
+}
+
+
+.account-status.logged {
+
+    color: #15803d;
+
+    background: #dcfce7;
+
+}
+
+
+/* ==========================================================
+   SECTION CARD
+   ========================================================== */
+
+.section-card {
+
+    background: rgba(255,255,255,.96);
+
+    border-radius: 20px;
+
+    margin-bottom: 18px;
+
+    box-shadow:
+        0 7px 25px
+        rgba(0,0,0,.07);
+
+    overflow: hidden;
+
+}
+
+
+/* ==========================================================
+   SECTION TITLE
+   ========================================================== */
+
+.section-title {
+
+    padding:
+        18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom:
+        1px solid #eee;
+
+}
+
+
+.section-title > div {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-weight: 700;
+
+}
+
+
+.section-title > div i {
+
+    color: #00a8ff;
+
+}
+
+
+.edit-btn {
+
+    border: none;
+
+    background: #e9f8ff;
+
+    color: #008ed6;
+
+    padding:
+        8px
+        12px;
+
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+}
+
+
+.edit-btn i {
+
+    margin-right: 4px;
+
+}
+
+
+/* ==========================================================
+   INFORMATION ROW
+   ========================================================== */
+
+.info-row {
+
+    min-height: 72px;
+
+    padding:
+        12px 17px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    border-bottom:
+        1px solid #f0f0f0;
+
+}
+
+
+.info-row:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.info-icon {
+
+    width: 40px;
+
+    height: 40px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #eefaff;
+
+    color: #00a8ff;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+
+.info-content {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+
+.info-label {
+
+    font-size: 12px;
+
+    color: #888;
+
+}
+
+
+.info-content strong {
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.uid-row {
+
+    position: relative;
+
+}
+
+
+.copy-btn {
+
+    margin-left: auto;
+
+    width: 38px;
+
+    height: 38px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #f3f3f3;
+
+    color: #555;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+}
+
+
+.copy-btn:active {
+
+    transform: scale(.9);
+
+}
+
+
+/* ==========================================================
+   MENU
+   ========================================================== */
+
+.menu-item {
+
+    width: 100%;
+
+    min-height: 75px;
+
+    border: none;
+
+    background: transparent;
+
+    display: flex;
+
+    align-items: center;
+
+    text-align: left;
+
+    gap: 13px;
+
+    padding:
+        12px 17px;
+
+    border-bottom:
+        1px solid #f0f0f0;
+
+    cursor: pointer;
+
+}
+
+
+.menu-item:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.menu-item:active {
+
+    background: #f5f5f5;
+
+}
+
+
+.menu-icon {
+
+    width: 43px;
+
+    height: 43px;
+
+    border-radius: 13px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+}
+
+
+.orders-icon {
+
+    background: #fff1dc;
+
+    color: #ff9900;
+
+}
+
+
+.settings-icon {
+
+    background: #e9f8ff;
+
+    color: #00a8ff;
+
+}
+
+
+.notification-icon {
+
+    background: #f3eaff;
+
+    color: #8b5cf6;
+
+}
+
+
+.menu-text {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 0;
+
+    flex: 1;
+
+}
+
+
+.menu-text strong {
+
+    font-size: 15px;
+
+}
+
+
+.menu-text span {
+
+    font-size: 12px;
+
+    color: #888;
+
+}
+
+
+.arrow {
+
+    color: #aaa;
+
+    font-size: 13px;
+
+}
+
+
+/* ==========================================================
+   LOGOUT
+   ========================================================== */
+
+.logout-section {
+
+    padding:
+        2px
+        0
+        20px;
+
+}
+
+
+.logout-btn {
+
+    width: 100%;
+
+    height: 52px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    background: #fff;
+
+    color: #e53935;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 7px 20px
+        rgba(0,0,0,.06);
+
+    cursor: pointer;
+
+}
+
+
+.logout-btn i {
+
+    margin-right: 7px;
+
+}
+
+
+.logout-btn:active {
+
+    transform: scale(.98);
+
+}
+
+
+/* ==========================================================
+   APP INFO
+   ========================================================== */
+
+.app-info {
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    color: #777;
+
+    font-size: 12px;
+
+}
+
+
+.app-info strong {
+
+    color: #222;
+
+    font-size: 15px;
+
+}
+
+
+.app-info small {
+
+    color: #aaa;
+
+}
+
+
+/* ==========================================================
+   MODAL OVERLAY
+   ========================================================== */
+
+.modal-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 500;
+
+    background:
+        rgba(0,0,0,.55);
+
+    display: none;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    padding: 0;
+
+    backdrop-filter: blur(4px);
+
+}
+
+
+.modal-overlay.active {
+
+    display: flex;
+
+}
+
+
+/* ==========================================================
+   EDIT MODAL
+   ========================================================== */
+
+.edit-modal {
+
+    width: 100%;
+
+    max-width: 600px;
+
+    background: #fff;
+
+    border-radius:
+        25px
+        25px
+        0
+        0;
+
+    padding: 25px 20px 30px;
+
+    animation:
+        slideUp .3s ease;
+
+}
+
+
+@keyframes slideUp {
+
+    from {
+
+        transform:
+            translateY(100%);
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        transform:
+            translateY(0);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+.modal-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+
+}
+
+
+.modal-header h2 {
+
+    font-size: 22px;
+
+}
+
+
+.close-modal {
+
+    width: 38px;
+
+    height: 38px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f1f1f1;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+}
+
+
+.edit-modal label {
+
+    display: block;
+
+    margin:
+        15px 0 7px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #555;
+
+}
+
+
+.edit-modal input {
+
+    width: 100%;
+
+    height: 50px;
+
+    border:
+        1px solid #ddd;
+
+    border-radius: 13px;
+
+    padding:
+        0 14px;
+
+    font-size: 15px;
+
+    outline: none;
+
+}
+
+
+.edit-modal input:focus {
+
+    border-color: #00a8ff;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(0,168,255,.12);
+
+}
+
+
+.save-profile-btn {
+
+    width: 100%;
+
+    height: 52px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    margin-top: 22px;
+
+    background: #00a8ff;
+
+    color: #fff;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+
+.save-profile-btn:disabled {
+
+    opacity: .6;
+
+}
+
+
+/* ==========================================================
+   LOGIN MODAL
+   ========================================================== */
+
+.login-modal {
+
+    width: calc(100% - 30px);
+
+    max-width: 400px;
+
+    background: #fff;
+
+    border-radius: 24px;
+
+    padding: 30px 22px;
+
+    text-align: center;
+
+    animation:
+        popModal .25s ease;
+
+}
+
+
+@keyframes popModal {
+
+    from {
+
+        transform: scale(.9);
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        transform: scale(1);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+.login-icon {
+
+    width: 70px;
+
+    height: 70px;
+
+    margin:
+        0 auto 18px;
+
+    border-radius: 50%;
+
+    background: #e9f8ff;
+
+    color: #00a8ff;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 28px;
+
+}
+
+
+.login-modal h2 {
+
+    font-size: 23px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.login-modal p {
+
+    color: #777;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    margin-bottom: 22px;
+
+}
+
+
+.login-now-btn {
+
+    width: 100%;
+
+    height: 48px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background: #00a8ff;
+
+    color: #fff;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+
+.close-login-btn {
+
+    width: 100%;
+
+    border: none;
+
+    background: transparent;
+
+    color: #777;
+
+    padding: 15px 5px 2px;
+
+    cursor: pointer;
+
+}
+
+
+/* ==========================================================
+   TOAST
+   ========================================================== */
+
+.toast {
+
+    position: fixed;
+
+    left: 50%;
+
+    bottom: 25px;
+
+    transform:
+        translate(-50%, 100px);
+
+    z-index: 9999;
+
+    background: #222;
+
+    color: #fff;
+
+    border-radius: 30px;
+
+    padding:
+        12px 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 14px;
+
+    box-shadow:
+        0 8px 30px
+        rgba(0,0,0,.25);
+
+    opacity: 0;
+
+    transition:
+        .3s ease;
+
+    white-space: nowrap;
+
+}
+
+
+.toast.show {
+
+    transform:
+        translate(-50%, 0);
+
+    opacity: 1;
+
+}
+
+
+.toast i {
+
+    color: #2ecc71;
+
+}
+
+
+/* ==========================================================
+   TABLET / DESKTOP
+   ========================================================== */
+
+@media (min-width: 700px) {
+
+    .profile-page {
+
+        padding-top: 30px;
+
+    }
+
+
+    .profile-header {
+
+        padding:
+            0
+            calc(
+                (100% - 600px) / 2
+                + 15px
+            );
+
+    }
+
+
+    .modal-overlay {
+
+        align-items: center;
+
+        padding: 20px;
+
+    }
+
+
+    .edit-modal {
+
+        border-radius: 25px;
+
+        animation: popModal .3s ease;
+
+    }
+
+}
+
+
+/* ==========================================================
+   SMALL PHONES
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+    .profile-page {
+
+        padding-left: 10px;
+
+        padding-right: 10px;
+
+    }
+
+
+    .profile-card {
+
+        padding:
+            25px 15px;
+
+    }
+
+
+    .profile-card h2 {
+
+        font-size: 21px;
+
+    }
+
+
+    .info-row {
+
+        padding:
+            11px 12px;
+
+    }
+
+
+    .menu-item {
+
+        padding:
+            11px 12px;
+
+    }
+
+}

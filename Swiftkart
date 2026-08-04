@@ -1,0 +1,71 @@
+SwiftKart/
+│
+├── assets/
+│   ├── videos/
+│   ├── lottie/
+│   ├── emojis/
+│   ├── flags/
+│   └── placeholders/
+│
+├── reviews/
+│   ├── reviews.php
+│   ├── add-review.php
+│   └── ratings.php
+│
+├── seller/
+│   ├── dashboard.php
+│   ├── products.php
+│   ├── orders.php
+│   ├── earnings.php
+│   ├── analytics.php
+│   ├── profile.php
+│   └── settings.php
+│
+├── payment/
+│   ├── razorpay.php
+│   ├── upi.php
+│   ├── cod.php
+│   ├── success.php
+│   ├── failed.php
+│   └── webhook.php
+│
+├── delivery/
+│   ├── tracking.php
+│   ├── agents.php
+│   ├── status.php
+│   └── locations.php
+│
+├── ai/
+│   ├── chatbot.php
+│   ├── recommendations.php
+│   ├── search.php
+│   └── assistant.php
+│
+├── coupons/
+│   ├── validate.php
+│   ├── create.php
+│   └── expire.php
+│
+├── logs/
+│   ├── errors.log
+│   ├── orders.log
+│   └── login.log
+│
+├── cache/
+│
+├── backups/
+│
+├── temp/
+│
+├── sitemap.xml
+├── robots.txt
+├── manifest.json
+├── sw.js
+└── .htaccess
+
+
+
+
+<!-- User circle -->
+<i class="fa-regular fa-circle-user"></i> 
+use for dark mode

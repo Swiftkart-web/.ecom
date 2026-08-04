@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Manage your SwiftKart profile, account information and settings.">
+
+    <title>My Profile | SwiftKart</title>
+ <link rel="stylesheet" href="global.css">
+    <!-- =========================
+         FONT AWESOME
+    ========================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- =========================
+         PROFILE CSS
+    ========================== -->
+
+    <link
+        rel="stylesheet"
+        href="profile.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ======================================================
+     HEADER
+====================================================== -->
+
+<header class="profile-header">
+
+    <div class="header-left">
+
+        <button
+            class="back-btn"
+            id="backBtn"
+            aria-label="Go back">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+        </button>
+
+        <h1>My Profile</h1>
+
+    </div>
+
+
+    <button
+        class="header-settings"
+        id="settingsBtn"
+        aria-label="Settings">
+
+        <i class="fa-solid fa-gear"></i>
+
+    </button>
+
+</header>
+
+
+
+<!-- ======================================================
+     MAIN
+====================================================== -->
+
+<main class="profile-page">
+
+
+    <!-- ==================================================
+         PROFILE CARD
+    =================================================== -->
+
+    <section class="profile-card">
+
+
+        <!-- PROFILE PHOTO -->
+
+        <div class="profile-photo-container">
+
+            <img
+                id="profilePhoto"
+                src="Images/logo.jpg"
+                alt="Profile Photo"
+                class="profile-photo"
+            >
+
+
+            <button
+                id="changePhotoBtn"
+                class="change-photo-btn"
+                aria-label="Change profile photo">
+
+                <i class="fa-solid fa-camera"></i>
+
+            </button>
+
+
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/*"
+                hidden
+            >
+
+        </div>
+
+
+        <!-- USER NAME -->
+
+        <h2 id="profileName">
+            Guest User
+        </h2>
+
+
+        <!-- USER EMAIL -->
+
+        <p
+            id="profileEmail"
+            class="profile-email">
+
+            Not logged in
+
+        </p>
+
+
+        <!-- ACCOUNT STATUS -->
+
+        <div
+            id="accountStatus"
+            class="account-status guest">
+
+            <i class="fa-solid fa-circle"></i>
+
+            Guest Account
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         ACCOUNT INFORMATION
+    =================================================== -->
+
+    <section class="section-card">
+
+        <div class="section-title">
+
+            <div>
+
+                <i class="fa-solid fa-user"></i>
+
+                <span>Personal Information</span>
+
+            </div>
+
+
+            <button
+                id="editProfileBtn"
+                class="edit-btn">
+
+                <i class="fa-solid fa-pen"></i>
+
+                Edit
+
+            </button>
+
+        </div>
+
+
+
+        <!-- NAME -->
+
+        <div class="info-row">
+
+            <div class="info-icon">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+
+            <div class="info-content">
+
+                <span class="info-label">
+                    Full Name
+                </span>
+
+                <strong id="nameValue">
+                    Not set
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- EMAIL -->
+
+        <div class="info-row">
+
+            <div class="info-icon">
+
+                <i class="fa-solid fa-envelope"></i>
+
+            </div>
+
+
+            <div class="info-content">
+
+                <span class="info-label">
+                    Email Address
+                </span>
+
+                <strong id="emailValue">
+                    Not set
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PHONE -->
+
+        <div class="info-row">
+
+            <div class="info-icon">
+
+                <i class="fa-solid fa-phone"></i>
+
+            </div>
+
+
+            <div class="info-content">
+
+                <span class="info-label">
+                    Phone Number
+                </span>
+
+                <strong id="phoneValue">
+                    Not set
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- UID -->
+
+        <div class="info-row uid-row">
+
+            <div class="info-icon">
+
+                <i class="fa-solid fa-fingerprint"></i>
+
+            </div>
+
+
+            <div class="info-content">
+
+                <span class="info-label">
+                    User ID
+                </span>
+
+                <strong id="uidValue">
+                    Guest
+                </strong>
+
+            </div>
+
+
+            <button
+                id="copyUidBtn"
+                class="copy-btn"
+                aria-label="Copy User ID">
+
+                <i class="fa-regular fa-copy"></i>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         ACCOUNT MENU
+    =================================================== -->
+
+    <section class="section-card menu-card">
+
+
+        <!-- ORDER HISTORY -->
+
+        <button
+            class="menu-item"
+            id="ordersBtn">
+
+            <div class="menu-icon orders-icon">
+
+                <i class="fa-solid fa-box"></i>
+
+            </div>
+
+
+            <div class="menu-text">
+
+                <strong>
+                    My Orders
+                </strong>
+
+                <span>
+                    View your order history
+                </span>
+
+            </div>
+
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </button>
+
+
+
+        <!-- SETTINGS -->
+
+        <button
+            class="menu-item"
+            id="profileSettingsBtn">
+
+            <div class="menu-icon settings-icon">
+
+                <i class="fa-solid fa-gear"></i>
+
+            </div>
+
+
+            <div class="menu-text">
+
+                <strong>
+                    Settings
+                </strong>
+
+                <span>
+                    Manage your account preferences
+                </span>
+
+            </div>
+
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </button>
+
+
+
+        <!-- NOTIFICATIONS -->
+
+        <button
+            class="menu-item"
+            id="notificationsBtn">
+
+            <div class="menu-icon notification-icon">
+
+                <i class="fa-solid fa-bell"></i>
+
+            </div>
+
+
+            <div class="menu-text">
+
+                <strong>
+                    Notifications
+                </strong>
+
+                <span>
+                    Manage your notifications
+                </span>
+
+            </div>
+
+
+            <i class="fa-solid fa-chevron-right arrow"></i>
+
+        </button>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         LOGOUT
+    =================================================== -->
+
+    <section class="logout-section">
+
+        <button
+            id="logoutBtn"
+            class="logout-btn">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </button>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         APP INFORMATION
+    =================================================== -->
+
+    <div class="app-info">
+
+        <strong>SwiftKart</strong>
+
+        <span>
+            Your shopping companion
+        </span>
+
+        <small>
+            Version 1.0
+        </small>
+
+    </div>
+
+
+</main>
+
+
+
+<!-- ======================================================
+     EDIT PROFILE MODAL
+====================================================== -->
+
+<div
+    id="editModal"
+    class="modal-overlay">
+
+
+    <div class="edit-modal">
+
+
+        <div class="modal-header">
+
+            <h2>
+                Edit Profile
+            </h2>
+
+            <button
+                id="closeModalBtn"
+                class="close-modal">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <!-- NAME -->
+
+        <label for="editName">
+            Full Name
+        </label>
+
+        <input
+            type="text"
+            id="editName"
+            placeholder="Enter your name"
+            autocomplete="name"
+        >
+
+
+
+        <!-- PHONE -->
+
+        <label for="editPhone">
+            Phone Number
+        </label>
+
+        <input
+            type="tel"
+            id="editPhone"
+            placeholder="Enter phone number"
+            maxlength="15"
+            autocomplete="tel"
+        >
+
+
+
+        <!-- SAVE -->
+
+        <button
+            id="saveProfileBtn"
+            class="save-profile-btn">
+
+            <i class="fa-solid fa-check"></i>
+
+            Save Changes
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ======================================================
+     LOGIN REQUIRED MODAL
+====================================================== -->
+
+<div
+    id="loginModal"
+    class="modal-overlay">
+
+
+    <div class="login-modal">
+
+
+        <div class="login-icon">
+
+            <i class="fa-solid fa-user-lock"></i>
+
+        </div>
+
+
+        <h2>
+            Login Required
+        </h2>
+
+
+        <p>
+            Please login to access your SwiftKart account.
+        </p>
+
+
+        <button
+            id="loginNowBtn"
+            class="login-now-btn">
+
+            Login / Sign Up
+
+        </button>
+
+
+        <button
+            id="closeLoginModalBtn"
+            class="close-login-btn">
+
+            Maybe Later
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- ======================================================
+     TOAST
+====================================================== -->
+
+<div
+    id="toast"
+    class="toast">
+
+    <i class="fa-solid fa-check"></i>
+
+    <span id="toastMessage">
+        Done
+    </span>
+
+</div>
+
+
+
+<!-- ======================================================
+     FIREBASE / PROFILE JS
+====================================================== -->
+
+<script
+    type="module"
+    src="Js/profile.js">
+</script>
+
+<script type="module" src="Js/global-settings.js"></script>
+</body>
+
+</html>

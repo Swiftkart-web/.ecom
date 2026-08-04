@@ -1,0 +1,930 @@
+/* =========================================================
+   SWIFTKART ORDER HISTORY
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: #f3f4f6;
+
+    color: #222;
+
+    min-height: 100vh;
+
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.history-header {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    height: 70px;
+
+    background: #131921;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 10px 18px;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,.2);
+
+}
+
+
+.header-title {
+
+    text-align: center;
+
+    flex: 1;
+
+}
+
+
+.header-title h1 {
+
+    font-size: 21px;
+
+    margin-bottom: 3px;
+
+}
+
+
+.header-title span {
+
+    font-size: 12px;
+
+    color: #ccc;
+
+}
+
+
+.icon-btn {
+
+    width: 42px;
+
+    height: 42px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #232f3e;
+
+    color: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+}
+
+
+.icon-btn:active {
+
+    transform: scale(.92);
+
+}
+
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+.search-section {
+
+    padding: 15px;
+
+    background: white;
+
+}
+
+
+.search-box {
+
+    max-width: 800px;
+
+    margin: auto;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    background: #f1f3f5;
+
+    border: 1px solid #ddd;
+
+    border-radius: 25px;
+
+    padding: 0 14px;
+
+}
+
+
+.search-icon {
+
+    font-size: 18px;
+
+    margin-right: 8px;
+
+}
+
+
+.search-box input {
+
+    flex: 1;
+
+    height: 100%;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    font-size: 15px;
+
+}
+
+
+.clear-search {
+
+    border: none;
+
+    background: transparent;
+
+    font-size: 24px;
+
+    color: #777;
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================================
+   SUMMARY
+   ========================================================= */
+
+.summary-section {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+
+    padding: 12px 15px;
+
+    max-width: 900px;
+
+    margin: auto;
+
+}
+
+
+.summary-card {
+
+    background: white;
+
+    border-radius: 12px;
+
+    padding: 15px 8px;
+
+    text-align: center;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,.06);
+
+}
+
+
+.summary-number {
+
+    display: block;
+
+    font-size: 23px;
+
+    font-weight: bold;
+
+    color: #ff9900;
+
+}
+
+
+.summary-label {
+
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 12px;
+
+    color: #666;
+
+}
+
+
+/* =========================================================
+   STATES
+   ========================================================= */
+
+.state-screen {
+
+    min-height: 300px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px 20px;
+
+}
+
+
+.state-screen h2 {
+
+    margin: 12px 0 8px;
+
+}
+
+
+.state-screen p {
+
+    color: #666;
+
+    margin-bottom: 20px;
+
+}
+
+
+.hidden {
+
+    display: none !important;
+
+}
+
+
+.state-icon {
+
+    font-size: 55px;
+
+}
+
+
+/* =========================================================
+   LOADER
+   ========================================================= */
+
+.history-loader {
+
+    width: 55px;
+
+    height: 55px;
+
+    border: 6px solid #ddd;
+
+    border-top-color: #ff9900;
+
+    border-radius: 50%;
+
+    animation:
+        historySpin .8s linear infinite;
+
+}
+
+
+@keyframes historySpin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+
+.primary-btn {
+
+    border: none;
+
+    background: #ff9900;
+
+    color: white;
+
+    padding: 13px 24px;
+
+    border-radius: 25px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+}
+
+
+.primary-btn:active {
+
+    transform: scale(.96);
+
+}
+
+
+/* =========================================================
+   ORDERS CONTAINER
+   ========================================================= */
+
+.orders-container {
+
+    width: 100%;
+
+    max-width: 900px;
+
+    margin: auto;
+
+    padding: 5px 15px 40px;
+
+}
+
+
+/* =========================================================
+   ORDER CARD
+   ========================================================= */
+
+.order-card {
+
+    background: white;
+
+    border-radius: 14px;
+
+    margin-bottom: 15px;
+
+    padding: 16px;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,.07);
+
+}
+
+
+.order-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    border-bottom:
+        1px solid #eee;
+
+    padding-bottom: 12px;
+
+}
+
+
+.order-id {
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    word-break: break-word;
+
+}
+
+
+.order-date {
+
+    font-size: 11px;
+
+    color: #777;
+
+    margin-top: 5px;
+
+}
+
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.status {
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    height: fit-content;
+
+    white-space: nowrap;
+
+}
+
+
+.status-confirmed {
+
+    background: #dff7e8;
+
+    color: #16833d;
+
+}
+
+
+.status-pending {
+
+    background: #fff1cc;
+
+    color: #9a6500;
+
+}
+
+
+.status-cancelled {
+
+    background: #ffe0e0;
+
+    color: #c62828;
+
+}
+
+
+/* =========================================================
+   PRODUCTS
+   ========================================================= */
+
+.order-products {
+
+    margin-top: 14px;
+
+}
+
+
+.product-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 8px 0;
+
+}
+
+
+.product-image {
+
+    width: 55px;
+
+    height: 55px;
+
+    border-radius: 8px;
+
+    object-fit: cover;
+
+    background: #eee;
+
+}
+
+
+.product-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+.product-name {
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+}
+
+
+.product-qty {
+
+    color: #777;
+
+    font-size: 12px;
+
+    margin-top: 4px;
+
+}
+
+
+.product-price {
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================================
+   ORDER BOTTOM
+   ========================================================= */
+
+.order-bottom {
+
+    border-top:
+        1px solid #eee;
+
+    margin-top: 10px;
+
+    padding-top: 13px;
+
+}
+
+
+.order-total-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+
+}
+
+
+.total-label {
+
+    color: #666;
+
+}
+
+
+.total-value {
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+}
+
+
+.payment-row {
+
+    font-size: 12px;
+
+    color: #666;
+
+    margin-bottom: 12px;
+
+}
+
+
+.view-order-btn {
+
+    width: 100%;
+
+    padding: 11px;
+
+    border: 1px solid #ddd;
+
+    background: white;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+}
+
+
+.view-order-btn:hover {
+
+    background: #f7f7f7;
+
+}
+
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(0,0,0,.6);
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 1000;
+
+    padding: 15px;
+
+}
+
+
+.modal.show {
+
+    display: flex;
+
+}
+
+
+.modal-content {
+
+    width: 100%;
+
+    max-width: 600px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    position: relative;
+
+}
+
+
+.modal-close {
+
+    position: absolute;
+
+    top: 10px;
+
+    right: 12px;
+
+    width: 35px;
+
+    height: 35px;
+
+    border: none;
+
+    background: #eee;
+
+    border-radius: 50%;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+}
+
+
+.modal-title {
+
+    padding-right: 40px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.detail-row {
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #eee;
+
+}
+
+
+.detail-label {
+
+    font-size: 12px;
+
+    color: #777;
+
+    display: block;
+
+    margin-bottom: 4px;
+
+}
+
+
+.detail-value {
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    word-break: break-word;
+
+}
+
+
+.detail-products {
+
+    margin-top: 15px;
+
+}
+
+
+.detail-product {
+
+    padding: 10px;
+
+    background: #f7f7f7;
+
+    border-radius: 8px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.detail-total {
+
+    margin-top: 15px;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    text-align: right;
+
+}
+
+
+/* =========================================================
+   DESKTOP
+   ========================================================= */
+
+@media (min-width: 769px) {
+
+    .history-header {
+
+        padding-left: 30px;
+
+        padding-right: 30px;
+
+    }
+
+    .orders-container {
+
+        padding-top: 15px;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .history-header {
+
+        height: 62px;
+
+    }
+
+    .header-title h1 {
+
+        font-size: 18px;
+
+    }
+
+    .header-title span {
+
+        font-size: 10px;
+
+    }
+
+    .icon-btn {
+
+        width: 38px;
+
+        height: 38px;
+
+        font-size: 22px;
+
+    }
+
+    .summary-section {
+
+        gap: 7px;
+
+        padding-left: 10px;
+
+        padding-right: 10px;
+
+    }
+
+    .summary-card {
+
+        padding: 12px 5px;
+
+    }
+
+    .summary-number {
+
+        font-size: 19px;
+
+    }
+
+    .summary-label {
+
+        font-size: 10px;
+
+    }
+
+    .orders-container {
+
+        padding-left: 10px;
+
+        padding-right: 10px;
+
+    }
+
+    .order-card {
+
+        padding: 13px;
+
+    }
+
+    .order-top {
+
+        align-items: flex-start;
+
+    }
+
+    .order-id {
+
+        font-size: 13px;
+
+    }
+
+    .product-image {
+
+        width: 48px;
+
+        height: 48px;
+
+    }
+
+}

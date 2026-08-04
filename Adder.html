@@ -1,0 +1,1725 @@
+  <footer><!DOCTYPE html>
+  <html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1.0">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="description" content="Settings">
+      <meta name="robots" content="index, follow">
+      <link rel="icon" href="http://localhost:8158/f000002.html">
+      <title>SETTING</title>
+       <link rel="stylesheet" href="global.css">
+      <style>
+          /* Minimal CSS Reset */
+          *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+          body { font-family: system-ui, sans-serif; 
+          min-height: 100vh;
+          line-height: 1.6; 
+            background: linear-gradient(180deg, #b2f7eb 0%, #4eb9f2 100%);
+          }
+          /* TOP BAR */
+  .topbar{
+    width:100%;
+    height:60px;
+    background:#ff3f6c;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 15px;
+    position:sticky;
+    top:0;
+  }
+  
+  .topbar h2{
+    font-size:22px;
+  }
+  
+  .setting-btn{
+    font-size:28px;
+    cursor:pointer;
+  }
+  
+  /* SETTINGS PANEL */
+  .settings-panel{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:320px;
+    height:100vh;
+    background:white;
+    z-index:1000;
+    transition:0.4s;
+    overflow-y:auto;
+    border-radius:20px 0 0 20px;
+    box-shadow:-5px 0 15px rgba(0,0,0,0.2);
+  }
+  
+  .settings-panel.active{
+    right:0;
+  }
+  
+  .settings-header{
+    background:#ff3f6c;
+    color:white;
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-radius:20px 0 0 0;
+  }
+  
+  .settings-header h2{
+    font-size:24px;
+  }
+  
+  .close-btn{
+    font-size:28px;
+    cursor:pointer;
+  }
+  
+  /* SETTINGS ITEMS */
+  .setting-section{
+    padding:18px;
+  }
+  .setting-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:12px 0;
+}
+
+.setting-item button{
+  border:none;
+  padding:8px 14px;
+  border-radius:10px;
+  background:var(--theme,#ff3f6c);
+  color:white;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.setting-item button:hover{
+  opacity:0.9;
+}
+
+.card{
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+  .card{
+    background:#f1f1f1;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:15px;
+  }
+  
+  .card h3{
+    margin-bottom:12px;
+    color:#333;
+    font-size:18px;
+  }
+  
+  .option{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:15px 0;
+  }
+  
+  /* SWITCH */
+  .switch{
+    position:relative;
+    width:55px;
+    height:28px;
+  }
+  
+  .switch input{
+    display:none;
+  }
+  
+  .slider{
+    position:absolute;
+    cursor:pointer;
+    inset:0;
+    background:#ccc;
+    border-radius:50px;
+    transition:0.3s;
+  }
+  
+  .slider:before{
+    content:"";
+    position:absolute;
+    width:22px;
+    height:22px;
+    left:3px;
+    top:3px;
+    background:white;
+    border-radius:50%;
+    transition:0.3s;
+  }
+  
+  input:checked + .slider{
+    background:#ff3f6c;
+  }
+  
+  input:checked + .slider:before{
+    transform:translateX(27px);
+  }
+  
+  /* COLOR THEMES */
+  .color-boxes{
+    display:flex;
+    gap:12px;
+    margin-top:10px;
+  }
+  
+  .color{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    cursor:pointer;
+    border:3px solid transparent;
+  }
+  
+  .color.active{
+    border:3px solid black;
+  }
+  
+  .pink{
+    background:#ff3f6c;
+  }
+  
+  .blue{
+    background:#007bff;
+  }
+  
+  .green{
+    background:#28a745;
+  }
+  
+  .orange{
+    background:#ff8800;
+  }
+  
+  /* FONT SIZE */
+  .font-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+  }
+  
+  .font-buttons button{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#ddd;
+    font-weight:bold;
+  }
+  
+  /* PREVIEW */
+  .preview{
+    padding:15px;
+    margin:15px;
+    border-radius:15px;
+    background:var(--theme,#ff3f6c);
+    color:white;
+    text-align:center;
+  }
+  
+  /* DARK MODE */
+  body.dark{
+    background:#121212;
+    color:white;
+  }
+  
+  body.dark .card{
+    background:#1e1e1e;
+  }
+  
+  body.dark .settings-panel{
+    background:#151515;
+  }
+  
+  body.dark .card h3{
+    color:white;
+  }
+  
+  body.dark .font-buttons button{
+    background:#333;
+    color:white;
+  }
+  
+  /* OVERLAY */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+    display:none;
+    z-index:999;
+  }
+  
+  .overlay.show{
+    display:block;
+  }
+           /* HEADER */
+      .head {
+        height: 70px;
+        background: linear-gradient(90deg, #b2f7eb, #4eb9f2, #b2f7eb);
+        color:transparent;
+       
+      }
+  
+      .head img {
+        margin-left: 45%;
+        justify-content: right;
+        height: 55px;
+        border-radius: 50%;
+      }
+      .head:hover{
+        box-shadow: 2px 1px 5px #ffdd41;
+  
+        /* Optional: S moothly lifts the element slightly */
+        transform: translateY(2px);
+        transition: all 0.1s ease;
+        transform: none;
+        background-image: url("https://image2url.com/r2/default/images/1775795696466-c055581b-e5e5-4386-8fe8-043853054e4c.jpg") height:100px ;width: 100%;
+        ;
+        
+      }
+      .head img:hover {
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 2px 1px 5px #ffdd41;
+  
+        /* Optional: S moothly lifts the element slightly */
+        transform: translateY(2px);
+        transition: all 0.1s ease;
+        transform: none;
+        height: 80px;
+        width: 80px;
+      }
+      .head1{
+        color: transparent;
+      }
+      .head1:hover {
+        color:black;
+        border-radius: 20px;
+        text-align: center;
+       
+      }
+  .sEARCH BAR
+      .Nav-bar {
+        text-align: center;
+        background-color: #1976d2;
+        padding: 15px;
+        box-shadow: 2px 1px 45px black;
+  
+        /* Optional: Smoothly lifts the element slightly */
+        transform: translateY(2px);
+        transition: all 0.2s ease;
+      }
+  
+      .sorch {
+        /* This is your outer container with the black border */
+        height: 60px;
+        /* Increased slightly for breathing room */
+        margin: 50px 10px;
+        border: 2px groove black;
+        display: flex;
+        align-items: center;
+        /* This centers the search bar vertically */
+        justify-content: center;
+        /* This keeps the search bar horizontally centered */
+        background: linear-gradient(90deg,#31ffff 0%, #ff90cc 100%);
+  
+      }
+      .sorch:hover {
+        background-color: white;
+        box-shadow: 2px 1px 45px white;
+  
+        /* Optional: Smoothly lifts the element slightly */
+        transform: translateY(2px);
+        transition: all 0.2s ease;
+        background-color: white;
+        
+      }
+      .search {
+        height: 40px;
+        width: 75%;
+        border-radius: 20px;
+        border: 1px solid #ccc;
+        /* A light border makes the input stand out */
+        padding-left: 20px;
+        outline: none;
+        /* Prevents double-border when typing */
+  
+      }
+      .buttonsearch:hover {
+        box-shadow: 4px 2px 25.5px white;
+  
+        /* Optional: Smoothly lifts the element slightly */
+        transform: translateY(2px);
+        transition: all 0.2s ease;
+      }
+      .buttonsearch {
+        height: 40px;
+        padding: 0 20px;
+        border: none;
+        background-color: #e0e0e0;
+        color: #333;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: bold;
+        margin-left: -45px;
+        /* Pulls button inside the search bar */
+        z-index: 1;
+        /* Ensures button stays on top of the input */
+      }
+  /* =========================
+     SMART FOOTER
+  ========================= */
+  
+  .navbarfooter{
+  
+    position:fixed;
+  
+    bottom:0;
+    left:0;
+  
+    width:100%;
+  
+    background:
+    rgba(15,15,15,0.92);
+  
+    backdrop-filter:
+    blur(12px);
+  
+    border-top:
+    1px solid rgba(255,255,255,0.08);
+  
+    padding:10px 0;
+  
+    z-index:9999;
+  
+    transition:
+    transform 0.4s ease;
+  }
+  
+  /* NAV LIST */
+  
+  .navbartext ul{
+  
+    display:flex;
+  
+    justify-content:space-around;
+  
+    align-items:center;
+  
+    list-style:none;
+  }
+  
+  /* NORMAL ICONS */
+  
+  .lia a{
+  
+    width:50px;
+    height:50px;
+  
+    display:flex;
+  
+    flex-direction:column;
+  
+    justify-content:center;
+  
+    align-items:center;
+  
+    gap:4px;
+  
+    border-radius:50%;
+  
+    text-decoration:none;
+  
+    transition:0.3s;
+  }
+  
+  /* NORMAL ICON IMAGE */
+  
+  .lia img{
+  
+    width:24px;
+    height:24px;
+  
+    border-radius:50%;
+  
+    transition:0.3s;
+  }
+  
+  /* ICON TEXT */
+  
+  .lia span{
+  
+    font-size:10px;
+  
+    color:white;
+  }
+  
+  /* HOVER EFFECT */
+  
+  .lia a:hover{
+  
+    transform:
+    translateY(-4px);
+  
+    background:
+    rgba(255,255,255,0.08);
+  }
+  
+  /* CENTER HOME BUTTON */
+  
+  .liam a{
+  
+    width:65px;
+    height:65px;
+  
+    background:
+    linear-gradient(
+    135deg,
+    #ffca28,
+    #ff9800
+    );
+  
+    display:flex;
+  
+    flex-direction:column;
+  
+    justify-content:center;
+  
+    align-items:center;
+  
+    border-radius:50%;
+  
+    transform:
+    translateY(-18px);
+  
+    box-shadow:
+    0 8px 25px
+    rgba(255,152,0,0.5);
+  
+    transition:0.3s;
+  
+    text-decoration:none;
+  }
+  
+  /* HOME IMAGE */
+  
+  .liam img{
+  
+    width:30px;
+    height:30px;
+  }
+  
+  /* HOME TEXT */
+  
+  .liam span{
+  
+    font-size:10px;
+  
+    font-weight:bold;
+  
+    color:black;
+  }
+  
+  /* HOME HOVER */
+  
+  .liam a:hover{
+  
+    transform:
+    translateY(-22px)
+    scale(1.05);
+  }
+  
+  /* MOBILE */
+  
+  @media(max-width:768px){
+  
+    .lia img{
+  
+      width:22px;
+      height:22px;
+    }
+  
+    .liam a{
+  
+      width:60px;
+      height:60px;
+    }
+  
+    .liam img{
+  
+      width:28px;
+      height:28px;
+    }
+  
+  }
+  
+  </style>
+  <style>
+  
+  .profileBox{
+  
+    display:flex;
+  
+    align-items:center;
+  
+    gap:10px;
+  
+    background:white;
+  
+    padding:10px;
+  
+    border-radius:15px;
+  
+    margin:15px;
+  }
+  
+  .profileBox img{
+  
+    width:50px;
+  
+    height:50px;
+  
+    border-radius:50%;
+  }
+  
+  .profileBox button{
+  
+    margin-left:auto;
+  
+    padding:8px 15px;
+  
+    border:none;
+  
+    border-radius:10px;
+  
+    background:#ff3f6c;
+  
+    color:white;
+  }
+  
+  </style>
+  </head>
+  <body>
+      <header>
+      <div class="head">
+        <a href="#"> <img src="https://image2url.com/r2/default/images/1775795696466-c055581b-e5e5-4386-8fe8-043853054e4c.jpg" alt="SwiftKart Logo"> 
+        <p class="head1">
+            SwiftKart.com
+          </p>
+        </a>
+       
+      </div>
+      <div class="Nav-bar">
+        <div class="sorch">
+          <input type="text" class="search" placeholder="Search for setting...">
+          <button class="buttonsearch">Search</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <!-- ADD THIS INSIDE YOUR EXISTING SETTINGS PANEL -->
+<div class="profileBox">
+
+  <img id="userPhoto"
+  src="https://via.placeholder.com/50">
+
+  <div>
+    <h3 id="userName">Guest User</h3>
+    <p id="userEmail">Not Logged In</p>
+  </div>
+
+  <button onclick="logout()">
+    Logout
+  </button>
+
+</div>
+  
+  </div>
+  <div class="card">
+  
+    <h3>Account</h3>
+  
+    <div class="option">
+      <span id="userName">Not Logged In</span>
+      <button id="logoutBtn"
+      style="
+      padding:8px 14px;
+      border:none;
+      border-radius:10px;
+      background:var(--theme,#ff3f6c);
+      color:white;
+      cursor:pointer;
+      ">
+        Logout
+      </button>
+    </div>
+  
+    <button onclick="location.href='login.html'"
+    style="
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:var(--theme,#ff3f6c);
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    ">
+      Login Account
+    </button>
+  
+  </div>
+      <div class="topbar">
+    <h2>SwiftKart</h2>
+    <div class="setting-btn" id="openBtn">⚙</div>
+  </div>
+  
+  <div class="preview"></h2>
+    <p>Theme Preview Area</p>
+  </div>
+  
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+  
+  <!-- SETTINGS PANEL -->
+  <div class="settings-panel" id="settingsPanel">
+  
+    <div class="settings-header">
+      <h2>Settings</h2>
+      <span class="close-btn" id="closeBtn">×</span>
+    </div>
+  
+    <div class="setting-section">
+  <!-- ACCOUNT -->
+<div class="card">
+  <h3>Account</h3>
+
+  <div class="setting-item">
+    <span>Profile Information</span>
+    <button onclick="openProfile()">Edit</button>
+  </div>
+
+  <div class="setting-item">
+    <span>Address Book</span>
+    <button onclick="openAddress()">Manage</button>
+  </div>
+
+  <div class="setting-item">
+    <span>Saved Payments</span>
+    <button onclick="openPayments()">View</button>
+  </div>
+
+  <div class="setting-item">
+    <span>Change Password</span>
+    <button onclick="changePassword()">Change</button>
+  </div>
+</div>
+
+<!-- APPEARANCE -->
+<div class="card">
+  <h3>Appearance</h3>
+
+  <div class="option">
+    <span>Dark Mode</span>
+    <label class="switch">
+      <input type="checkbox" id="darkMode">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <h4 style="margin-top:15px;">Theme Color</h4>
+
+  <div class="color-boxes">
+
+    <div class="color pink active"
+    data-color="#ff3f6c"></div>
+
+    <div class="color blue"
+    data-color="#007bff"></div>
+
+    <div class="color green"
+    data-color="#28a745"></div>
+
+    <div class="color orange"
+    data-color="#ff8800"></div>
+
+  </div>
+
+</div>
+
+<!-- FONT SIZE -->
+<div class="card">
+  <h3>Font Size</h3>
+
+  <div class="font-buttons">
+
+    <button onclick="changeFont('14px')">
+      Small
+    </button>
+
+    <button onclick="changeFont('16px')">
+      Medium
+    </button>
+
+    <button onclick="changeFont('20px')">
+      Large
+    </button>
+
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="card">
+  <h3>Notifications</h3>
+
+  <div class="option">
+    <span>Push Notifications</span>
+
+    <label class="switch">
+      <input type="checkbox" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="option">
+    <span>Offers & Deals</span>
+
+    <label class="switch">
+      <input type="checkbox" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="option">
+    <span>Order Updates</span>
+
+    <label class="switch">
+      <input type="checkbox" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+</div>
+
+<!-- SHOPPING -->
+<div class="card">
+  <h3>Shopping Preferences</h3>
+
+  <div class="setting-item">
+    <span>Language</span>
+    <button>English</button>
+  </div>
+
+  <div class="setting-item">
+    <span>Currency</span>
+    <button>₹ INR</button>
+  </div>
+
+  <div class="setting-item">
+    <span>Wishlist</span>
+    <button>Open</button>
+  </div>
+</div>
+
+<!-- PRIVACY -->
+<div class="card">
+  <h3>Privacy & Security</h3>
+
+  <div class="setting-item">
+    <span>Two-Factor Authentication</span>
+    <button>Enable</button>
+  </div>
+
+  <div class="setting-item">
+    <span>Manage Devices</span>
+    <button>View</button>
+  </div>
+
+  <div class="setting-item">
+    <span>Privacy Settings</span>
+    <button>Open</button>
+  </div>
+</div>
+
+<!-- HELP -->
+<div class="card">
+  <h3>Help & Support</h3>
+
+  <div class="setting-item">
+    <span>Customer Support</span>
+    <button>Chat</button>
+  </div>
+
+  <div class="setting-item">
+    <span>FAQ</span>
+    <button>View</button>
+  </div>
+
+  <div class="setting-item">
+    <span>Report Problem</span>
+    <button>Send</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="card">
+  <h3>About SwiftKart</h3>
+
+  <div class="setting-item">
+    <span>Version</span>
+    <button>1.0.0</button>
+  </div>
+
+  <div class="setting-item">
+    <span>Terms & Conditions</span>
+    <button>Open</button>
+  </div>
+
+  <div class="setting-item">
+    <span>Privacy Policy</span>
+    <button>Open</button>
+  </div>
+</div>
+
+  
+      <!-- NOTIFICATION -->
+      <div class="card">
+        <h3>Notificatios</h3>
+  
+        <div class="option">
+          <span>Push Notification</span>
+  
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+  
+        <div class="option">
+          <span>Offers & Deals</span>
+  
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+  
+    </main>
+  <footer>
+  
+  <div class="navbarfooter">
+  
+  <nav class="navbartext">
+  
+  <ul>
+  
+  <!-- FOOD -->
+  
+  <li class="lia">
+  
+  <a href="food.html">
+  
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIifF9GgvosnzUjrNbaEdRKrfdSXeJb3AVIvEqqmftLw&s=10"
+  alt="FOOD">
+  
+  <span>
+  Food
+  </span>
+  
+  </a>
+  
+  </li>
+  
+  <!-- GROCERY -->
+  
+  <li class="lia">
+  
+  <a href="groceries.html">
+  
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTaIOyq3AWzuvn8S6iOrGFZ1Jnv1AD_hRwaFgq1qV-Rw&s=10"
+  alt="GROCERIES">
+  
+  <span>
+  Store
+  </span>
+  
+  </a>
+  
+  </li>
+  
+  <!-- HOME -->
+  
+  <li class="lia">
+  
+  <a href="index.html">
+  
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSf-JMvr3Uh9DTltPNMHu83lnVTq86Lq2IdIZbq-BMBNw&s=10"
+  alt="HOME">
+  
+  <span>
+  Home
+  </span>
+  
+  </a>
+  
+  </li>
+  
+  <!-- ACCESSORIES -->
+  
+  <li class="lia">
+  
+  <a href="maintain.html">
+  
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbxXVu7mGdIJJRr-Em0fG6TOXqomec17mzzjTPtllZQ9wl9Ypo3zygIY0&s=10"
+  alt="ACCESSORIES">
+  
+  <span>
+  Tools
+  </span>
+  
+  </a>
+  
+  </li>
+  
+  <!-- SETTINGS -->
+  
+  <li class="liam">
+  
+  <a href="setting.html">
+  
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrRfHJty5oxy8Lcc8YThpGKHkpFCEe01kS7ylGVxMaoQ&s=10"
+  alt="SETTING">
+  
+  <span>
+  Settings
+  </span>
+  
+  </a>
+  
+  </li>
+  
+  </ul>
+  
+  </nav>
+  
+  </div>
+  
+  </footer>
+  </body>
+  <script>
+  
+  /* =========================
+     SMART FOOTER
+  ========================= */
+  
+  let lastScrollTop = 0;
+  
+  const navbarfooter =
+  document.querySelector(
+  ".navbarfooter"
+  );
+  
+  window.addEventListener(
+  "scroll",
+  function(){
+  
+    let scrollTop =
+    window.pageYOffset ||
+    document.documentElement.scrollTop;
+  
+    /* SCROLL DOWN */
+  
+    if(scrollTop > lastScrollTop){
+  
+      navbarfooter.style.transform =
+      "translateY(120%)";
+  
+    }
+  
+    /* SCROLL UP */
+  
+    else{
+  
+      navbarfooter.style.transform =
+      "translateY(0)";
+  
+    }
+  
+    lastScrollTop = scrollTop;
+  
+  });
+  const openBtn = document.getElementById("openBtn");
+  const closeBtn = document.getElementById("closeBtn");
+  const settingsPanel = document.getElementById("settingsPanel");
+  const overlay = document.getElementById("overlay");
+  
+  openBtn.onclick = () => {
+    settingsPanel.classList.add("active");
+    overlay.classList.add("show");
+  };
+  
+  closeBtn.onclick = () => {
+    settingsPanel.classList.remove("active");
+    overlay.classList.remove("show");
+  };
+  
+  overlay.onclick = () => {
+    settingsPanel.classList.remove("active");
+    overlay.classList.remove("show");
+  };
+  
+  /* DARK MODE */
+  const darkMode = document.getElementById("darkMode");
+  
+  darkMode.addEventListener("change", () => {
+    document.body.classList.toggle("dark");
+  });
+  
+  /* THEME COLOR */
+  const colors = document.querySelectorAll(".color");
+  
+  colors.forEach(color => {
+    color.addEventListener("click", () => {
+  
+      colors.forEach(c => c.classList.remove("active"));
+  
+      color.classList.add("active");
+  
+      const selected = color.getAttribute("data-color");
+  
+      document.documentElement.style.setProperty('--theme', selected);
+  
+      document.querySelector(".topbar").style.background = selected;
+  
+      document.querySelector(".settings-header").style.background = selected;
+  
+      document.querySelectorAll("input:checked + .slider").forEach(slider=>{
+        slider.style.background = selected;
+      });
+    });
+  });
+  
+  /* =========================
+     SAVE THEME + SETTINGS
+  ========================= */
+  
+  /* SAVE DARK MODE */
+  const darkMode =
+  document.getElementById("darkMode");
+  
+  if(localStorage.getItem("darkMode")
+  === "on"){
+  
+    document.body.classList.add("dark");
+  
+    darkMode.checked = true;
+  }
+  
+  darkMode.addEventListener(
+  "change",
+  ()=>{
+  
+    if(darkMode.checked){
+  
+      document.body.classList.add(
+      "dark"
+      );
+  
+      localStorage.setItem(
+      "darkMode",
+      "on"
+      );
+  
+    }else{
+  
+      document.body.classList.remove(
+      "dark"
+      );
+  
+      localStorage.setItem(
+      "darkMode",
+      "off"
+      );
+    }
+  
+  });
+  
+  /* SAVE THEME */
+  const savedTheme =
+  localStorage.getItem("theme");
+  
+  if(savedTheme){
+  
+    document.documentElement
+    .style.setProperty(
+    '--theme',
+    savedTheme
+    );
+  
+    document.querySelector(
+    ".topbar"
+    ).style.background =
+    savedTheme;
+  
+    document.querySelector(
+    ".settings-header"
+    ).style.background =
+    savedTheme;
+  }
+  
+  colors.forEach(color=>{
+  
+    color.addEventListener(
+    "click",
+    ()=>{
+  
+      const selected =
+      color.getAttribute(
+      "data-color"
+      );
+  
+      localStorage.setItem(
+      "theme",
+      selected
+      );
+  
+    });
+  
+  });
+  
+  /* SAVE FONT SIZE */
+  
+  const savedFont =
+  localStorage.getItem(
+  "fontSize"
+  );
+  
+  if(savedFont){
+  
+    document.body.style.fontSize =
+    savedFont;
+  }
+  
+  function changeFont(size){
+  
+    document.body.style.fontSize =
+    size;
+  
+    localStorage.setItem(
+    "fontSize",
+    size
+    );
+  }
+  
+  /* USER LOGIN INFO */
+  
+  const userName =
+  document.getElementById(
+  "userName"
+  );
+  
+  const savedUser =
+  localStorage.getItem(
+  "user"
+  );
+  
+  if(savedUser){
+  
+    userName.innerText =
+    savedUser;
+  
+  }else{
+  
+    userName.innerText =
+    "Guest User";
+  }
+  
+  /* LOGOUT */
+  
+  document.getElementById(
+  "logoutBtn"
+  ).onclick = ()=>{
+  
+    localStorage.removeItem(
+    "user"
+    );
+  
+    localStorage.removeItem(
+    "phone"
+    );
+  
+    location.reload();
+  
+  }
+  </script>
+  <script>
+  
+  /* LOAD SETTINGS */
+  
+  const savedTheme =
+  
+  localStorage.getItem(
+  "themeColor"
+  );
+  
+  const savedDark =
+  
+  localStorage.getItem(
+  "darkMode"
+  );
+  
+  const savedFont =
+  
+  localStorage.getItem(
+  "fontSize"
+  );
+  
+  /* APPLY THEME */
+  
+  if(savedTheme){
+  
+    document.documentElement
+    .style
+    .setProperty(
+    '--theme',
+    savedTheme
+    );
+  
+    document.querySelector(
+    ".topbar"
+    ).style.background =
+    savedTheme;
+  
+  }
+  
+  /* APPLY DARK */
+  
+  if(savedDark === "true"){
+  
+    document.body.classList
+    .add("dark");
+  
+    document.getElementById(
+    "darkMode"
+    ).checked = true;
+  
+  }
+  
+  /* APPLY FONT */
+  
+  if(savedFont){
+  
+    document.body.style.fontSize =
+    savedFont;
+  
+  }
+  
+  /* DARK MODE */
+  
+  document.getElementById(
+  "darkMode"
+  ).addEventListener(
+  "change",
+  function(){
+  
+    document.body.classList
+    .toggle("dark");
+  
+    localStorage.setItem(
+  
+    "darkMode",
+  
+    this.checked
+  
+    );
+  
+  });
+  
+  /* COLOR SAVE */
+  
+  document.querySelectorAll(
+  ".color"
+  ).forEach(color=>{
+  
+  color.onclick = ()=>{
+  
+  const selected =
+  
+  color.getAttribute(
+  "data-color"
+  );
+  
+  document.documentElement
+  .style
+  .setProperty(
+  '--theme',
+  selected
+  );
+  
+  document.querySelector(
+  ".topbar"
+  ).style.background =
+  selected;
+  
+  localStorage.setItem(
+  "themeColor",
+  selected
+  );
+  
+  };
+  
+  });
+  
+  /* FONT SAVE */
+  
+  function changeFont(size){
+  
+  document.body.style.fontSize =
+  size;
+  
+  localStorage.setItem(
+  "fontSize",
+  size
+  );
+  
+  }
+  
+  </script>
+  <script>
+  
+  /* LOGIN CHECK */
+  
+  const user =
+  
+  JSON.parse(
+  
+  localStorage.getItem(
+  "swiftkartUser"
+  )
+  
+  );
+  
+  if(!user){
+  
+    location.href =
+    "login.html";
+  
+  }
+  
+  /* SHOW USER */
+  
+  window.addEventListener(
+  "DOMContentLoaded",
+  ()=>{
+  
+  const userName =
+  document.getElementById(
+  "userName"
+  );
+  
+  const userPhoto =
+  document.getElementById(
+  "userPhoto"
+  );
+  
+  if(user){
+  
+    if(userName){
+  
+      userName.innerText =
+      user.name;
+  
+    }
+  
+    if(userPhoto){
+  
+      userPhoto.src =
+      user.photo;
+  
+    }
+  
+  }
+  
+  });
+  
+  </script>
+  
+  <script type="module"
+  src="auth.js">
+  </script>
+  <style>
+  
+  .profileBox{
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  background:white;
+
+  padding:10px;
+
+  border-radius:15px;
+
+  margin:15px;
+
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+
+}
+
+.profileBox img{
+
+  width:55px;
+  height:55px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+}
+
+.profileBox button{
+
+  margin-left:auto;
+
+  padding:8px 15px;
+
+  border:none;
+
+  border-radius:10px;
+
+  background:#ff3f6c;
+
+  color:white;
+
+  cursor:pointer;
+
+}
+  </style>
+  <!-- =========================
+  SAVE THIS AS : auth.js
+  USE THIS FILE IN ALL PAGES
+  ========================= -->
+  
+  <script type="module">
+  
+  import { initializeApp }
+  
+  from
+  "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  
+  import {
+  
+    getAuth,
+  
+    GoogleAuthProvider,
+  
+    signInWithPopup,
+  
+    onAuthStateChanged,
+  
+    signOut
+  
+  }
+  
+  from
+  "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+  
+  /* FIREBASE CONFIG */
+  
+  const firebaseConfig = {
+  
+    apiKey:
+    "AIzaSyCXjLTu9l7LFa3Cb59WtTzN9KTDJSj8S4A",
+  
+    authDomain:
+    "swiftkart-cee55.firebaseapp.com",
+  
+    projectId:
+    "swiftkart-cee55",
+  
+    storageBucket:
+    "swiftkart-cee55.firebasestorage.app",
+  
+    messagingSenderId:
+    "483687502155",
+  
+    appId:
+    "1:483687502155:web:b2aed018307c4cabf598ce",
+  
+    measurementId:
+    "G-Y9MJ9K2S2V"
+  
+  };
+  
+  /* INIT */
+  
+  const app =
+  initializeApp(firebaseConfig);
+  
+  const auth =
+  getAuth(app);
+  
+  const provider =
+  new GoogleAuthProvider();
+  
+  /* SAVE USER */
+  
+  function saveUser(user){
+  
+    localStorage.setItem(
+  
+    "swiftkartUser",
+  
+    JSON.stringify({
+  
+      name:user.displayName,
+  
+      email:user.email,
+  
+      photo:user.photoURL
+  
+    })
+  
+    );
+  
+  }
+  
+  /* GOOGLE LOGIN */
+  
+  window.googleLogin =
+  async ()=>{
+  
+    try{
+  
+      const result =
+  
+      await signInWithPopup(
+      auth,
+      provider
+      );
+  
+      saveUser(result.user);
+  
+      location.href =
+      "index.html";
+  
+    }catch(err){
+  
+      alert(err.message);
+  
+    }
+  
+  };
+  
+  /* AUTO LOGIN */
+  
+  onAuthStateChanged(
+  auth,
+  (user)=>{
+  
+    if(user){
+  
+      saveUser(user);
+  
+    }
+  
+  });
+  
+  /* LOGOUT */
+  
+  window.logout = ()=>{
+  
+    signOut(auth);
+  
+    localStorage.removeItem(
+    "swiftkartUser"
+    );
+  
+    location.href =
+    "login.html";
+  
+  };
+  
+  </script>
+  <script>
+
+const user =
+JSON.parse(
+localStorage.getItem(
+"swiftkartUser"
+)
+);
+
+if(user){
+
+  document.getElementById(
+  "userName"
+  ).innerText =
+  user.name;
+
+  document.getElementById(
+  "userEmail"
+  ).innerText =
+  user.email;
+
+  document.getElementById(
+  "userPhoto"
+  ).src =
+  user.photo;
+
+}
+
+function logout(){
+
+  localStorage.removeItem(
+  "swiftkartUser"
+  );
+
+  location.href =
+  "login.html";
+
+}
+
+</script>
+<script>
+
+function openProfile(){
+  alert("Profile Page");
+}
+
+function openAddress(){
+  alert("Address Book");
+}
+
+function openPayments(){
+  alert("Payment Methods");
+}
+
+function changePassword(){
+  alert("Change Password");
+}
+
+</script>
+<script type="module" src="Js/global-settings.js"></script>
+  </html>
