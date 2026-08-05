@@ -157,6 +157,13 @@ video.addEventListener("error", () => {
     errorMessage.style.display = "block";
 });
  </script>
+ <script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("Js/SK.js")
+        .then(() => console.log("SwiftKart Service Worker Registered"))
+        .catch(error => console.log(error));
+}
+ </script>
 <script type="module" src="Js/global-settings.js"></script>
 </body>
 </html>
