@@ -1,0 +1,636 @@
+[
+  {
+    "id": "1",
+    "image": "images/products/maggi.jpg",
+    "name": "Maggi 2-Minute Noodles",
+    "brand": "Nestlé",
+    "category": "Groceries",
+    "description": "Instant noodles - 70g",
+    "price": 14,
+    "mrp": 15,
+    "offer": "7% OFF",
+    "rating": 4.7,
+    "stock": "In Stock",
+    "gallery": [
+      "images/products/maggi.jpg"
+    ],
+    "highlights": [
+      "Ready in 2 minutes",
+      "Masala flavour",
+      "70g pack"
+    ],
+    "specifications": {
+      "Brand": "Nestlé",
+      "Weight": "70g",
+      "Type": "Instant Noodles"
+    },
+    "reviews": [
+      {
+        "user": "Rahul",
+        "rating": 5,
+        "comment": "Very tasty."
+      },
+      {
+        "user": "Anjali",
+        "rating": 4,
+        "comment": "Good quality."
+      }
+    ]
+  },
+
+  {
+    "id": "2",
+    "image": "images/products/amul-butter.jpg",
+    "name": "Amul Butter 100g",
+    "brand": "Amul",
+    "category": "Groceries",
+    "description": "Fresh Salted Butter",
+    "price": 58,
+    "mrp": 62,
+    "offer": "6% OFF",
+    "rating": 4.8,
+    "stock": "In Stock",
+    "gallery": [
+      "images/products/amul-butter.jpg"
+    ],
+    "highlights": [
+      "Fresh butter",
+      "100g pack",
+      "Salted"
+    ],
+    "specifications": {
+      "Brand": "Amul",
+      "Weight": "100g",
+      "Type": "Butter"
+    },
+    "reviews": [
+      {
+        "user": "Priya",
+        "rating": 5,
+        "comment": "Excellent butter."
+      }
+    ]
+  },
+
+  {
+    "id": "3",
+    "image": "images/products/samsung-a16.jpg",
+    "name": "Samsung Galaxy A16",
+    "brand": "Samsung",
+    "category": "Mobiles",
+    "description": "6GB RAM | 128GB Storage",
+    "price": 16999,
+    "mrp": 18999,
+    "offer": "11% OFF",
+    "rating": 4.5,
+    "stock": "In Stock",
+    "gallery": [
+      "images/products/samsung-a16.jpg"
+    ],
+    "highlights": [
+      "6GB RAM",
+      "128GB Storage",
+      "Fast Performance"
+    ],
+    "specifications": {
+      "Brand": "Samsung",
+      "RAM": "6GB",
+      "Storage": "128GB"
+    },
+    "reviews": [
+      {
+        "user": "Arjun",
+        "rating": 5,
+        "comment": "Value for money."
+      }
+    ]
+  },
+
+  {
+    "id": "4",
+    "image": "images/products/boat450.jpg",
+    "name": "Boat Rockerz 450",
+    "brand": "boAt",
+    "category": "Electronics",
+    "description": "Wireless Bluetooth Headphones",
+    "price": 1499,
+    "mrp": 2999,
+    "offer": "50% OFF",
+    "rating": 4.4,
+    "stock": "In Stock",
+    "gallery": [
+      "images/products/boat450.jpg"
+    ],
+    "highlights": [
+      "Bluetooth",
+      "Foldable",
+      "Long Battery Life"
+    ],
+    "specifications": {
+      "Brand": "boAt",
+      "Type": "Wireless Headphones",
+      "Connectivity": "Bluetooth"
+    },
+    "reviews": [
+      {
+        "user": "Rohan",
+        "rating": 4,
+        "comment": "Sound quality is good."
+      }
+    ]
+  },
+
+  {
+    "id": "5",
+    "image": "images/products/tshirt.jpg",
+    "name": "Men's Cotton T-Shirt",
+    "brand": "SwiftWear",
+    "category": "Fashion",
+    "description": "100% Cotton Round Neck",
+    "price": 399,
+    "mrp": 799,
+    "offer": "50% OFF",
+    "rating": 4.3,
+    "stock": "In Stock",
+    "gallery": [
+      "images/products/tshirt.jpg"
+    ],
+    "highlights": [
+      "100% Cotton",
+      "Comfort Fit",
+      "Round Neck"
+    ],
+    "specifications": {
+      "Material": "Cotton",
+      "Sleeve": "Half Sleeve",
+      "Fit": "Regular"
+    },
+    "reviews": [
+      {
+        "user": "Amit",
+        "rating": 5,
+        "comment": "Very comfortable."
+      }
+    ]
+  },
+
+  {
+    "id": "6",
+    "image": "images/products/cooker.jpg",
+    "name": "Prestige Pressure Cooker",
+    "brand": "Prestige",
+    "category": "Kitchen",
+    "description": "3L Stainless Steel Cooker",
+    "price": 1499,
+    "mrp": 1999,
+    "offer": "25% OFF",
+    "rating": 4.6,
+    "stock": "In Stock",
+    "gallery": [
+      "images/products/cooker.jpg"
+    ],
+    "highlights": [
+      "3 Litre",
+      "Stainless Steel",
+      "Induction Base"
+    ],
+    "specifications": {
+      "Brand": "Prestige",
+      "Capacity": "3L",
+      "Material": "Steel"
+    },
+    "reviews": [
+      {
+        "user": "Sonia",
+        "rating": 5,
+        "comment": "Excellent quality."
+      }
+    ]
+  },
+
+  {
+    "id": "7",
+    "image": "images/products/nike-shoes.jpg",
+    "name": "Nike Running Shoes",
+    "brand": "Nike",
+    "category": "Sports",
+    "description": "Comfort Fit Sports Shoes",
+    "price": 3999,
+    "mrp": 5999,
+    "offer": "33% OFF",
+    "rating": 4.7,
+    "stock": "In Stock",
+    "gallery": [
+      "images/products/nike-shoes.jpg"
+    ],
+    "highlights": [
+      "Comfort Fit",
+      "Lightweight",
+      "Running Shoes"
+    ],
+    "specifications": {
+      "Brand": "Nike",
+      "Type": "Running Shoes",
+      "Gender": "Men"
+    },
+    "reviews": [
+      {
+        "user": "Deepak",
+        "rating": 5,
+        "comment": "Very comfortable."
+      }
+    ]
+  },
+
+  {
+    "id": "8",
+    "image": "images/products/hp15.jpg",
+    "name": "HP Laptop 15",
+    "brand": "HP",
+    "category": "Computers",
+    "description": "Intel Core i5 | 16GB RAM | 512GB SSD",
+    "price": 48999,
+    "mrp": 53999,
+    "offer": "9% OFF",
+    "rating": 4.6,
+    "stock": "In Stock",
+    "gallery": [
+      "images/products/hp15.jpg"
+    ],
+    "highlights": [
+      "Intel Core i5",
+      "16GB RAM",
+      "512GB SSD"
+    ],
+    "specifications": {
+      "Processor": "Intel Core i5",
+      "RAM": "16GB",
+      "Storage": "512GB SSD"
+    },
+    "reviews": [
+      {
+        "user": "Nikhil",
+        "rating": 5,
+        "comment": "Fast and reliable."
+      }
+    ]
+  },
+
+  {
+    "id": "9",
+    "image": "Images/logo.jpg",
+    "name": "Aether Phone X",
+    "brand": "Aether",
+    "category": "Mobiles",
+    "description": "Premium Smartphone",
+    "price": 999,
+    "mrp": 1199,
+    "offer": "17% OFF",
+    "rating": 4.0,
+    "stock": "In Stock",
+    "gallery": [
+      "Images/logo.jpg"
+    ],
+    "highlights": [
+      "Affordable",
+      "Compact Design"
+    ],
+    "specifications": {
+      "Brand": "Aether"
+    },
+    "reviews": []
+  },
+
+  {
+    "id": "10",
+    "image": "Images/logo.jpg",
+    "name": "Smart Watch",
+    "brand": "SwiftKart",
+    "category": "Wearables",
+    "description": "Fitness Smart Watch",
+    "price": 349,
+    "mrp": 499,
+    "offer": "30% OFF",
+    "rating": 4.1,
+    "stock": "In Stock",
+    "gallery": [
+      "Images/logo.jpg"
+    ],
+    "highlights": [
+      "Heart Rate Monitor",
+      "Step Counter",
+      "Bluetooth"
+    ],
+    "specifications": {
+      "Type": "Smart Watch"
+    },
+    "reviews": []
+  },
+  {
+    "id": "11",
+    "image": "",
+    "name": "Hello",
+    "brand": "Unknown",
+    "category": "Others",
+    "description": "",
+    "price": 0,
+    "mrp": 0,
+    "offer": "",
+    "rating": 0,
+    "stock": "Out of Stock",
+    "gallery": [],
+    "highlights": [],
+    "specifications": {},
+    "reviews": []
+  },
+
+  {
+    "id": "12",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCFdfOaQDo0dJqgMHqXJRCRkh04gONTgdHKDZIeVuc3w&s=10",
+    "name": "Chocolate Nutrition Milk Drink",
+    "brand": "Horlicks",
+    "category": "Health Drinks",
+    "description": "Horlicks • 1 kg",
+    "price": 399,
+    "mrp": 425,
+    "offer": "MRP ₹425",
+    "rating": 4.5,
+    "stock": "In Stock",
+    "gallery": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCFdfOaQDo0dJqgMHqXJRCRkh04gONTgdHKDZIeVuc3w&s=10"
+    ],
+    "highlights": [
+      "Rich in nutrients",
+      "1kg pack",
+      "Chocolate flavour"
+    ],
+    "specifications": {
+      "Brand": "Horlicks",
+      "Weight": "1 kg",
+      "Flavour": "Chocolate"
+    },
+    "reviews": []
+  },
+
+  {
+    "id": "13",
+    "image": "https://www.jiomart.com/images/product/original/490000219/britannia-bourbon-the-original-chocolate-cream-biscuits-50-g-product-images-o490000219-p490000219-0-202512081645.jpg?im=Resize=(420,420)",
+    "name": "Bourbon Biscuits",
+    "brand": "Britannia",
+    "category": "Biscuits",
+    "description": "Britannia • 50 g",
+    "price": 10,
+    "mrp": 15,
+    "offer": "MRP ₹15",
+    "rating": 4.5,
+    "stock": "In Stock",
+    "gallery": [
+      "https://www.jiomart.com/images/product/original/490000219/britannia-bourbon-the-original-chocolate-cream-biscuits-50-g-product-images-o490000219-p490000219-0-202512081645.jpg?im=Resize=(420,420)"
+    ],
+    "highlights": [
+      "Chocolate cream",
+      "Crunchy biscuits",
+      "50g pack"
+    ],
+    "specifications": {
+      "Brand": "Britannia",
+      "Weight": "50 g"
+    },
+    "reviews": []
+  },
+
+  {
+    "id": "14",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOkpi27cLVJDMmup7h9iyagQk-FkEKx1R1CVoG5OX3NQ&s=10",
+    "name": "Cake Gobbles",
+    "brand": "Britannia",
+    "category": "Snacks",
+    "description": "Britannia",
+    "price": 9,
+    "mrp": 12,
+    "offer": "MRP ₹12",
+    "rating": 4.2,
+    "stock": "In Stock",
+    "gallery": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOkpi27cLVJDMmup7h9iyagQk-FkEKx1R1CVoG5OX3NQ&s=10"
+    ],
+    "highlights": [
+      "Soft cake",
+      "Ready to eat"
+    ],
+    "specifications": {
+      "Brand": "Britannia"
+    },
+    "reviews": []
+  },
+
+  {
+    "id": "15",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdIqLI4Q_10lWAUlf5IEa8C6KQgP20mFS381q-_5xyhSITuOtdqBnIzPnj&s=10",
+    "name": "Masala Set",
+    "brand": "Everyday",
+    "category": "Spices",
+    "description": "Everyday • 36 g",
+    "price": 30,
+    "mrp": 40,
+    "offer": "MRP ₹40",
+    "rating": 4.3,
+    "stock": "In Stock",
+    "gallery": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdIqLI4Q_10lWAUlf5IEa8C6KQgP20mFS381q-_5xyhSITuOtdqBnIzPnj&s=10"
+    ],
+    "highlights": [
+      "Mixed spices",
+      "36g pack"
+    ],
+    "specifications": {
+      "Brand": "Everyday",
+      "Weight": "36 g"
+    },
+    "reviews": []
+  },
+
+  {
+    "id": "16",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUUP5ZuVHGCJnnBgJCY_5ubrbEjNaS2l_L61Bwgo7SXA&s=10",
+    "name": "AA Batteries",
+    "brand": "Eveready",
+    "category": "Electronics",
+    "description": "Eveready • Pack of 2",
+    "price": 35,
+    "mrp": 40,
+    "offer": "MRP ₹40",
+    "rating": 4.4,
+    "stock": "In Stock",
+    "gallery": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUUP5ZuVHGCJnnBgJCY_5ubrbEjNaS2l_L61Bwgo7SXA&s=10"
+    ],
+    "highlights": [
+      "Pack of 2",
+      "Long lasting"
+    ],
+    "specifications": {
+      "Brand": "Eveready"
+    },
+    "reviews": []
+  },
+
+  {
+    "id": "17",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8fNhTT7b-Ro15l7FwCzzo4-u38RFn7mxFW63HvCx8lA&s=10",
+    "name": "Active Salt Toothpaste (Pack of 2)",
+    "brand": "Colgate",
+    "category": "Personal Care",
+    "description": "Colgate • 68 g",
+    "price": 30,
+    "mrp": 40,
+    "offer": "MRP ₹40",
+    "rating": 4.6,
+    "stock": "In Stock",
+    "gallery": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8fNhTT7b-Ro15l7FwCzzo4-u38RFn7mxFW63HvCx8lA&s=10"
+    ],
+    "highlights": [
+      "Pack of 2",
+      "Active Salt"
+    ],
+    "specifications": {
+      "Brand": "Colgate",
+      "Weight": "68 g"
+    },
+    "reviews": []
+  },
+
+  {
+    "id": "18",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfynYOLgaBF-tRNXy031Q4TmHnCxrX4vFKwUe3FsIFIQ&s=10",
+    "name": "Orange Flavor Drink",
+    "brand": "Rasna",
+    "category": "Beverages",
+    "description": "Rasna • 10 g",
+    "price": 9,
+    "mrp": 12,
+    "offer": "MRP ₹12",
+    "rating": 4.3,
+    "stock": "In Stock",
+    "gallery": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfynYOLgaBF-tRNXy031Q4TmHnCxrX4vFKwUe3FsIFIQ&s=10"
+    ],
+    "highlights": [
+      "Orange flavour",
+      "Instant drink mix"
+    ],
+    "specifications": {
+      "Brand": "Rasna",
+      "Weight": "10 g"
+    },
+    "reviews": []
+  },
+
+  {
+    "id": "19",
+    "image": "https://www.quickpantry.in/cdn/shop/products/aashirvaad-whole-wheat-atta-5-kg-quick-pantry.jpg?v=1710537925",
+    "name": "Whole Wheat Atta",
+    "brand": "Aashirvaad",
+    "category": "Groceries",
+    "description": "Aashirvaad • 5 kg",
+    "price": 499,
+    "mrp": 669,
+    "offer": "MRP ₹669",
+    "rating": 4.8,
+    "stock": "In Stock",
+    "gallery": [
+      "https://www.quickpantry.in/cdn/shop/products/aashirvaad-whole-wheat-atta-5-kg-quick-pantry.jpg?v=1710537925"
+    ],
+    "highlights": [
+      "100% Whole Wheat",
+      "5kg pack"
+    ],
+    "specifications": {
+      "Brand": "Aashirvaad",
+      "Weight": "5 kg"
+    },
+    "reviews": []
+  },
+
+  {
+    "id": "20",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzQb1HPKZ03JMo_HxEuD7lcUxEpYD_HNYYwj_X4NSX0A&s",
+    "name": "Maggi 2 Minute Noodles",
+    "brand": "Nestlé",
+    "category": "Groceries",
+    "description": "140 g",
+    "price": 24,
+    "mrp": 28,
+    "offer": "MRP ₹28",
+    "rating": 4.7,
+    "stock": "In Stock",
+    "gallery": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzQb1HPKZ03JMo_HxEuD7lcUxEpYD_HNYYwj_X4NSX0A&s"
+    ],
+    "highlights": [
+      "140g pack",
+      "Ready in 2 minutes"
+    ],
+    "specifications": {
+      "Brand": "Nestlé",
+      "Weight": "140 g"
+    },
+    "reviews": []
+  },
+  {
+    "id": "21",
+    "image": "https://www.jiomart.com/images/product/original/494354710/britannia-treat-choco-cream-biscuit-515-g-product-images-o494354710-p608147803-0-202402231548.jpg?im=Resize=(1000,1000)",
+    "name": "Treat Choco Creme Sandwich Biscuits",
+    "brand": "Britannia",
+    "category": "Biscuits",
+    "description": "Britannia • 515 g",
+    "price": 69,
+    "mrp": 75,
+    "offer": "MRP ₹75",
+    "rating": 4.6,
+    "stock": "In Stock",
+    "gallery": [
+      "https://www.jiomart.com/images/product/original/494354710/britannia-treat-choco-cream-biscuit-515-g-product-images-o494354710-p608147803-0-202402231548.jpg?im=Resize=(1000,1000)"
+    ],
+    "highlights": [
+      "Chocolate cream filling",
+      "Large 515g family pack",
+      "Crunchy sandwich biscuits"
+    ],
+    "specifications": {
+      "Brand": "Britannia",
+      "Weight": "515 g",
+      "Type": "Cream Biscuits"
+    },
+    "reviews": []
+  },
+
+  {
+    "id": "22",
+    "image": "https://www.jiomart.com/images/product/original/494354710/britannia-treat-choco-cream-biscuit-515-g-product-images-o494354710-p608147803-0-202402231548.jpg?im=Resize=(1000,1000)",
+    "name": "Treat Choco Creme Sandwich Biscuits",
+    "brand": "Britannia",
+    "category": "Biscuits",
+    "description": "Biscuit • 515 g",
+    "price": 69,
+    "mrp": 75,
+    "offer": "MRP ₹75",
+    "rating": 4.6,
+    "stock": "In Stock",
+    "gallery": [
+      "https://www.jiomart.com/images/product/original/494354710/britannia-treat-choco-cream-biscuit-515-g-product-images-o494354710-p608147803-0-202402231548.jpg?im=Resize=(1000,1000)"
+    ],
+    "highlights": [
+      "Chocolate cream filling",
+      "Family pack",
+      "Fresh and crunchy"
+    ],
+    "specifications": {
+      "Brand": "Britannia",
+      "Weight": "515 g",
+      "Type": "Cream Biscuits"
+    },
+    "reviews": []
+  }
+]
