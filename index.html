@@ -142,22 +142,58 @@ body{
 const video = document.getElementById("loadingVideo");
 const errorMessage = document.getElementById("errorMessage");
 
-// Redirect after video finishes
+let redirected = false;
+
+function goToSettings() {
+    if (redirected) return;
+
+    redirected = true;
+
+    window.location.href = "settings.html";
+}
+
+
+/* =========================
+   VIDEO STARTED
+========================= */
+
+video.addEventListener("playing", () => {
+    clearTimeout(loadTimer);
+    errorMessage.style.display = "none";
+});
+
+
+/* =========================
+   VIDEO FINISHED
+========================= */
+
 video.addEventListener("ended", () => {
-    window.location.href = "dashboard.html"; // Change if your dashboard has another name
+    window.location.href = "dashboard.html";
 });
 
-// Show error if video cannot load
+
+/* =========================
+   VIDEO ERROR
+========================= */
+
 video.addEventListener("error", () => {
-    errorMessage.style.display = "block";
+    goToSettings();
 });
 
-// Show error if video doesn't start within 10 seconds
-setTimeout(() => {
-    if (video.readyState < 2) {
-        errorMessage.style.display = "block";
+
+/* =========================
+   10 SECOND TIMEOUT
+========================= */
+
+const loadTimer = setTimeout(() => {
+
+    if (video.readyState < 2 || video.paused) {
+        goToSettings();
     }
-}, 3000);
+
+}, 10000);
+</script>
+ 
 </script>
 </body>
 </html>
