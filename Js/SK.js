@@ -2,7 +2,7 @@ const CACHE_NAME = "swiftkart-v1.1";
 
 const FILES = [
     "./Index.html",
-    "./manifest.json",
+    "manifest.json",
     "./Images/logo.jpg"
 ];
 
