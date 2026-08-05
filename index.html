@@ -1,144 +1,338 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
+    <meta charset="UTF-8"><meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#00a8ff">
+
+<meta name="description"
+      content="SwiftKart - Fast, Simple and Reliable Shopping">
 
 <title>SwiftKart</title>
 
-<link rel="icon" href="Images/logo.jpg">
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
 
-html,
-body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: #000;
-    font-family: Arial, sans-serif;
-}
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #ffffff;
+    }
 
-.loader {
-    position: fixed;
-    inset: 0;
-    background: #000;
-}
+    body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 
-#loadingVideo {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-}
+    #loader {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
 
-.app-name {
-    position: absolute;
-    z-index: 2;
+    #loadingVideo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
 
-    left: 0;
-    right: 0;
-    bottom: 40px;
+    /*
+     * Fallback loader.
+     * Normally this stays hidden because the video loads.
+     */
+    #fallback {
+        position: absolute;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        background: #ffffff;
+    }
 
-    text-align: center;
+    .logo {
+        font-family: Arial, sans-serif;
+        font-size: 34px;
+        font-weight: 800;
+        color: #00a8ff;
+        letter-spacing: -1px;
+    }
 
-    color: white;
-    font-size: 36px;
-    font-weight: bold;
-    letter-spacing: 3px;
+    .dots {
+        display: flex;
+        gap: 7px;
+        margin-top: 18px;
+    }
 
-    text-shadow: 0 0 10px #000;
-}
+    .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #00a8ff;
+        animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .dot:nth-child(2) {
+        animation-delay: 0.15s;
+    }
+
+    .dot:nth-child(3) {
+        animation-delay: 0.30s;
+    }
+
+    @keyframes bounce {
+        0%,
+        80%,
+        100% {
+            transform: scale(0.6);
+            opacity: 0.5;
+        }
+
+        40% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
 </style>
 
-</head>
-
-<body>
-
-<div class="loader">
+</head><body><main id="loader">
 
     <video
         id="loadingVideo"
         autoplay
         muted
         playsinline
-        preload="auto"
-    >
-        <source src="Video/Loading.mp4" type="video/mp4">
+        preload="auto">
+
+        <source
+            src="video/Loading.mp4"
+            type="video/mp4">
+
     </video>
 
-    <h1 class="app-name">SWIFTKART</h1>
+    <div id="fallback">
 
-</div>
+        <div class="logo">
+            SwiftKart
+        </div>
+
+        <div class="dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+    </div>
+
+</main>
 
 <script>
-const video = document.getElementById("loadingVideo");
+    /*
+     * =====================================================
+     * SWIFTKART LOADING PAGE
+     * =====================================================
+     *
+     * Video:
+     * video/Loading.mp4
+     *
+     * Main page:
+     * dashboard.html
+     *
+     * Safety:
+     * - Redirects when video ends
+     * - Redirects if video fails
+     * - Redirects if autoplay fails
+     * - Redirects after maximum timeout
+     * - Prevents redirect loops
+     * =====================================================
+     */
 
-let started = false;
-let redirected = false;
+    (() => {
+
+        "use strict";
+
+        const video = document.getElementById("loadingVideo");
+        const fallback = document.getElementById("fallback");
+
+        const NEXT_PAGE = "dashboard.html";
+
+        /*
+         * Maximum time the loader is allowed to remain visible.
+         * Even if the video gets stuck, SwiftKart will continue.
+         */
+        const MAX_LOADING_TIME = 10000;
+
+        let redirected = false;
+
+        function goToDashboard() {
+
+            /*
+             * Prevent multiple redirects.
+             */
+            if (redirected) {
+                return;
+            }
+
+            redirected = true;
+
+            /*
+             * Stop the video before leaving.
+             */
+            try {
+                video.pause();
+                video.removeAttribute("src");
+                video.load();
+            } catch (error) {
+                // Ignore cleanup errors.
+            }
+
+            /*
+             * Go to the main SwiftKart page.
+             */
+            window.location.replace(NEXT_PAGE);
+        }
 
 
-/* Go to Settings */
-function settings() {
+        function showFallback() {
 
-    if (redirected) return;
-
-    redirected = true;
-
-    window.location.href = "settings.html";
-}
-
-
-/* Video successfully started */
-video.addEventListener("playing", () => {
-
-    started = true;
-
-});
+            /*
+             * If the video cannot work,
+             * show a simple SwiftKart loader temporarily.
+             */
+            if (fallback) {
+                fallback.style.display = "flex";
+            }
+        }
 
 
-/* Video failed */
-video.addEventListener("error", () => {
-
-    settings();
-
-});
-
-
-/* Video finished */
-video.addEventListener("ended", () => {
-
-    if (redirected) return;
-
-    redirected = true;
-
-    window.location.href = "dashboard.html";
-
-});
+        /*
+         * Video finished normally.
+         */
+        video.addEventListener("ended", () => {
+            goToDashboard();
+        });
 
 
-/* Give video 10 seconds to start */
-setTimeout(() => {
+        /*
+         * Video failed to load.
+         */
+        video.addEventListener("error", () => {
 
-    if (!started) {
-        settings();
-    }
+            showFallback();
 
-}, 10000);
+            /*
+             * Give the fallback a tiny moment to appear,
+             * then continue to dashboard.
+             */
+            setTimeout(goToDashboard, 300);
+
+        });
 
 
-/* Try autoplay */
-video.play().catch(() => {
+        /*
+         * Video was unable to play.
+         */
+        video.addEventListener("stalled", () => {
 
-    settings();
+            /*
+             * Do not redirect immediately.
+             * The maximum timeout below handles it safely.
+             */
 
-});
+        });
+
+
+        /*
+         * Try to start the video.
+         */
+        function startVideo() {
+
+            try {
+
+                const playPromise = video.play();
+
+                if (playPromise !== undefined) {
+
+                    playPromise.catch(() => {
+
+                        /*
+                         * Autoplay was blocked or video
+                         * could not start.
+                         */
+                        showFallback();
+
+                        setTimeout(goToDashboard, 300);
+
+                    });
+
+                }
+
+            } catch (error) {
+
+                showFallback();
+
+                setTimeout(goToDashboard, 300);
+
+            }
+        }
+
+
+        /*
+         * Start after the page has loaded.
+         */
+        if (document.readyState === "loading") {
+
+            document.addEventListener(
+                "DOMContentLoaded",
+                startVideo,
+                { once: true }
+            );
+
+        } else {
+
+            startVideo();
+
+        }
+
+
+        /*
+         * =================================================
+         * EMERGENCY TIMEOUT
+         * =================================================
+         *
+         * This is the most important protection.
+         *
+         * If Loading.mp4:
+         * - doesn't exist
+         * - has a wrong path
+         * - gets stuck
+         * - doesn't fire "ended"
+         * - has a browser problem
+         *
+         * SwiftKart will still continue.
+         */
+        setTimeout(() => {
+
+            goToDashboard();
+
+        }, MAX_LOADING_TIME);
+
+
+    })();
 </script>
 
 </body>
