@@ -218,7 +218,7 @@ onAuthStateChanged(
 
 
             window.location.replace(
-                "signup.html"
+                "Signup.html"
             );
 
 
