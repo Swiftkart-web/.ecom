@@ -939,7 +939,38 @@ button{
     transform:scale(1.1);
 
 }
+.cate {
+    background: #299affe3;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 2px;
+}
+
+.cate i {
+    font-size: 90px;
+    transform: scale(1.6);
+}
+.cate p{
+  color: #ddd;
+  z-index: 99999999;
+}
+.cate i:hover{
+  animation: footera 2s ease;
+}
+#keyframes footera{
+  from{
+    color: white;
+  }
+  to{
+    color: black;
+  })
+}
 /* ===============================
    BUTTON EFFECTS
 =============================== */

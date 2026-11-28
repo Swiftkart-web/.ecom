@@ -10,299 +10,30 @@
 
     <title>404 - Page Not Found | SwiftKart</title>
 
-    <style>
-        /* =====================================================
-           SWIFTKART 404 PAGE
-        ===================================================== */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            min-height: 100vh;
-            font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(135deg, #e8f9ff, #f7fcff);
-            color: #17202a;
-        }
-
-        .error-page {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .error-card {
-            width: 100%;
-            max-width: 600px;
-            background: #ffffff;
-            padding: 40px 25px;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.10);
-        }
-
-        /* Logo */
-
-        .logo {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            font-size: 22px;
-            font-weight: 700;
-            color: #00a8ff;
-            margin-bottom: 20px;
-        }
-
-        .logo-icon {
-            width: 45px;
-            height: 45px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #00a8ff;
-            color: white;
-            border-radius: 12px;
-            font-size: 17px;
-            font-weight: 800;
-        }
-
-        /* 404 */
-
-        .error-number {
-            font-size: clamp(90px, 25vw, 170px);
-            line-height: 1;
-            font-weight: 900;
-            color: #00a8ff;
-            letter-spacing: -8px;
-            margin: 10px 0;
-        }
-
-        h1 {
-            font-size: clamp(25px, 6vw, 38px);
-            margin-bottom: 12px;
-        }
-
-        .error-message {
-            max-width: 480px;
-            margin: 0 auto 20px;
-            color: #667085;
-            line-height: 1.6;
-            font-size: 15px;
-        }
-
-        /* URL */
-
-        .url-box {
-            width: 100%;
-            background: #f1f8fc;
-            border: 1px solid #d9edf7;
-            border-radius: 10px;
-            padding: 12px;
-            margin: 20px 0;
-            overflow: hidden;
-        }
-
-        #current-url {
-            display: block;
-            font-size: 13px;
-            color: #667085;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* Buttons */
-
-        .button-group {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 20px 0 30px;
-        }
-
-        button {
-            border: none;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: 600;
-            border-radius: 10px;
-            padding: 13px 20px;
-            transition: 0.2s ease;
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-        }
-
-        button:active {
-            transform: translateY(0);
-        }
-
-        .home-btn {
-            background: #00a8ff;
-            color: white;
-        }
-
-        .home-btn:hover {
-            background: #008fd8;
-        }
-
-        .back-btn {
-            background: #e9eef2;
-            color: #263238;
-        }
-
-        .back-btn:hover {
-            background: #dce4e9;
-        }
-
-        /* Search */
-
-        .search-section {
-            border-top: 1px solid #edf0f2;
-            padding-top: 25px;
-        }
-
-        .search-section > p {
-            margin-bottom: 12px;
-            color: #667085;
-            font-size: 14px;
-        }
-
-        .search-box {
-            display: flex;
-            width: 100%;
-            gap: 8px;
-        }
-
-        .search-box input {
-            flex: 1;
-            min-width: 0;
-            border: 1px solid #ccd6dd;
-            border-radius: 10px;
-            padding: 13px;
-            outline: none;
-            font-size: 15px;
-        }
-
-        .search-box input:focus {
-            border-color: #00a8ff;
-            box-shadow: 0 0 0 3px rgba(0, 168, 255, 0.12);
-        }
-
-        .search-box button {
-            background: #17202a;
-            color: white;
-        }
-
-        .search-box button:hover {
-            background: #000000;
-        }
-
-        /* Quick Links */
-
-        .quick-links {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 18px;
-            flex-wrap: wrap;
-            margin-top: 25px;
-        }
-
-        .quick-links a {
-            color: #00a8ff;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .quick-links a:hover {
-            text-decoration: underline;
-        }
-
-        /* Footer */
-
-        footer {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #edf0f2;
-            color: #98a2b3;
-            font-size: 12px;
-        }
-
-        /* Mobile */
-
-        @media (max-width: 480px) {
-
-            .error-page {
-                padding: 12px;
-            }
-
-            .error-card {
-                padding: 30px 18px;
-                border-radius: 16px;
-            }
-
-            .error-number {
-                letter-spacing: -5px;
-            }
-
-            .button-group {
-                flex-direction: column;
-            }
-
-            .button-group button {
-                width: 100%;
-            }
-
-            .search-box {
-                flex-direction: column;
-            }
-
-            .search-box button {
-                width: 100%;
-            }
-
-            .quick-links {
-                gap: 12px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/404.css">
 </head>
 
 <body>
 
-    <!-- =====================================================
+    <!-- =========================
          MAIN 404 CONTAINER
-    ====================================================== -->
-
+    ========================== -->
     <main class="error-page">
 
         <div class="error-card">
 
             <!-- Logo -->
-
             <div class="logo">
                 <div class="logo-icon">SK</div>
                 <span>SwiftKart</span>
             </div>
 
             <!-- Error Number -->
-
             <div class="error-number">
                 404
             </div>
 
             <!-- Message -->
-
             <h1>Oops! Page Not Found</h1>
 
             <p class="error-message">
@@ -311,15 +42,11 @@
             </p>
 
             <!-- Current URL -->
-
             <div class="url-box">
-                <span id="current-url">
-                    Checking page...
-                </span>
+                <span id="current-url">Checking page...</span>
             </div>
 
             <!-- Buttons -->
-
             <div class="button-group">
 
                 <button
@@ -339,7 +66,6 @@
             </div>
 
             <!-- Search -->
-
             <div class="search-section">
 
                 <p>Or search for something</p>
@@ -363,21 +89,19 @@
             </div>
 
             <!-- Quick Links -->
-
             <div class="quick-links">
 
-                <a href="dashboard.html">Home</a>
+                <a href="index.html">Home</a>
 
-                <a href="store.html">store</a>
+                <a href="categories.html">Categories</a>
 
                 <a href="cart.html">Cart</a>
 
-                <a href="setting.html">setting s</a>
+                <a href="wishlist.html">Wishlist</a>
 
             </div>
 
             <!-- Footer -->
-
             <footer>
                 © <span id="year"></span> SwiftKart.
                 All rights reserved.
@@ -387,146 +111,7 @@
 
     </main>
 
-
-    <script>
-        /* =====================================================
-           SWIFTKART 404.JS
-           Embedded directly into 404.html
-        ===================================================== */
-
-        document.addEventListener("DOMContentLoaded", function () {
-
-            /* -----------------------------------------------
-               CURRENT YEAR
-            ------------------------------------------------ */
-
-            const yearElement = document.getElementById("year");
-
-            if (yearElement) {
-                yearElement.textContent = new Date().getFullYear();
-            }
-
-
-            /* -----------------------------------------------
-               CURRENT URL
-            ------------------------------------------------ */
-
-            const currentUrl = document.getElementById("current-url");
-
-            if (currentUrl) {
-                currentUrl.textContent = window.location.href;
-            }
-
-
-            /* -----------------------------------------------
-               HOME BUTTON
-            ------------------------------------------------ */
-
-            const homeBtn = document.getElementById("homeBtn");
-
-            if (homeBtn) {
-
-                homeBtn.addEventListener("click", function () {
-
-                    window.location.href = "dashboard.html";
-
-                });
-
-            }
-
-
-            /* -----------------------------------------------
-               BACK BUTTON
-            ------------------------------------------------ */
-
-            const backBtn = document.getElementById("backBtn");
-
-            if (backBtn) {
-
-                backBtn.addEventListener("click", function () {
-
-                    if (window.history.length > 1) {
-
-                        window.history.back();
-
-                    } else {
-
-                        window.location.href = "index.html";
-
-                    }
-
-                });
-
-            }
-
-
-            /* -----------------------------------------------
-               SEARCH
-            ------------------------------------------------ */
-
-            const searchInput =
-                document.getElementById("searchInput");
-
-            const searchBtn =
-                document.getElementById("searchBtn");
-
-
-            function performSearch() {
-
-                if (!searchInput) return;
-
-                const searchValue =
-                    searchInput.value.trim();
-
-                if (!searchValue) {
-
-                    searchInput.focus();
-                    return;
-
-                }
-
-                window.location.href =
-                    "search.html?search=" +
-                    encodeURIComponent(searchValue);
-
-            }
-
-
-            if (searchBtn) {
-
-                searchBtn.addEventListener(
-                    "click",
-                    performSearch
-                );
-
-            }
-
-
-            /* -----------------------------------------------
-               ENTER KEY SEARCH
-            ------------------------------------------------ */
-
-            if (searchInput) {
-
-                searchInput.addEventListener(
-                    "keydown",
-                    function (event) {
-
-                        if (event.key === "Enter") {
-
-                            event.preventDefault();
-
-                            performSearch();
-
-                        }
-
-                    }
-                );
-
-            }
-
-        });
-    </script>
+    <script src="js/404.js"></script>
 
 </body>
 </html>

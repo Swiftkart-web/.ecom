@@ -3,24 +3,237 @@
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
 
-    <meta
-        name="description"
-        content="SwiftKart Notifications"
-    >
+<meta
+    name="theme-color"
+    content="#00a86b"
+>
 
-    <title>Notifications | SwiftKart</title>
+<title>SwiftKart Notifications</title>
 
-    <link
-        rel="stylesheet"
-        href="notification.css"
-    >
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:
+        Arial,
+        sans-serif;
+}
+
+
+body{
+
+    min-height:100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dffcf3,
+            #eaf5ff
+        );
+
+    padding:20px;
+
+}
+
+
+.container{
+
+    width:100%;
+
+    max-width:500px;
+
+    margin:auto;
+
+    background:#ffffff;
+
+    border-radius:24px;
+
+    padding:28px;
+
+    box-shadow:
+        0 12px 40px
+        rgba(0,0,0,.12);
+
+}
+
+
+.logo{
+
+    text-align:center;
+
+    font-size:34px;
+
+    font-weight:800;
+
+    margin-bottom:6px;
+
+}
+
+
+.logo span{
+
+    color:#00a86b;
+
+}
+
+
+.subtitle{
+
+    text-align:center;
+
+    color:#777;
+
+    margin-bottom:28px;
+
+}
+
+
+.notification-icon{
+
+    width:80px;
+
+    height:80px;
+
+    margin:0 auto 20px;
+
+    border-radius:50%;
+
+    background:#e5f9f0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:40px;
+
+}
+
+
+.status{
+
+    padding:16px;
+
+    border-radius:14px;
+
+    background:#f3f3f3;
+
+    line-height:1.5;
+
+    font-size:14px;
+
+    word-break:break-word;
+
+}
+
+
+.status.success{
+
+    background:#e7f9ef;
+
+    color:#08743f;
+
+}
+
+
+.status.error{
+
+    background:#ffe9e9;
+
+    color:#a00000;
+
+}
+
+
+button{
+
+    width:100%;
+
+    border:0;
+
+    padding:16px;
+
+    margin-top:15px;
+
+    border-radius:14px;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+}
+
+
+.enable-btn{
+
+    background:#00a86b;
+
+    color:#fff;
+
+}
+
+
+.test-btn{
+
+    background:#eef1f4;
+
+    color:#111;
+
+}
+
+
+.token-box{
+
+    display:none;
+
+    margin-top:20px;
+
+    padding:14px;
+
+    background:#f6f6f6;
+
+    border-radius:12px;
+
+    font-size:11px;
+
+    word-break:break-all;
+
+}
+
+
+.info{
+
+    margin-top:20px;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    background:#f7faf9;
+
+    font-size:13px;
+
+    line-height:1.6;
+
+    color:#555;
+
+}
+
+
+</style>
 
 </head>
 
@@ -28,121 +241,788 @@
 <body>
 
 
-    <!-- ==============================
-         HEADER
-    =============================== -->
-
-    <header class="notification-header">
-
-        <button
-            class="back-btn"
-            onclick="history.back()"
-            aria-label="Go back"
-        >
-            ←
-        </button>
+<div class="container">
 
 
-        <div class="header-title">
-
-            <h1>Notifications</h1>
-
-            <span id="unreadCount">
-                0 unread
-            </span>
-
-        </div>
+    <div class="notification-icon">
+        🔔
+    </div>
 
 
-        <button
-            id="markAllBtn"
-            class="mark-all-btn"
-            aria-label="Mark all as read"
-        >
-            ✓
-        </button>
-
-    </header>
+    <div class="logo">
+        Swift<span>Kart</span>
+    </div>
 
 
+    <div class="subtitle">
+        Notification Settings
+    </div>
 
-    <!-- ==============================
-         ACTION BAR
-    =============================== -->
-
-    <section class="notification-actions">
-
-        <button
-            id="markAllTextBtn"
-            class="action-btn"
-        >
-            Mark all as read
-        </button>
-
-
-        <button
-            id="clearAllBtn"
-            class="action-btn danger"
-        >
-            Clear all
-        </button>
-
-    </section>
-
-
-
-    <!-- ==============================
-         NOTIFICATION LIST
-    =============================== -->
-
-    <main id="notificationList">
-
-        <div
-            id="loading"
-            class="loading"
-        >
-            Loading notifications...
-        </div>
-
-    </main>
-
-
-
-    <!-- ==============================
-         EMPTY STATE
-    =============================== -->
 
     <div
-        id="emptyState"
-        class="empty-state hidden"
+        id="status"
+        class="status"
     >
-
-        <div class="empty-icon">
-            🔔
-        </div>
+        Checking notification support...
+    </div>
 
 
-        <h2>
-            No notifications
-        </h2>
+    <button
+        id="enableBtn"
+        class="enable-btn"
+    >
+        🔔 Enable SwiftKart Notifications
+    </button>
 
 
-        <p>
-            You're all caught up!
-        </p>
+    <button
+        id="testBtn"
+        class="test-btn"
+    >
+        🧪 Test Notification
+    </button>
+
+
+    <div
+        id="tokenBox"
+        class="token-box"
+    ></div>
+
+
+    <div class="info">
+
+        🔔 When enabled, SwiftKart can send you
+        important updates such as order updates,
+        offers, flash deals and announcements.
 
     </div>
 
 
+</div>
 
-    <!-- ==============================
-         JAVASCRIPT
-    =============================== -->
 
-    <script
-        type="module"
-        src="Js/notification.js"
-    ></script>
+
+<script type="module">
+
+
+// ============================================================
+// SWIFTKART FIREBASE
+// ============================================================
+
+import {
+
+    auth,
+    db,
+    messaging
+
+} from "./firebase.js";
+
+
+// ============================================================
+// FIREBASE AUTH
+// ============================================================
+
+import {
+
+    onAuthStateChanged
+
+} from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+
+// ============================================================
+// FIRESTORE
+// ============================================================
+
+import {
+
+    doc,
+    setDoc,
+    serverTimestamp
+
+} from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+// ============================================================
+// FIREBASE MESSAGING
+// ============================================================
+
+import {
+
+    getToken,
+    onMessage
+
+} from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-messaging.js";
+
+
+// ============================================================
+// ELEMENTS
+// ============================================================
+
+const status =
+    document.getElementById(
+        "status"
+    );
+
+
+const enableBtn =
+    document.getElementById(
+        "enableBtn"
+    );
+
+
+const testBtn =
+    document.getElementById(
+        "testBtn"
+    );
+
+
+const tokenBox =
+    document.getElementById(
+        "tokenBox"
+    );
+
+
+// ============================================================
+// VAPID KEY
+// ============================================================
+//
+// Get this from:
+//
+// Firebase Console
+// ↓
+// Project Settings
+// ↓
+// Cloud Messaging
+// ↓
+// Web Push certificates
+//
+// Click "Generate key pair" if you don't have one.
+//
+// ============================================================
+
+const VAPID_KEY =
+    "BCu_rtroiJyBoX3fMG1_OL_QjmWd7RAaUXOKEpHs_FZO0vIdc-0EKxfjGo4olygkS9SGm9kVGgvxsicqoARGhS4";
+
+
+// ============================================================
+// CURRENT USER
+// ============================================================
+
+let currentUser = null;
+
+
+onAuthStateChanged(
+
+    auth,
+
+    function(user){
+
+        currentUser =
+            user;
+
+        console.log(
+            "SwiftKart user:",
+            user
+        );
+
+    }
+
+);
+
+
+// ============================================================
+// STATUS FUNCTION
+// ============================================================
+
+function setStatus(
+    message,
+    type = ""
+){
+
+    status.textContent =
+        message;
+
+    status.className =
+        "status " + type;
+
+}
+
+
+// ============================================================
+// REGISTER SERVICE WORKER
+// ============================================================
+
+async function registerServiceWorker(){
+
+    if(
+        !("serviceWorker" in navigator)
+    ){
+
+        throw new Error(
+            "Service Workers are not supported by this browser."
+        );
+
+    }
+
+
+    const registration =
+        await navigator.serviceWorker.register(
+
+            "/firebase-messaging-sw.js",
+
+            {
+                scope:"/"
+            }
+
+        );
+
+
+    console.log(
+        "SwiftKart Service Worker:",
+        registration
+    );
+
+
+    await navigator.serviceWorker.ready;
+
+
+    return registration;
+
+}
+
+
+// ============================================================
+// ENABLE NOTIFICATIONS
+// ============================================================
+
+async function enableNotifications(){
+
+    try{
+
+
+        // ----------------------------------------------------
+        // CHECK NOTIFICATION SUPPORT
+        // ----------------------------------------------------
+
+        if(
+            !("Notification" in window)
+        ){
+
+            throw new Error(
+                "This browser does not support notifications."
+            );
+
+        }
+
+
+        // ----------------------------------------------------
+        // CHECK HTTPS
+        // ----------------------------------------------------
+
+        if(
+
+            location.protocol !==
+            "https:" &&
+
+            location.hostname !==
+            "localhost"
+
+        ){
+
+            throw new Error(
+                "SwiftKart notifications require HTTPS."
+            );
+
+        }
+
+
+        setStatus(
+            "Requesting notification permission..."
+        );
+
+
+        // ----------------------------------------------------
+        // REQUEST PERMISSION
+        // ----------------------------------------------------
+
+        const permission =
+            await Notification.requestPermission();
+
+
+        if(
+            permission !==
+            "granted"
+        ){
+
+            throw new Error(
+                "Notification permission was not granted."
+            );
+
+        }
+
+
+        setStatus(
+            "Registering SwiftKart notification service..."
+        );
+
+
+        // ----------------------------------------------------
+        // REGISTER SERVICE WORKER
+        // ----------------------------------------------------
+
+        const registration =
+            await registerServiceWorker();
+
+
+        setStatus(
+            "Getting your SwiftKart notification token..."
+        );
+
+
+        // ----------------------------------------------------
+        // GET FCM TOKEN
+        // ----------------------------------------------------
+
+        const token =
+            await getToken(
+
+                messaging,
+
+                {
+
+                    vapidKey:
+                        VAPID_KEY,
+
+                    serviceWorkerRegistration:
+                        registration
+
+                }
+
+            );
+
+
+        if(
+            !token
+        ){
+
+            throw new Error(
+                "Firebase did not return an FCM token."
+            );
+
+        }
+
+
+        console.log(
+            "SwiftKart FCM Token:",
+            token
+        );
+
+
+        // ----------------------------------------------------
+        // CREATE SAFE DOCUMENT ID
+        // ----------------------------------------------------
+
+        const tokenId =
+            btoa(token)
+            .replace(
+                /[^a-zA-Z0-9]/g,
+                ""
+            )
+            .substring(
+                0,
+                100
+            );
+
+
+        // ----------------------------------------------------
+        // SAVE TOKEN TO FIRESTORE
+        // ----------------------------------------------------
+
+        await setDoc(
+
+            doc(
+                db,
+                "notificationTokens",
+                tokenId
+            ),
+
+            {
+
+                token:
+                    token,
+
+                userId:
+                    currentUser
+                    ? currentUser.uid
+                    : null,
+
+                email:
+                    currentUser
+                    ? currentUser.email
+                    : null,
+
+                role:
+                    "customer",
+
+                platform:
+                    "web",
+
+                enabled:
+                    true,
+
+                createdAt:
+                    serverTimestamp(),
+
+                updatedAt:
+                    serverTimestamp(),
+
+                userAgent:
+                    navigator.userAgent
+
+            },
+
+            {
+
+                merge:true
+
+            }
+
+        );
+
+
+        // ----------------------------------------------------
+        // SAVE LOCALLY
+        // ----------------------------------------------------
+
+        localStorage.setItem(
+
+            "swiftkart_fcm_token",
+
+            token
+
+        );
+
+
+        // ----------------------------------------------------
+        // SHOW TOKEN
+        // ----------------------------------------------------
+
+        tokenBox.style.display =
+            "block";
+
+
+        tokenBox.textContent =
+            "FCM Token:\n" + token;
+
+
+        // ----------------------------------------------------
+        // SUCCESS
+        // ----------------------------------------------------
+
+        setStatus(
+
+            "✅ SwiftKart notifications are enabled successfully!",
+
+            "success"
+
+        );
+
+
+    }
+
+    catch(error){
+
+        console.error(
+            "SwiftKart Notification Error:",
+            error
+        );
+
+
+        setStatus(
+
+            "❌ " +
+            (
+                error.message ||
+                "Something went wrong."
+            ),
+
+            "error"
+
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// TEST NOTIFICATION
+// ============================================================
+
+async function testNotification(){
+
+    try{
+
+
+        if(
+            Notification.permission !==
+            "granted"
+        ){
+
+            setStatus(
+
+                "Please enable notifications first.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+
+        const registration =
+            await navigator.serviceWorker.ready;
+
+
+        await registration.showNotification(
+
+            "SwiftKart 🛍️",
+
+            {
+
+                body:
+                    "This is a test notification from SwiftKart!",
+
+                icon:
+                    "/icons/icon-192.png",
+
+                badge:
+                    "/icons/badge-72.png",
+
+                tag:
+                    "swiftkart-test",
+
+                data:{
+
+                    url:
+                        "https://swiftkartcom.netlify.app/"
+
+                }
+
+            }
+
+        );
+
+
+        setStatus(
+
+            "🔔 Test notification displayed successfully.",
+
+            "success"
+
+        );
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        setStatus(
+
+            "❌ Test notification failed: " +
+            error.message,
+
+            "error"
+
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// FOREGROUND FCM MESSAGE
+// ============================================================
+//
+// This handles a notification while the SwiftKart page
+// is currently open.
+// ============================================================
+
+onMessage(
+
+    messaging,
+
+    function(payload){
+
+        console.log(
+            "[SwiftKart] Foreground message:",
+            payload
+        );
+
+
+        const notification =
+            payload.notification ||
+            {};
+
+
+        const data =
+            payload.data ||
+            {};
+
+
+        const title =
+            notification.title ||
+            data.title ||
+            "SwiftKart";
+
+
+        const body =
+            notification.body ||
+            data.body ||
+            "You have a new SwiftKart notification.";
+
+
+        const image =
+            notification.image ||
+            data.image ||
+            "";
+
+
+        // ----------------------------------------------------
+        // SHOW FOREGROUND NOTIFICATION
+        // ----------------------------------------------------
+
+        if(
+            Notification.permission ===
+            "granted"
+        ){
+
+            const notificationObject =
+                new Notification(
+
+                    title,
+
+                    {
+
+                        body:
+                            body,
+
+                        icon:
+                            image ||
+                            "/icons/icon-192.png"
+
+                    }
+
+                );
+
+
+            notificationObject.onclick =
+                function(){
+
+                    window.focus();
+
+                    window.location.href =
+                        data.url ||
+                        "https://swiftkartcom.netlify.app/";
+
+                };
+
+        }
+
+    }
+
+);
+
+
+// ============================================================
+// BUTTON EVENTS
+// ============================================================
+
+enableBtn.addEventListener(
+
+    "click",
+
+    enableNotifications
+
+);
+
+
+testBtn.addEventListener(
+
+    "click",
+
+    testNotification
+
+);
+
+
+// ============================================================
+// INITIAL STATUS
+// ============================================================
+
+if(
+    !("Notification" in window)
+){
+
+    setStatus(
+
+        "❌ Your browser does not support web notifications.",
+
+        "error"
+
+    );
+
+}
+
+else if(
+    Notification.permission ===
+    "granted"
+){
+
+    setStatus(
+
+        "🔔 Notifications are already allowed.",
+
+        "success"
+
+    );
+
+}
+
+else if(
+    Notification.permission ===
+    "denied"
+){
+
+    setStatus(
+
+        "⚠️ Notifications are blocked. Open your browser's site settings and allow notifications.",
+
+        "error"
+
+    );
+
+}
+
+else{
+
+    setStatus(
+
+        "Tap 'Enable SwiftKart Notifications' to get notifications."
+
+    );
+
+}
+
+
+</script>
 
 
 </body>

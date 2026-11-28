@@ -1,0 +1,58 @@
+/* =========================================
+   SEASONAL BACKGROUNDS
+========================================= */
+
+            
+/* 🇮🇳 15 AUGUST — DARK TIRANGA */
+body.theme-independence {
+    background:
+        linear-gradient(
+            180deg,
+            #7a2f08 0%,
+            #7a2f08 32%,
+            #181818 32%,
+            #181818 68%,
+            #075c08 68%,
+            #075c08 100%
+        );
+
+    background-attachment: fixed;
+}
+
+/* 🕊️ 2 OCTOBER — GANDHI JAYANTI */
+body.theme-gandhi {
+    background:
+        linear-gradient(
+            135deg,
+            #ff9933,
+            #ffffff 50%,
+            #f4f4f4
+        );
+    background-attachment: fixed;
+}
+
+
+/* 🎄 CHRISTMAS */
+body.theme-christmas {
+    background:
+        linear-gradient(
+            135deg,
+            #d32f2f,
+            #ffffff,
+            #2e7d32
+        );
+    background-attachment: fixed;
+}
+
+
+/* 🎆 NEW YEAR */
+body.theme-newyear {
+    background:
+        linear-gradient(
+            135deg,
+            #111827,
+            #374151,
+            #f59e0b
+        );
+    background-attachment: fixed;
+}

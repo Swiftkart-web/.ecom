@@ -1,565 +1,835 @@
 /* ==========================================================
-   SWIFTKART LOGIN.CSS
-   ========================================================== */
-
+SWIFTKART LOGIN.CSS
+Email + Google + SMS OTP
+========================================================== */
 
 /* ==========================================================
-   RESET
-   ========================================================== */
+RESET
+========================================================== */
 
 * {
-
-    margin: 0;
-
-    padding: 0;
-
-    box-sizing: border-box;
-
-}
-
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
 
 /* ==========================================================
-   BODY
-   ========================================================== */
+BODY
+========================================================== */
 
 body {
+font-family:
+Arial,
+Helvetica,
+sans-serif;
 
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
+background:
+    linear-gradient(
+        135deg,
+        #e8f8ff,
+        #f8ffff
+    );
 
-    background:
-        linear-gradient(
-            135deg,
-            #e8f8ff,
-            #f8ffff
-        );
+color: #222;
 
-    color: #222;
-
-    min-height: 100vh;
+min-height: 100vh;
 
 }
 
-
 /* ==========================================================
-   PAGE
-   ========================================================== */
+PAGE
+========================================================== */
 
 .login-page {
+min-height: 100vh;
 
-    min-height: 100vh;
+display: flex;
 
-    display: flex;
+justify-content: center;
 
-    justify-content: center;
+align-items: center;
 
-    align-items: center;
-
-    padding: 20px;
+padding: 20px;
 
 }
 
-
 /* ==========================================================
-   CARD
-   ========================================================== */
+CARD
+========================================================== */
 
 .login-card {
+width: 100%;
 
-    width: 100%;
+max-width: 430px;
 
-    max-width: 430px;
+background: #fff;
 
-    background: #fff;
+padding: 32px;
 
-    padding: 32px;
+border-radius: 18px;
 
-    border-radius: 18px;
-
-    box-shadow:
-        0 10px 35px
-        rgba(0, 0, 0, 0.12);
+box-shadow:
+    0 10px 35px
+    rgba(0, 0, 0, 0.12);
 
 }
 
-
 /* ==========================================================
-   LOGO
-   ========================================================== */
+LOGO
+========================================================== */
 
 .logo-container {
+display: flex;
 
-    display: flex;
+justify-content: center;
 
-    justify-content: center;
+margin-bottom: 18px;
 
-    margin-bottom: 18px;
+}
 
+.logo {
+width: 90px;
+
+height: 90px;
+
+border-radius: 50%;
+
+object-fit: cover;
+
+}
+
+/* ==========================================================
+TITLE
+========================================================== */
+
+.login-card h1 {
+text-align: center;
+
+font-size: 29px;
+
+margin-bottom: 8px;
+
+}
+
+.subtitle {
+text-align: center;
+
+color: #666;
+
+font-size: 15px;
+
+line-height: 1.5;
+
+margin-bottom: 25px;
+
+}
+
+/* ==========================================================
+MESSAGE
+========================================================== */
+
+.message-box {
+display: none;
+
+padding: 12px;
+
+border-radius: 9px;
+
+margin-bottom: 18px;
+
+font-size: 14px;
+
+line-height: 1.4;
+
+}
+
+.message-box.error {
+display: block;
+
+background: #ffe9e9;
+
+color: #c62828;
+
+border: 1px solid #ffc5c5;
+
+}
+
+.message-box.success {
+display: block;
+
+background: #e8f8ed;
+
+color: #218838;
+
+border: 1px solid #b9e8c7;
+
+}
+
+/* ==========================================================
+GOOGLE LOGIN
+========================================================== */
+
+.google-login-btn {
+width: 100%;
+
+min-height: 50px;
+
+padding: 12px 15px;
+
+border: 1px solid #d6d6d6;
+
+border-radius: 10px;
+
+background: #fff;
+
+color: #222;
+
+font-size: 15px;
+
+font-weight: bold;
+
+cursor: pointer;
+
+display: flex;
+
+justify-content: center;
+
+align-items: center;
+
+gap: 12px;
+
+transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+
+}
+
+.google-login-btn:hover {
+background: #f8f8f8;
+
+border-color: #bbb;
+
+box-shadow:
+    0 3px 10px
+    rgba(0, 0, 0, 0.08);
+
+}
+
+.google-login-btn:active {
+transform: scale(0.98);
+}
+
+.google-login-btn:disabled {
+opacity: 0.65;
+
+cursor: not-allowed;
+
+}
+
+/* ==========================================================
+GOOGLE ICON
+========================================================== */
+
+.google-icon {
+width: 24px;
+
+height: 24px;
+
+display: flex;
+
+justify-content: center;
+
+align-items: center;
+
+font-family: Arial, sans-serif;
+
+font-size: 19px;
+
+font-weight: bold;
+
+color: #4285f4;
+
+}
+
+/* ==========================================================
+DIVIDER
+========================================================== */
+
+.login-divider {
+display: flex;
+
+align-items: center;
+
+gap: 12px;
+
+margin: 23px 0;
+
+color: #888;
+
+font-size: 12px;
+
+font-weight: bold;
+
+}
+
+.login-divider::before,
+.login-divider::after {
+content: "";
+
+flex: 1;
+
+height: 1px;
+
+background: #ddd;
+
+}
+
+.login-divider span {
+flex-shrink: 0;
+}
+
+/* ==========================================================
+SMS LOGIN SECTION
+========================================================== */
+
+.sms-login-section {
+width: 100%;
+}
+
+.sms-login-section h2 {
+text-align: center;
+
+font-size: 19px;
+
+margin-bottom: 5px;
+
+}
+
+.sms-subtitle {
+text-align: center;
+
+color: #777;
+
+font-size: 13px;
+
+line-height: 1.4;
+
+margin-bottom: 18px;
+
+}
+
+/* ==========================================================
+FORM
+========================================================== */
+
+.form-group {
+margin-bottom: 18px;
+}
+
+.form-group label {
+display: block;
+
+font-size: 14px;
+
+font-weight: bold;
+
+margin-bottom: 7px;
+
+}
+
+.form-group input {
+width: 100%;
+
+padding: 14px;
+
+border: 1px solid #ccc;
+
+border-radius: 9px;
+
+outline: none;
+
+font-size: 16px;
+
+background: #fff;
+
+color: #222;
+
+transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+}
+
+.form-group input:focus {
+border-color: #00a8ff;
+
+box-shadow:
+    0 0 0 3px
+    rgba(0, 168, 255, 0.12);
+
+}
+
+.form-group input::placeholder {
+color: #999;
+}
+
+/* ==========================================================
+PASSWORD
+========================================================== */
+
+.password-box {
+position: relative;
+}
+
+.password-box input {
+padding-right: 50px;
+}
+
+.show-password {
+position: absolute;
+
+right: 5px;
+
+top: 50%;
+
+transform: translateY(-50%);
+
+width: 42px;
+
+height: 42px;
+
+border: none;
+
+background: transparent;
+
+cursor: pointer;
+
+font-size: 18px;
+
+}
+
+/* ==========================================================
+LOGIN OPTIONS
+========================================================== */
+
+.login-options {
+display: flex;
+
+justify-content: space-between;
+
+align-items: center;
+
+gap: 10px;
+
+margin: 5px 0 20px;
+
+font-size: 13px;
+
+}
+
+.remember {
+display: flex;
+
+align-items: center;
+
+gap: 6px;
+
+color: #555;
+
+}
+
+.remember input {
+accent-color: #00a8ff;
+}
+
+.forgot-link {
+color: #008ed6;
+
+text-decoration: none;
+
+font-weight: bold;
+
+}
+
+.forgot-link:hover {
+text-decoration: underline;
+}
+
+/* ==========================================================
+LOGIN BUTTON
+========================================================== */
+
+.login-btn {
+width: 100%;
+
+min-height: 50px;
+
+border: none;
+
+border-radius: 10px;
+
+background: #00a8ff;
+
+color: #fff;
+
+font-size: 17px;
+
+font-weight: bold;
+
+cursor: pointer;
+
+display: flex;
+
+justify-content: center;
+
+align-items: center;
+
+gap: 10px;
+
+transition:
+    background 0.2s,
+    transform 0.2s;
+
+}
+
+.login-btn:hover {
+background: #008ed6;
+}
+
+.login-btn:active {
+transform: scale(0.98);
+}
+
+.login-btn:disabled {
+opacity: 0.65;
+
+cursor: not-allowed;
+
+}
+
+/* ==========================================================
+SMS BUTTON
+========================================================== */
+
+.sms-btn {
+width: 100%;
+
+min-height: 48px;
+
+border: none;
+
+border-radius: 10px;
+
+background: #00a8ff;
+
+color: #fff;
+
+font-size: 16px;
+
+font-weight: bold;
+
+cursor: pointer;
+
+display: flex;
+
+justify-content: center;
+
+align-items: center;
+
+gap: 10px;
+
+transition:
+    background 0.2s,
+    transform 0.2s;
+
+}
+
+.sms-btn:hover {
+background: #008ed6;
+}
+
+.sms-btn:active {
+transform: scale(0.98);
+}
+
+.sms-btn:disabled {
+opacity: 0.65;
+
+cursor: not-allowed;
+
+}
+
+/* ==========================================================
+LOADER
+========================================================== */
+
+.button-loader {
+display: none;
+
+width: 19px;
+
+height: 19px;
+
+border: 3px solid
+    rgba(255, 255, 255, 0.45);
+
+border-top-color: #fff;
+
+border-radius: 50%;
+
+animation:
+    loginSpin 0.8s linear infinite;
+
+}
+
+.login-btn.loading .button-loader,
+.sms-btn.loading .button-loader {
+display: inline-block;
+}
+
+@keyframes loginSpin {
+to {
+transform: rotate(360deg);
+}
+}
+
+/* ==========================================================
+RECAPTCHA
+========================================================== */
+
+#recaptcha-container {
+width: 100%;
+
+display: flex;
+
+justify-content: center;
+
+margin: 12px 0 5px;
+
+overflow: hidden;
+
+}
+
+/* ==========================================================
+OTP SECTION
+========================================================== */
+
+.otp-section {
+margin-top: 18px;
+
+padding-top: 18px;
+
+border-top: 1px solid #eee;
+
+}
+
+.otp-section[hidden] {
+display: none;
+}
+
+#otpCode {
+text-align: center;
+
+letter-spacing: 6px;
+
+font-size: 20px;
+
+font-weight: bold;
+
+}
+
+/* ==========================================================
+RESEND OTP
+========================================================== */
+
+.resend-btn {
+display: block;
+
+width: 100%;
+
+margin-top: 12px;
+
+padding: 10px;
+
+border: none;
+
+background: transparent;
+
+color: #008ed6;
+
+font-size: 14px;
+
+font-weight: bold;
+
+cursor: pointer;
+
+}
+
+.resend-btn:hover {
+text-decoration: underline;
+}
+
+.resend-btn:disabled {
+opacity: 0.5;
+
+cursor: not-allowed;
+
+}
+
+/* ==========================================================
+SIGNUP LINK
+========================================================== */
+
+.signup-link {
+text-align: center;
+
+margin-top: 22px;
+
+font-size: 14px;
+
+color: #555;
+
+}
+
+.signup-link a {
+color: #008ed6;
+
+font-weight: bold;
+
+text-decoration: none;
+
+margin-left: 5px;
+
+}
+
+.signup-link a:hover {
+text-decoration: underline;
+}
+
+/* ==========================================================
+HOME LINK
+========================================================== */
+
+.home-link {
+display: block;
+
+text-align: center;
+
+margin-top: 20px;
+
+color: #777;
+
+font-size: 14px;
+
+text-decoration: none;
+
+}
+
+.home-link:hover {
+color: #008ed6;
+}
+
+/* ==========================================================
+MOBILE
+========================================================== */
+
+@media (max-width: 500px) {
+
+.login-page {
+    padding: 12px;
+
+    align-items: flex-start;
+}
+
+
+.login-card {
+    margin-top: 15px;
+
+    padding: 25px 18px;
+
+    border-radius: 14px;
+}
+
+
+.login-card h1 {
+    font-size: 25px;
 }
 
 
 .logo {
+    width: 75px;
 
-    width: 90px;
-
-    height: 90px;
-
-    border-radius: 50%;
-
-    object-fit: cover;
-
+    height: 75px;
 }
 
 
-/* ==========================================================
-   TITLE
-   ========================================================== */
-
-.login-card h1 {
-
-    text-align: center;
-
-    font-size: 29px;
-
-    margin-bottom: 8px;
-
+.login-options {
+    font-size: 12px;
 }
 
 
-.subtitle {
-
-    text-align: center;
-
-    color: #666;
-
-    font-size: 15px;
-
-    line-height: 1.5;
-
-    margin-bottom: 25px;
-
-}
-
-
-/* ==========================================================
-   MESSAGE
-   ========================================================== */
-
-.message-box {
-
-    display: none;
-
-    padding: 12px;
-
-    border-radius: 9px;
-
-    margin-bottom: 18px;
+.google-login-btn {
+    min-height: 48px;
 
     font-size: 14px;
-
-    line-height: 1.4;
-
 }
 
 
-.message-box.error {
-
-    display: block;
-
-    background: #ffe9e9;
-
-    color: #c62828;
-
-    border: 1px solid #ffc5c5;
-
+.sms-login-section h2 {
+    font-size: 18px;
 }
 
 
-.message-box.success {
-
-    display: block;
-
-    background: #e8f8ed;
-
-    color: #218838;
-
-    border: 1px solid #b9e8c7;
-
-}
-
-
-/* ==========================================================
-   FORM
-   ========================================================== */
-
-.form-group {
-
-    margin-bottom: 18px;
-
-}
-
-
-.form-group label {
-
-    display: block;
-
-    font-size: 14px;
-
-    font-weight: bold;
-
-    margin-bottom: 7px;
-
+.sms-subtitle {
+    font-size: 12px;
 }
 
 
 .form-group input {
-
-    width: 100%;
-
-    padding: 14px;
-
-    border: 1px solid #ccc;
-
-    border-radius: 9px;
-
-    outline: none;
+    padding: 13px;
 
     font-size: 16px;
-
-    transition: 0.2s;
-
 }
 
 
-.form-group input:focus {
+#otpCode {
+    letter-spacing: 5px;
 
-    border-color: #00a8ff;
-
-    box-shadow:
-        0 0 0 3px
-        rgba(0, 168, 255, 0.12);
-
+    font-size: 19px;
 }
 
+}
 
 /* ==========================================================
-   PASSWORD
-   ========================================================== */
+VERY SMALL PHONES
+========================================================== */
 
-.password-box {
+@media (max-width: 360px) {
 
-    position: relative;
-
+.login-page {
+    padding: 8px;
 }
 
 
-.password-box input {
-
-    padding-right: 50px;
-
+.login-card {
+    padding: 22px 14px;
 }
 
 
-.show-password {
-
-    position: absolute;
-
-    right: 5px;
-
-    top: 50%;
-
-    transform: translateY(-50%);
-
-    width: 42px;
-
-    height: 42px;
-
-    border: none;
-
-    background: transparent;
-
-    cursor: pointer;
-
-    font-size: 18px;
-
+.login-card h1 {
+    font-size: 23px;
 }
 
 
-/* ==========================================================
-   LOGIN OPTIONS
-   ========================================================== */
-
-.login-options {
-
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    gap: 10px;
-
-    margin: 5px 0 20px;
-
-    font-size: 13px;
-
-}
-
-
-.remember {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 6px;
-
-    color: #555;
-
-}
-
-
-.remember input {
-
-    accent-color: #00a8ff;
-
-}
-
-
-.forgot-link {
-
-    color: #008ed6;
-
-    text-decoration: none;
-
-    font-weight: bold;
-
-}
-
-
-.forgot-link:hover {
-
-    text-decoration: underline;
-
-}
-
-
-/* ==========================================================
-   LOGIN BUTTON
-   ========================================================== */
-
-.login-btn {
-
-    width: 100%;
-
-    min-height: 50px;
-
-    border: none;
-
-    border-radius: 10px;
-
-    background: #00a8ff;
-
-    color: #fff;
-
-    font-size: 17px;
-
-    font-weight: bold;
-
-    cursor: pointer;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    gap: 10px;
-
-    transition: 0.2s;
-
-}
-
-
-.login-btn:hover {
-
-    background: #008ed6;
-
-}
-
-
-.login-btn:active {
-
-    transform: scale(0.98);
-
-}
-
-
-.login-btn:disabled {
-
-    opacity: 0.65;
-
-    cursor: not-allowed;
-
-}
-
-
-/* ==========================================================
-   LOADER
-   ========================================================== */
-
-.button-loader {
-
-    display: none;
-
-    width: 19px;
-
-    height: 19px;
-
-    border: 3px solid
-        rgba(255, 255, 255, 0.45);
-
-    border-top-color: #fff;
-
-    border-radius: 50%;
-
-    animation:
-        loginSpin 0.8s linear infinite;
-
-}
-
-
-.login-btn.loading .button-loader {
-
-    display: inline-block;
-
-}
-
-
-@keyframes loginSpin {
-
-    to {
-
-        transform: rotate(360deg);
-
-    }
-
-}
-
-
-/* ==========================================================
-   SIGNUP LINK
-   ========================================================== */
-
-.signup-link {
-
-    text-align: center;
-
-    margin-top: 22px;
-
+.subtitle {
     font-size: 14px;
-
-    color: #555;
-
 }
 
 
-.signup-link a {
-
-    color: #008ed6;
-
-    font-weight: bold;
-
-    text-decoration: none;
-
-    margin-left: 5px;
-
+.login-divider {
+    margin: 19px 0;
 }
-
-
-.signup-link a:hover {
-
-    text-decoration: underline;
-
-}
-
-
-/* ==========================================================
-   HOME LINK
-   ========================================================== */
-
-.home-link {
-
-    display: block;
-
-    text-align: center;
-
-    margin-top: 20px;
-
-    color: #777;
-
-    font-size: 14px;
-
-    text-decoration: none;
-
-}
-
-
-.home-link:hover {
-
-    color: #008ed6;
-
-}
-
-
-/* ==========================================================
-   MOBILE
-   ========================================================== */
-
-@media (max-width: 500px) {
-
-    .login-page {
-
-        padding: 15px;
-
-        align-items: flex-start;
-
-    }
-
-
-    .login-card {
-
-        margin-top: 20px;
-
-        padding: 25px 18px;
-
-        border-radius: 14px;
-
-    }
-
-
-    .login-card h1 {
-
-        font-size: 25px;
-
-    }
-
-
-    .logo {
-
-        width: 75px;
-
-        height: 75px;
-
-    }
-
-
-    .login-options {
-
-        font-size: 12px;
-
-    }
 
 }

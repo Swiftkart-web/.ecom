@@ -1,836 +1,951 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
 
-<meta name="description"
-content="View your SwiftKart shopping cart, manage products and proceed to checkout.">
- <link rel="stylesheet" href="global.css">
-<title>My Cart | SwiftKart</title><link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="preconnect"
-      href="https://fonts.googleapis.com"><link rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"><style>
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
 
-/* =========================
+<meta
+    name="description"
+    content="View your SwiftKart shopping cart, manage products and proceed to checkout."
+>
+
+<link
+    rel="stylesheet"
+    href="./global.css"
+>
+
+<title>My Cart | SwiftKart</title>
+
+
+<!-- Font Awesome -->
+
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
+
+
+<!-- Google Fonts -->
+
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+>
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+>
+
+<style>
+
+/* =========================================================
    RESET
-========================= */
+========================================================= */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html{
-    scroll-behavior:smooth;
+html {
+    scroll-behavior: smooth;
 }
 
-body{
-    font-family:'Inter',Arial,sans-serif;
-    background:#f4f7f9;
-    color:#111827;
-    min-height:100vh;
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #f4f7f9;
+    color: #111827;
+    min-height: 100vh;
 }
 
 
-/* =========================
+/* =========================================================
    HEADER
-========================= */
+========================================================= */
 
-.header{
-    position:sticky;
-    top:0;
-    z-index:1000;
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 
-    height:64px;
+    height: 64px;
 
-    background:#fff;
+    background: #fff;
 
-    display:flex;
-    align-items:center;
+    display: flex;
+    align-items: center;
 
-    padding:0 15px;
+    padding: 0 15px;
 
-    border-bottom:1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
 
-    box-shadow:0 2px 10px rgba(0,0,0,.06);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
 }
 
-.header-left{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    flex:1;
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
 }
 
-.back-btn{
-    width:40px;
-    height:40px;
+.back-btn {
+    width: 40px;
+    height: 40px;
 
-    border:0;
-    background:#f1f5f9;
+    border: 0;
 
-    border-radius:50%;
+    background: #f1f5f9;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    border-radius: 50%;
 
-    cursor:pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    color:#111827;
-    font-size:17px;
+    cursor: pointer;
+
+    color: #111827;
+
+    font-size: 17px;
 }
 
-.logo{
-    display:flex;
-    align-items:center;
-    gap:8px;
-
-    text-decoration:none;
+.back-btn:hover {
+    background: #e2e8f0;
 }
 
-.logo-icon{
-    width:38px;
-    height:38px;
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 
-    background:#087cff;
-    color:#fff;
-
-    border-radius:50%;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    font-size:14px;
-    font-weight:800;
+    text-decoration: none;
 }
 
-.logo-text{
-    color:#111827;
+.logo-icon {
+    width: 38px;
+    height: 38px;
 
-    font-size:19px;
-    font-weight:800;
+    background: #087cff;
+    color: #fff;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+    font-weight: 800;
 }
 
-.cart-header{
-    position:relative;
+.logo-text {
+    color: #111827;
 
-    width:42px;
-    height:42px;
-
-    border:0;
-
-    background:#eef7ff;
-    color:#087cff;
-
-    border-radius:50%;
-
-    cursor:pointer;
-
-    font-size:18px;
+    font-size: 19px;
+    font-weight: 800;
 }
 
-.cart-count{
-    position:absolute;
+.cart-header {
+    position: relative;
 
-    top:-3px;
-    right:-3px;
+    width: 42px;
+    height: 42px;
 
-    min-width:19px;
-    height:19px;
+    border: 0;
 
-    padding:0 5px;
+    background: #eef7ff;
+    color: #087cff;
 
-    background:#ff3b30;
-    color:#fff;
+    border-radius: 50%;
 
-    border-radius:20px;
+    cursor: pointer;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    font-size: 18px;
+}
 
-    font-size:10px;
-    font-weight:700;
+.cart-header:hover {
+    background: #dceeff;
+}
+
+.cart-count {
+    position: absolute;
+
+    top: -3px;
+    right: -3px;
+
+    min-width: 19px;
+    height: 19px;
+
+    padding: 0 5px;
+
+    background: #ff3b30;
+    color: #fff;
+
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 10px;
+    font-weight: 700;
 }
 
 
-/* =========================
+/* =========================================================
    MAIN
-========================= */
+========================================================= */
 
-.container{
-    width:100%;
-    max-width:1100px;
+.container {
+    width: 100%;
+    max-width: 1100px;
 
-    margin:auto;
+    margin: auto;
 
-    padding:20px 15px 100px;
+    padding: 20px 15px 100px;
 }
 
-.page-title{
-    font-size:25px;
-    font-weight:800;
+.page-title {
+    font-size: 25px;
+    font-weight: 800;
 
-    margin-bottom:5px;
+    margin-bottom: 5px;
 }
 
-.page-subtitle{
-    color:#6b7280;
-    font-size:13px;
+.page-subtitle {
+    color: #6b7280;
 
-    margin-bottom:20px;
+    font-size: 13px;
+
+    margin-bottom: 20px;
 }
 
 
-/* =========================
+/* =========================================================
    EMPTY CART
-========================= */
+========================================================= */
 
-.empty-cart{
-    display:none;
+.empty-cart {
+    display: none;
 
-    background:#fff;
+    background: #fff;
 
-    border-radius:18px;
+    border-radius: 18px;
 
-    padding:55px 20px;
+    padding: 55px 20px;
 
-    text-align:center;
+    text-align: center;
 
-    box-shadow:0 3px 15px rgba(0,0,0,.05);
+    box-shadow: 0 3px 15px rgba(0, 0, 0, .05);
 }
 
-.empty-icon{
-    width:90px;
-    height:90px;
+.empty-icon {
+    width: 90px;
+    height: 90px;
 
-    margin:0 auto 20px;
+    margin: 0 auto 20px;
 
-    background:#eaf5ff;
-    color:#087cff;
+    background: #eaf5ff;
+    color: #087cff;
 
-    border-radius:50%;
+    border-radius: 50%;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    font-size:38px;
+    font-size: 38px;
 }
 
-.empty-cart h2{
-    font-size:20px;
-    margin-bottom:8px;
+.empty-cart h2 {
+    font-size: 20px;
+
+    margin-bottom: 8px;
 }
 
-.empty-cart p{
-    color:#6b7280;
-    font-size:14px;
+.empty-cart p {
+    color: #6b7280;
 
-    margin-bottom:22px;
+    font-size: 14px;
+
+    margin-bottom: 22px;
 }
 
-.shop-btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
+.shop-btn {
+    display: inline-flex;
 
-    gap:8px;
+    align-items: center;
+    justify-content: center;
 
-    background:#087cff;
-    color:#fff;
+    gap: 8px;
 
-    text-decoration:none;
+    background: #087cff;
+    color: #fff;
 
-    border-radius:10px;
+    text-decoration: none;
 
-    padding:12px 20px;
+    border-radius: 10px;
 
-    font-size:14px;
-    font-weight:700;
+    padding: 12px 20px;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.shop-btn:hover {
+    background: #006fe6;
 }
 
 
-/* =========================
+/* =========================================================
    CART LAYOUT
-========================= */
+========================================================= */
 
-.cart-layout{
-    display:grid;
+.cart-layout {
+    display: grid;
 
-    grid-template-columns:1fr 350px;
+    grid-template-columns: 1fr 350px;
 
-    gap:20px;
+    gap: 20px;
 
-    align-items:start;
+    align-items: start;
 }
 
-.cart-card{
-    background:#fff;
+.cart-card {
+    background: #fff;
 
-    border-radius:16px;
+    border-radius: 16px;
 
-    overflow:hidden;
+    overflow: hidden;
 
-    box-shadow:0 3px 15px rgba(0,0,0,.05);
+    box-shadow: 0 3px 15px rgba(0, 0, 0, .05);
 }
 
-.cart-card-header{
-    padding:16px;
+.cart-card-header {
+    padding: 16px;
 
-    border-bottom:1px solid #edf0f3;
+    border-bottom: 1px solid #edf0f3;
 
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-.cart-card-header strong{
-    font-size:16px;
+.cart-card-header strong {
+    font-size: 16px;
 }
 
-.clear-btn{
-    border:0;
-    background:none;
+.clear-btn {
+    border: 0;
 
-    color:#ef4444;
+    background: none;
 
-    font-size:12px;
-    font-weight:600;
+    color: #ef4444;
 
-    cursor:pointer;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.clear-btn:hover {
+    color: #dc2626;
 }
 
 
-/* =========================
+/* =========================================================
    CART ITEM
-========================= */
+========================================================= */
 
-.cart-item{
-    display:flex;
+.cart-item {
+    display: flex;
 
-    gap:14px;
+    gap: 14px;
 
-    padding:16px;
+    padding: 16px;
 
-    border-bottom:1px solid #edf0f3;
+    border-bottom: 1px solid #edf0f3;
 }
 
-.cart-item:last-child{
-    border-bottom:0;
+.cart-item:last-child {
+    border-bottom: 0;
 }
 
-.product-image{
-    width:95px;
-    height:95px;
+.product-image {
+    width: 95px;
+    height: 95px;
 
-    flex-shrink:0;
+    flex-shrink: 0;
 
-    background:#f7f8fa;
+    background: #f7f8fa;
 
-    border-radius:12px;
+    border-radius: 12px;
 
-    overflow:hidden;
+    overflow: hidden;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.product-image img{
-    width:100%;
-    height:100%;
+.product-image img {
+    width: 100%;
+    height: 100%;
 
-    object-fit:contain;
+    object-fit: contain;
 }
 
-.product-details{
-    flex:1;
-    min-width:0;
+.product-details {
+    flex: 1;
+
+    min-width: 0;
 }
 
-.product-name{
-    font-size:14px;
-    font-weight:700;
+.product-name {
+    font-size: 14px;
+    font-weight: 700;
 
-    line-height:1.4;
+    line-height: 1.4;
 
-    margin-bottom:5px;
+    margin-bottom: 5px;
 }
 
-.product-description{
-    font-size:11px;
-    color:#6b7280;
+.product-description {
+    font-size: 11px;
 
-    margin-bottom:7px;
+    color: #6b7280;
 
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
+    margin-bottom: 7px;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
 }
 
-.product-price{
-    display:flex;
-    align-items:center;
+.product-price {
+    display: flex;
 
-    gap:7px;
+    align-items: center;
 
-    margin-bottom:10px;
+    gap: 7px;
+
+    margin-bottom: 10px;
 }
 
-.current-price{
-    font-size:15px;
-    font-weight:800;
+.current-price {
+    font-size: 15px;
+
+    font-weight: 800;
 }
 
-.old-price{
-    color:#9ca3af;
+.old-price {
+    color: #9ca3af;
 
-    text-decoration:line-through;
+    text-decoration: line-through;
 
-    font-size:11px;
+    font-size: 11px;
 }
 
-.discount{
-    color:#16a34a;
+.discount {
+    color: #16a34a;
 
-    font-size:10px;
-    font-weight:700;
+    font-size: 10px;
+
+    font-weight: 700;
 }
 
-.item-bottom{
-    display:flex;
+.item-bottom {
+    display: flex;
 
-    align-items:center;
-    justify-content:space-between;
+    align-items: center;
 
-    gap:10px;
+    justify-content: space-between;
+
+    gap: 10px;
 }
 
-.quantity-box{
-    display:flex;
-    align-items:center;
+.quantity-box {
+    display: flex;
 
-    border:1px solid #dbe1e7;
+    align-items: center;
 
-    border-radius:8px;
+    border: 1px solid #dbe1e7;
 
-    overflow:hidden;
+    border-radius: 8px;
+
+    overflow: hidden;
 }
 
-.qty-btn{
-    width:29px;
-    height:29px;
+.qty-btn {
+    width: 29px;
+    height: 29px;
 
-    border:0;
+    border: 0;
 
-    background:#f8fafc;
+    background: #f8fafc;
 
-    cursor:pointer;
+    cursor: pointer;
 
-    font-size:13px;
+    font-size: 13px;
 }
 
-.qty-value{
-    width:30px;
-
-    text-align:center;
-
-    font-size:12px;
-    font-weight:700;
+.qty-btn:hover {
+    background: #e8eef5;
 }
 
-.item-actions{
-    display:flex;
-    gap:10px;
+.qty-value {
+    width: 30px;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    font-weight: 700;
 }
 
-.action-btn{
-    border:0;
-    background:none;
+.item-actions {
+    display: flex;
 
-    font-size:11px;
-
-    color:#6b7280;
-
-    cursor:pointer;
+    gap: 10px;
 }
 
-.action-btn:hover{
-    color:#087cff;
+.action-btn {
+    border: 0;
+
+    background: none;
+
+    font-size: 11px;
+
+    color: #6b7280;
+
+    cursor: pointer;
 }
 
-.remove-btn:hover{
-    color:#ef4444;
+.action-btn:hover {
+    color: #087cff;
+}
+
+.remove-btn:hover {
+    color: #ef4444;
 }
 
 
-/* =========================
+/* =========================================================
    SUMMARY
-========================= */
+========================================================= */
 
-.summary-card{
-    background:#fff;
+.summary-card {
+    background: #fff;
 
-    border-radius:16px;
+    border-radius: 16px;
 
-    padding:18px;
+    padding: 18px;
 
-    box-shadow:0 3px 15px rgba(0,0,0,.05);
+    box-shadow: 0 3px 15px rgba(0, 0, 0, .05);
 
-    position:sticky;
-    top:84px;
+    position: sticky;
+
+    top: 84px;
 }
 
-.summary-title{
-    font-size:17px;
-    font-weight:800;
+.summary-title {
+    font-size: 17px;
 
-    margin-bottom:17px;
+    font-weight: 800;
+
+    margin-bottom: 17px;
 }
 
-.summary-row{
-    display:flex;
+.summary-row {
+    display: flex;
 
-    justify-content:space-between;
+    justify-content: space-between;
 
-    gap:15px;
+    gap: 15px;
 
-    font-size:13px;
+    font-size: 13px;
 
-    margin-bottom:13px;
+    margin-bottom: 13px;
 }
 
-.summary-row span:first-child{
-    color:#6b7280;
+.summary-row span:first-child {
+    color: #6b7280;
 }
 
-.summary-row span:last-child{
-    font-weight:600;
+.summary-row span:last-child {
+    font-weight: 600;
 }
 
-.discount-row span:last-child{
-    color:#16a34a;
+.discount-row span:last-child {
+    color: #16a34a;
 }
 
-.delivery-free{
-    color:#16a34a !important;
+.delivery-free {
+    color: #16a34a !important;
 }
 
-.total-row{
-    border-top:1px dashed #d8dde3;
+.total-row {
+    border-top: 1px dashed #d8dde3;
 
-    padding-top:15px;
+    padding-top: 15px;
 
-    margin-top:5px;
+    margin-top: 5px;
 
-    font-size:16px;
+    font-size: 16px;
 }
 
-.total-row span:first-child{
-    color:#111827;
-    font-weight:800;
+.total-row span:first-child {
+    color: #111827;
+
+    font-weight: 800;
 }
 
-.total-row span:last-child{
-    font-size:19px;
-    font-weight:800;
+.total-row span:last-child {
+    font-size: 19px;
+
+    font-weight: 800;
 }
 
 
-/* =========================
+/* =========================================================
    COUPON
-========================= */
+========================================================= */
 
-.coupon-title{
-    font-size:13px;
-    font-weight:700;
+.coupon-title {
+    font-size: 13px;
 
-    margin:20px 0 8px;
+    font-weight: 700;
+
+    margin: 20px 0 8px;
 }
 
-.coupon-box{
-    display:flex;
-    gap:7px;
+.coupon-box {
+    display: flex;
+
+    gap: 7px;
 }
 
-.coupon-box input{
-    flex:1;
-    min-width:0;
+.coupon-box input {
+    flex: 1;
 
-    height:40px;
+    min-width: 0;
 
-    border:1px solid #d8dee6;
+    height: 40px;
 
-    border-radius:8px;
+    border: 1px solid #d8dee6;
 
-    padding:0 11px;
+    border-radius: 8px;
 
-    outline:none;
+    padding: 0 11px;
 
-    font-size:12px;
+    outline: none;
+
+    font-size: 12px;
 }
 
-.coupon-box input:focus{
-    border-color:#087cff;
+.coupon-box input:focus {
+    border-color: #087cff;
 }
 
-.apply-btn{
-    height:40px;
+.apply-btn {
+    height: 40px;
 
-    border:0;
+    border: 0;
 
-    padding:0 13px;
+    padding: 0 13px;
 
-    border-radius:8px;
+    border-radius: 8px;
 
-    background:#087cff;
-    color:#fff;
+    background: #087cff;
 
-    font-size:12px;
-    font-weight:700;
+    color: #fff;
 
-    cursor:pointer;
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
 }
 
-.coupon-message{
-    font-size:11px;
+.apply-btn:hover {
+    background: #006fe6;
+}
 
-    margin-top:7px;
+.coupon-message {
+    font-size: 11px;
 
-    min-height:14px;
+    margin-top: 7px;
+
+    min-height: 14px;
 }
 
 
-/* =========================
+/* =========================================================
    BUTTONS
-========================= */
+========================================================= */
 
-.checkout-btn{
-    width:100%;
-    height:48px;
+.checkout-btn {
+    width: 100%;
 
-    margin-top:20px;
+    height: 48px;
 
-    border:0;
+    margin-top: 20px;
 
-    border-radius:10px;
+    border: 0;
 
-    background:#ff9f00;
-    color:#111827;
+    border-radius: 10px;
 
-    font-size:14px;
-    font-weight:800;
+    background: #ff9f00;
 
-    cursor:pointer;
+    color: #111827;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    font-size: 14px;
 
-    gap:8px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
 }
 
-.continue-btn{
-    width:100%;
-    height:42px;
+.checkout-btn:hover {
+    background: #ffb52e;
+}
 
-    margin-top:10px;
+.continue-btn {
+    width: 100%;
 
-    border:1px solid #087cff;
+    height: 42px;
 
-    background:#fff;
-    color:#087cff;
+    margin-top: 10px;
 
-    border-radius:10px;
+    border: 1px solid #087cff;
 
-    font-size:12px;
-    font-weight:700;
+    background: #fff;
 
-    cursor:pointer;
+    color: #087cff;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.continue-btn:hover {
+    background: #eff6ff;
 }
 
 
-/* =========================
+/* =========================================================
    BENEFITS
-========================= */
+========================================================= */
 
-.benefits{
-    margin-top:15px;
+.benefits {
+    margin-top: 15px;
 
-    padding-top:15px;
+    padding-top: 15px;
 
-    border-top:1px solid #edf0f3;
+    border-top: 1px solid #edf0f3;
 }
 
-.benefit{
-    display:flex;
-    align-items:center;
+.benefit {
+    display: flex;
 
-    gap:10px;
+    align-items: center;
 
-    margin-bottom:12px;
+    gap: 10px;
+
+    margin-bottom: 12px;
 }
 
-.benefit:last-child{
-    margin-bottom:0;
+.benefit:last-child {
+    margin-bottom: 0;
 }
 
-.benefit-icon{
-    width:30px;
-    height:30px;
+.benefit-icon {
+    width: 30px;
+    height: 30px;
 
-    border-radius:50%;
+    flex-shrink: 0;
 
-    background:#eff6ff;
-    color:#087cff;
+    border-radius: 50%;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    background: #eff6ff;
 
-    font-size:12px;
+    color: #087cff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 12px;
 }
 
-.benefit-text{
-    font-size:11px;
-    color:#6b7280;
+.benefit-text {
+    font-size: 11px;
+
+    color: #6b7280;
 }
 
-.benefit-text strong{
-    display:block;
+.benefit-text strong {
+    display: block;
 
-    color:#111827;
+    color: #111827;
 
-    margin-bottom:2px;
+    margin-bottom: 2px;
 }
 
 
-/* =========================
+/* =========================================================
    TOAST
-========================= */
+========================================================= */
 
-.toast{
-    position:fixed;
+.toast {
+    position: fixed;
 
-    left:50%;
-    bottom:25px;
+    left: 50%;
 
-    transform:translate(-50%,120px);
+    bottom: 25px;
 
-    z-index:9999;
+    transform: translate(-50%, 120px);
 
-    background:#111827;
-    color:#fff;
+    z-index: 9999;
 
-    padding:12px 17px;
+    background: #111827;
 
-    border-radius:9px;
+    color: #fff;
 
-    font-size:12px;
-    font-weight:600;
+    padding: 12px 17px;
 
-    box-shadow:0 5px 20px rgba(0,0,0,.2);
+    border-radius: 9px;
 
-    transition:.3s;
+    font-size: 12px;
 
-    white-space:nowrap;
+    font-weight: 600;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
+
+    transition: .3s;
+
+    white-space: nowrap;
 }
 
-.toast.show{
-    transform:translate(-50%,0);
+.toast.show {
+    transform: translate(-50%, 0);
 }
 
 
-/* =========================
+/* =========================================================
    MOBILE
-========================= */
+========================================================= */
 
-@media(max-width:700px){
+@media (max-width: 700px) {
 
-    .container{
-        padding:17px 10px 90px;
+    .container {
+        padding: 17px 10px 90px;
     }
 
-    .cart-layout{
-        grid-template-columns:1fr;
+    .cart-layout {
+        grid-template-columns: 1fr;
     }
 
-    .summary-card{
-        position:static;
+    .summary-card {
+        position: static;
     }
 
-    .page-title{
-        font-size:22px;
+    .page-title {
+        font-size: 22px;
     }
 
-    .product-image{
-        width:82px;
-        height:82px;
+    .product-image {
+        width: 82px;
+        height: 82px;
     }
 
-    .cart-item{
-        gap:11px;
-        padding:13px;
+    .cart-item {
+        gap: 11px;
+        padding: 13px;
     }
 
-    .product-name{
-        font-size:13px;
+    .product-name {
+        font-size: 13px;
     }
 
-    .summary-card{
-        padding:16px;
+    .summary-card {
+        padding: 16px;
     }
 
 }
 
 
-/* =========================
+/* =========================================================
    SMALL PHONES
-========================= */
+========================================================= */
 
-@media(max-width:380px){
+@media (max-width: 380px) {
 
-    .logo-text{
-        font-size:17px;
+    .logo-text {
+        font-size: 17px;
     }
 
-    .back-btn{
-        width:36px;
-        height:36px;
+    .back-btn {
+        width: 36px;
+        height: 36px;
     }
 
-    .cart-header{
-        width:38px;
-        height:38px;
+    .cart-header {
+        width: 38px;
+        height: 38px;
     }
 
-    .product-image{
-        width:72px;
-        height:72px;
+    .product-image {
+        width: 72px;
+        height: 72px;
     }
 
-    .item-actions{
-        gap:5px;
+    .item-actions {
+        gap: 5px;
     }
 
-    .action-btn{
-        font-size:10px;
+    .action-btn {
+        font-size: 10px;
     }
 
 }
 
-</style></head><body><!-- =========================
+</style></head><body><!-- =====================================================
      HEADER
-========================= --><header class="header"><div class="header-left">
+===================================================== --><header class="header"><div class="header-left">
 
     <button
         class="back-btn"
-        onclick="goBack()"
-        aria-label="Go back">
+        id="backBtn"
+        aria-label="Go back"
+        type="button"
+    >
 
         <i class="fa-solid fa-arrow-left"></i>
 
@@ -839,7 +954,8 @@ body{
 
     <a
         href="store.html"
-        class="logo">
+        class="logo"
+    >
 
         <div class="logo-icon">
             SK
@@ -856,45 +972,45 @@ body{
 
 <button
     class="cart-header"
-    aria-label="Shopping cart">
+    aria-label="Shopping cart"
+    type="button"
+>
 
     <i class="fa-solid fa-cart-shopping"></i>
 
     <span
         class="cart-count"
-        id="headerCartCount">
-
+        id="headerCartCount"
+    >
         0
-
     </span>
 
 </button>
 
-</header><!-- =========================
+</header><!-- =====================================================
      MAIN
-========================= --><main class="container"><h1 class="page-title">
+===================================================== --><main class="container"><h1 class="page-title">
     My Cart
 </h1>
 
 
 <p
     class="page-subtitle"
-    id="cartSubtitle">
-
+    id="cartSubtitle"
+>
     Review your selected products before checkout.
-
 </p>
 
 
 
-<!-- =========================
+<!-- =================================================
      EMPTY CART
-========================= -->
+================================================= -->
 
 <section
     class="empty-cart"
-    id="emptyCart">
-
+    id="emptyCart"
+>
 
     <div class="empty-icon">
 
@@ -916,7 +1032,8 @@ body{
 
     <a
         href="store.html"
-        class="shop-btn">
+        class="shop-btn"
+    >
 
         <i class="fa-solid fa-bag-shopping"></i>
 
@@ -924,18 +1041,18 @@ body{
 
     </a>
 
-
 </section>
 
 
 
-<!-- =========================
+<!-- =================================================
      CART CONTENT
-========================= -->
+================================================= -->
 
 <section
     class="cart-layout"
-    id="cartContent">
+    id="cartContent"
+>
 
 
     <!-- CART ITEMS -->
@@ -952,7 +1069,9 @@ body{
 
             <button
                 class="clear-btn"
-                onclick="clearCart()">
+                id="clearCart"
+                type="button"
+            >
 
                 <i class="fa-solid fa-trash"></i>
 
@@ -965,14 +1084,13 @@ body{
 
         <div id="cartItems"></div>
 
-
     </div>
 
 
 
-    <!-- =========================
+    <!-- =================================================
          SUMMARY
-    ========================= -->
+    ================================================= -->
 
     <aside class="summary-card">
 
@@ -1061,12 +1179,15 @@ body{
                 type="text"
                 id="couponInput"
                 placeholder="Enter coupon code"
-                autocomplete="off">
+                autocomplete="off"
+            >
 
 
             <button
                 class="apply-btn"
-                onclick="applyCoupon()">
+                id="applyCoupon"
+                type="button"
+            >
 
                 Apply
 
@@ -1077,8 +1198,8 @@ body{
 
         <div
             class="coupon-message"
-            id="couponMessage">
-        </div>
+            id="couponMessage"
+        ></div>
 
 
 
@@ -1086,7 +1207,9 @@ body{
 
         <button
             class="checkout-btn"
-            onclick="goToCheckout()">
+            id="checkoutBtn"
+            type="button"
+        >
 
             <i class="fa-solid fa-lock"></i>
 
@@ -1100,7 +1223,9 @@ body{
 
         <button
             class="continue-btn"
-            onclick="continueShopping()">
+            id="continueShopping"
+            type="button"
+        >
 
             <i class="fa-solid fa-arrow-left"></i>
 
@@ -1123,6 +1248,7 @@ body{
 
                 </div>
 
+
                 <div class="benefit-text">
 
                     <strong>
@@ -1136,6 +1262,7 @@ body{
             </div>
 
 
+
             <div class="benefit">
 
                 <div class="benefit-icon">
@@ -1143,6 +1270,7 @@ body{
                     <i class="fa-solid fa-shield-halved"></i>
 
                 </div>
+
 
                 <div class="benefit-text">
 
@@ -1157,6 +1285,7 @@ body{
             </div>
 
 
+
             <div class="benefit">
 
                 <div class="benefit-icon">
@@ -1164,6 +1293,7 @@ body{
                     <i class="fa-solid fa-rotate-left"></i>
 
                 </div>
+
 
                 <div class="benefit-text">
 
@@ -1186,16 +1316,20 @@ body{
 
 </section>
 
-</main><!-- =========================
+</main><!-- =====================================================
      TOAST
-========================= --><div
+===================================================== --><div
     class="toast"
-    id="toast">SwiftKart
+    id="toast"
+>
+    SwiftKart
+</div><!-- =====================================================
+     FIREBASE / CART JAVASCRIPT
 
-</div><!-- =========================
-     CART JAVASCRIPT
-========================= -->
-<script type="module" src="Js/cart.js"></script>
-<script type="module" src="Js/global-settings.js"></script>
-</body>
-</html>
+     IMPORTANT:
+     cart.js is an ES module.
+     Do NOT remove type="module".
+===================================================== --><script
+    type="module"
+    src="./Js/cart.js"
+></script></body></html>

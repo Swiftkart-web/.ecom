@@ -1,158 +1,169 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8"><meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
 
-<meta name="theme-color" content="#00a8ff">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<title>SwiftKart</title>
+    <meta name="theme-color" content="#00a8ff">
 
-<!-- PWA -->
-<link rel="manifest" href="manifest.json">
+    <meta name="description"
+          content="SwiftKart - Your smart online shopping destination.">
 
-<style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
+    <title>SwiftKart</title>
 
-    html,
-    body {
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        background: #000;
-    }
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
 
-    body {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    #loaderVideo {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        background: #000;
-    }
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
 
-    /*
-     * Install button
-     */
-    #installApp {
-        position: fixed;
-        left: 50%;
-        bottom: 25px;
-        transform: translateX(-50%);
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-        display: none;
+        #loader {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
 
-        border: none;
-        border-radius: 999px;
+        #loadingVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
 
-        padding: 13px 22px;
+        #fallback {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #000;
+            color: white;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            z-index: 10000;
+        }
 
-        background: #00a8ff;
-        color: white;
+        #fallback p {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
 
-        font-size: 15px;
-        font-weight: 700;
+<body>
 
-        box-shadow: 0 5px 20px rgba(0,0,0,.35);
+    <!-- =========================
+         SWIFTKART LOADING SCREEN
+         ========================= -->
 
-        z-index: 9999;
-    }
+    <div id="loader">
 
-    #installApp:active {
-        transform: translateX(-50%) scale(.96);
-    }
-</style>
+        <video
+            id="loadingVideo"
+            autoplay
+            muted
+            playsinline
+            preload="auto"
+            aria-label="SwiftKart loading">
 
-</head><body><video
-    id="loaderVideo"
-    autoplay
-    muted
-    playsinline
-    preload="auto">
+            <source src="video/Loading.mp4" type="video/mp4">
 
-    <source
-        src="Video/Loadin.mp4"
-        type="video/mp4">
+        </video>
 
-</video>
+    </div>
 
-<!-- PWA install button -->
-<button id="installApp">
-    📲 Install SwiftKart
-</button>
+    <!-- Fallback -->
+    <div id="fallback">
+        <p>Loading SwiftKart...</p>
+    </div>
 
 
-<script>
-    (() => {
+    <script>
+        "use strict";
 
-        const video =
-            document.getElementById("loaderVideo");
+        const video = document.getElementById("loadingVideo");
+        const loader = document.getElementById("loader");
+        const fallback = document.getElementById("fallback");
 
-        const installButton =
-            document.getElementById("installApp");
-
-        let finished = false;
-
-        let deferredInstallPrompt = null;
+        let redirected = false;
 
         /*
-         * Maximum loader time.
-         * Prevents infinite loading.
+         * Redirect safely to settings.html
          */
-        const MAX_LOADING_TIME = 30000;
-
-
-        /* =====================================================
-           GO TO SETTINGS
-        ===================================================== */
-
         function goToSettings() {
 
-            if (finished) return;
+            if (redirected) return;
 
-            finished = true;
+            redirected = true;
 
-            window.location.href = "setting.html";
+            window.location.href = "settings.html";
         }
 
 
-        /* =====================================================
-           VIDEO FINISHED
-        ===================================================== */
-
-        video.addEventListener("ended", () => {
+        /*
+         * If the video cannot be loaded,
+         * immediately open settings.html.
+         */
+        video.addEventListener("error", function () {
             goToSettings();
         });
 
 
-        /* =====================================================
-           VIDEO ERROR
-        ===================================================== */
+        /*
+         * Check if the video source is actually available.
+         */
+        video.addEventListener("loadeddata", function () {
 
-        video.addEventListener("error", () => {
-            goToSettings();
+            fallback.style.display = "none";
+
+            video.play().catch(function () {
+                /*
+                 * Some browsers may block autoplay.
+                 * Because the video is muted, this normally
+                 * should not happen.
+                 */
+            });
+
         });
 
 
-        /* =====================================================
-           VIDEO STALLED
-        ===================================================== */
+        /*
+         * If video metadata cannot load,
+         * don't leave the user stuck forever.
+         */
+        video.addEventListener("stalled", function () {
 
-        video.addEventListener("stalled", () => {
-
-            setTimeout(() => {
+            setTimeout(function () {
 
                 if (
-                    !finished &&
-                    video.readyState < 3
+                    video.readyState === 0 &&
+                    !redirected
                 ) {
                     goToSettings();
                 }
@@ -162,168 +173,71 @@
         });
 
 
-        /* =====================================================
-           START VIDEO
-        ===================================================== */
+        /*
+         * When the loading video finishes,
+         * go to the main SwiftKart page.
+         *
+         * Change "dashboard.html" if your actual
+         * home page has another filename.
+         */
+        video.addEventListener("ended", function () {
 
-        function startVideo() {
+            if (redirected) return;
 
-            const playPromise = video.play();
+            redirected = true;
 
-            if (playPromise !== undefined) {
-
-                playPromise.catch(() => {
-                    goToSettings();
-                });
-
-            }
-        }
-
-
-        video.addEventListener(
-            "canplay",
-            startVideo
-        );
-
-
-        /* =====================================================
-           ABSOLUTE TIMEOUT
-        ===================================================== */
-
-        setTimeout(() => {
-
-            goToSettings();
-
-        }, MAX_LOADING_TIME);
-
-
-        /* =====================================================
-           EXTRA VIDEO CHECK
-        ===================================================== */
-
-        window.addEventListener("load", () => {
-
-            setTimeout(() => {
-
-                if (
-                    !finished &&
-                    video.readyState === 0
-                ) {
-                    goToSettings();
-                }
-
-            }, 5000);
+            window.location.href = "dashboard.html";
 
         });
 
 
-        /* =====================================================
-           PWA INSTALL PROMPT
-        ===================================================== */
+        /*
+         * Extra safety timeout.
+         *
+         * If the video never loads at all,
+         * don't keep the user stuck on the loader.
+         */
+        setTimeout(function () {
 
-        window.addEventListener(
-            "beforeinstallprompt",
-            (event) => {
-
-                /*
-                 * Stop browser from automatically
-                 * showing its own install prompt.
-                 */
-                event.preventDefault();
-
-                /*
-                 * Save the prompt for later.
-                 */
-                deferredInstallPrompt = event;
-
-                /*
-                 * Show our button.
-                 */
-                installButton.style.display = "block";
-
+            if (
+                video.readyState === 0 &&
+                !redirected
+            ) {
+                goToSettings();
             }
-        );
+
+        }, 10000);
 
 
-        /* =====================================================
-           INSTALL BUTTON CLICK
-        ===================================================== */
-
-        installButton.addEventListener(
-            "click",
-            async () => {
-
-                if (!deferredInstallPrompt) {
-                    return;
-                }
-
-                /*
-                 * Show native Android/Chrome
-                 * install dialog.
-                 */
-                deferredInstallPrompt.prompt();
-
-                /*
-                 * Wait for user's choice.
-                 */
-                const result =
-                    await deferredInstallPrompt.userChoice;
-
-                console.log(
-                    "SwiftKart install:",
-                    result.outcome
-                );
-
-                /*
-                 * Prompt can only be used once.
-                 */
-                deferredInstallPrompt = null;
-
-                /*
-                 * Hide button.
-                 */
-                installButton.style.display = "none";
-
-            }
-        );
-
-
-        /* =====================================================
-           SERVICE WORKER
-        ===================================================== */
-
+        /*
+         * Service Worker
+         *
+         * This will only register if service-worker.js
+         * exists in the same folder as index.html.
+         */
         if ("serviceWorker" in navigator) {
 
-            window.addEventListener(
-                "load",
-                () => {
+            window.addEventListener("load", function () {
 
-                    navigator.serviceWorker
-                        .register("Js/service-worker.js")
-                        .then((registration) => {
+                navigator.serviceWorker
+                    .register("Js/SK.js")
+                    .then(function () {
+                        console.log(
+                            "SwiftKart Service Worker registered."
+                        );
+                    })
+                    .catch(function (error) {
+                        console.log(
+                            "Service Worker registration failed:",
+                            error
+                        );
+                    });
 
-                            console.log(
-                                "SwiftKart Service Worker registered:",
-                                registration.scope
-                            );
-
-                        })
-                        .catch((error) => {
-
-                            console.error(
-                                "Service Worker registration failed:",
-                                error
-                            );
-
-                        });
-
-                }
-            );
+            });
 
         }
 
-    })();
-</script>
+    </script>
 
 </body>
 </html>

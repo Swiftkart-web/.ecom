@@ -1,33 +1,394 @@
-<!DOCTYPE html>
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#00a8ff">
+
+<meta name="description"
+      content="SwiftKart - Fast, Simple and Reliable Shopping">
+
+<title>SwiftKart</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #ffffff;
+    }
+
+    body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #loader {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    #loadingVideo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /*
+     * Fallback loader.
+     * Normally this stays hidden because the video loads.
+     */
+    #fallback {
+        position: absolute;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        background: #ffffff;
+    }
+
+    .logo {
+        font-family: Arial, sans-serif;
+        font-size: 34px;
+        font-weight: 800;
+        color: #00a8ff;
+        letter-spacing: -1px;
+    }
+
+    .dots {
+        display: flex;
+        gap: 7px;
+        margin-top: 18px;
+    }
+
+    .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #00a8ff;
+        animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .dot:nth-child(2) {
+        animation-delay: 0.15s;
+    }
+
+    .dot:nth-child(3) {
+        animation-delay: 0.30s;
+    }
+
+    @keyframes bounce {
+        0%,
+        80%,
+        100% {
+            transform: scale(0.6);
+            opacity: 0.5;
+        }
+
+        40% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+</style>
+
+</head><body>
+  <main id="loader">
+
+    <video
+        id="loadingVideo"
+        autoplay
+        muted
+        playsinline
+        preload="auto">
+
+        <source
+            src="video/Loading.mp4"
+            type="video/mp4">
+
+    </video>
+
+    <div id="fallback">
+
+        <div class="logo">
+            SwiftKart
+        </div>
+
+        <div class="dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+    /*
+     * =====================================================
+     * SWIFTKART LOADING PAGE
+     * =====================================================
+     *
+     * Video:
+     * video/Loading.mp4
+     *
+     * Main page:
+     * dashboard.html
+     *
+     * Safety:
+     * - Redirects when video ends
+     * - Redirects if video fails
+     * - Redirects if autoplay fails
+     * - Redirects after maximum timeout
+     * - Prevents redirect loops
+     * =====================================================
+     */
+
+    (() => {
+
+        "use strict";
+
+        const video = document.getElementById("loadingVideo");
+        const fallback = document.getElementById("fallback");
+
+        const NEXT_PAGE = "dashboard.html";
+
+        /*
+         * Maximum time the loader is allowed to remain visible.
+         * Even if the video gets stuck, SwiftKart will continue.
+         */
+        const MAX_LOADING_TIME = 10000;
+
+        let redirected = false;
+
+        function goToDashboard() {
+
+            /*
+             * Prevent multiple redirects.
+             */
+            if (redirected) {
+                return;
+            }
+
+            redirected = true;
+
+            /*
+             * Stop the video before leaving.
+             */
+            try {
+                video.pause();
+                video.removeAttribute("src");
+                video.load();
+            } catch (error) {
+                // Ignore cleanup errors.
+            }
+
+            /*
+             * Go to the main SwiftKart page.
+             */
+            window.location.replace(NEXT_PAGE);
+        }
+
+
+        function showFallback() {
+
+            /*
+             * If the video cannot work,
+             * show a simple SwiftKart loader temporarily.
+             */
+            if (fallback) {
+                fallback.style.display = "flex";
+            }
+        }
+
+
+        /*
+         * Video finished normally.
+         */
+        video.addEventListener("ended", () => {
+            goToDashboard();
+        });
+
+
+        /*
+         * Video failed to load.
+         */
+        video.addEventListener("error", () => {
+
+            showFallback();
+
+            /*
+             * Give the fallback a tiny moment to appear,
+             * then continue to dashboard.
+             */
+            setTimeout(goToDashboard, 300);
+
+        });
+
+
+        /*
+         * Video was unable to play.
+         */
+        video.addEventListener("stalled", () => {
+
+            /*
+             * Do not redirect immediately.
+             * The maximum timeout below handles it safely.
+             */
+
+        });
+
+
+        /*
+         * Try to start the video.
+         */
+        function startVideo() {
+
+            try {
+
+                const playPromise = video.play();
+
+                if (playPromise !== undefined) {
+
+                    playPromise.catch(() => {
+
+                        /*
+                         * Autoplay was blocked or video
+                         * could not start.
+                         */
+                        showFallback();
+
+                        setTimeout(goToDashboard, 300);
+
+                    });
+
+                }
+
+            } catch (error) {
+
+                showFallback();
+
+                setTimeout(goToDashboard, 300);
+
+            }
+        }
+
+
+        /*
+         * Start after the page has loaded.
+         */
+        if (document.readyState === "loading") {
+
+            document.addEventListener(
+                "DOMContentLoaded",
+                startVideo,
+                { once: true }
+            );
+
+        } else {
+
+            startVideo();
+
+        }
+
+
+        /*
+         * =================================================
+         * EMERGENCY TIMEOUT
+         * =================================================
+         *
+         * This is the most important protection.
+         *
+         * If Loading.mp4:
+         * - doesn't exist
+         * - has a wrong path
+         * - gets stuck
+         * - doesn't fire "ended"
+         * - has a browser problem
+         *
+         * SwiftKart will still continue.
+         */
+        setTimeout(() => {
+
+            goToDashboard();
+
+        }, MAX_LOADING_TIME);
+
+
+    })();
+</script>
+
+</body>
+</html>
+
+<><!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="A new web page">
-    <meta name="robots" content="index, follow">
-    <link rel="icon" href="favicon.ico">
-    <title>Document</title>
-    <style>
-        /* Minimal CSS Reset */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: system-ui, sans-serif; background: #fafbfc; color: #222; min-height: 100vh; line-height: 1.6; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+       <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    i{
+      background: #dd;
+      color: black;
+    }
+  </style>
 </head>
 <body>
-        <!-- Start building your page here -->
-<input type="text" id="search" list="people">
-<datalist id="people">
-   <option value="hi"></option>
-  <option value="hello"></option>
-   <option value="hi"></option>
-  <option value="hello"></option>
-   <option value="hi"></option>
-  <option value="hello"></option>
-   <option value="hi"></option>
-  <option value="hello"></option>
-  
-  
-</datalist>
+  <!-- Grid (Best for More Services) -->
+<i class="fa-solid fa-table-cells-large"></i>
+
+<!-- Apps -->
+<i class="fa-solid fa-grip"></i>
+
+<!-- Boxes / Services -->
+<i class="fa-solid fa-boxes-stacked"></i>
+
+<!-- Briefcase (Business Services) -->
+<i class="fa-solid fa-briefcase"></i>
+
+<!-- Layered Services -->
+<i class="fa-solid fa-layer-group"></i>
+
+<!-- Tools / Utilities -->
+<i class="fa-solid fa-screwdriver-wrench"></i>
+
+<!-- List -->
+<i class="fa-solid fa-list"></i>
+
+<!-- Ellipsis (More) -->
+<i class="fa-solid fa-ellipsis"></i>
+
+<!-- Ellipsis Vertical -->
+<i class="fa-solid fa-ellipsis-vertical"></i>
+
+<i class="fa-solid fa-list"></i>
+<i class="fa-solid fa-layer-group"></i>
+
+
+
+<h1>h</h1>
+<i class="fa-solid fa-boxes-stacked"></i>
 </body>
 </html>

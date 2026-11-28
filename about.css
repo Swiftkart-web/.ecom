@@ -1,0 +1,320 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  }
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: Arial, sans-serif;
+background: #f3faff;
+color: #1d2733;
+min-height: 100vh;
+}
+
+/* =========================
+HEADER
+========================= */
+
+.top-header {
+width: 100%;
+background: #00a8ff;
+color: white;
+box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.header-content {
+max-width: 900px;
+margin: auto;
+min-height: 65px;
+display: flex;
+align-items: center;
+padding: 0 18px;
+gap: 15px;
+}
+
+.header-content h1 {
+font-size: 21px;
+font-weight: 700;
+}
+
+.back-btn {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+text-decoration: none;
+transition: 0.2s;
+}
+
+.back-btn:hover {
+background: rgba(255, 255, 255, 0.18);
+}
+
+.back-btn i {
+font-size: 18px;
+}
+
+/* =========================
+MAIN
+========================= */
+
+.about-container {
+width: 92%;
+max-width: 760px;
+margin: 28px auto;
+}
+
+/* =========================
+ABOUT CARD
+========================= */
+
+.about-card {
+background: white;
+border-radius: 18px;
+padding: 28px 24px;
+box-shadow: 0 5px 22px rgba(0, 85, 130, 0.08);
+border: 1px solid #e3f3fb;
+}
+
+.about-icon {
+width: 65px;
+height: 65px;
+margin: 0 auto 14px;
+border-radius: 50%;
+background: #e6f7ff;
+color: #00a8ff;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.about-icon i {
+font-size: 28px;
+}
+
+.about-card h2 {
+text-align: center;
+font-size: 23px;
+margin-bottom: 20px;
+color: #17212b;
+}
+
+.about-card p {
+font-size: 15px;
+line-height: 1.75;
+color: #4b5965;
+margin-bottom: 17px;
+text-align: justify;
+}
+
+/* =========================
+MISSION
+========================= */
+
+.mission {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+margin-top: 22px;
+padding: 16px;
+background: #eaf8ff;
+border-left: 4px solid #00a8ff;
+border-radius: 10px;
+color: #075d86;
+font-size: 14px;
+line-height: 1.6;
+font-weight: 600;
+}
+
+.mission i {
+color: #00a8ff;
+font-size: 19px;
+margin-top: 2px;
+}
+
+/* =========================
+CONTACT
+========================= */
+
+.contact-card {
+margin-top: 20px;
+background: white;
+padding: 23px;
+border-radius: 18px;
+box-shadow: 0 5px 22px rgba(0, 85, 130, 0.08);
+border: 1px solid #e3f3fb;
+}
+
+.contact-card h2 {
+font-size: 19px;
+margin-bottom: 17px;
+color: #17212b;
+}
+
+.contact-card h2 i {
+color: #00a8ff;
+margin-right: 7px;
+}
+
+.contact-buttons {
+display: flex;
+flex-direction: column;
+gap: 11px;
+}
+
+.contact-btn {
+display: flex;
+align-items: center;
+gap: 15px;
+padding: 14px;
+border-radius: 12px;
+background: #f5fbfe;
+border: 1px solid #dceff7;
+text-decoration: none;
+color: #1d2733;
+transition: 0.2s;
+}
+
+.contact-btn:hover {
+transform: translateY(-1px);
+border-color: #00a8ff;
+background: #eefaff;
+}
+
+.contact-btn > i {
+width: 42px;
+height: 42px;
+border-radius: 50%;
+background: #dff5ff;
+color: #00a8ff;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 18px;
+}
+
+.contact-btn span {
+display: flex;
+flex-direction: column;
+gap: 3px;
+}
+
+.contact-btn strong {
+font-size: 15px;
+}
+
+.contact-btn small {
+color: #71808c;
+font-size: 12px;
+}
+
+.call-btn > i {
+color: #00a8ff;
+}
+
+/* =========================
+LEGAL
+========================= */
+
+.legal-card {
+margin-top: 20px;
+background: white;
+padding: 20px;
+border-radius: 18px;
+box-shadow: 0 5px 22px rgba(0, 85, 130, 0.08);
+border: 1px solid #e3f3fb;
+}
+
+.legal-card p {
+color: #596873;
+font-size: 14px;
+margin-bottom: 13px;
+}
+
+.legal-links {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.legal-links a {
+display: inline-flex;
+align-items: center;
+gap: 7px;
+padding: 10px 14px;
+border-radius: 9px;
+background: #eaf8ff;
+color: #007dbd;
+text-decoration: none;
+font-size: 13px;
+font-weight: 600;
+}
+
+.legal-links a:hover {
+background: #d8f2ff;
+}
+
+/* =========================
+FOOTER
+========================= */
+
+footer {
+text-align: center;
+padding: 20px 10px 30px;
+color: #81909b;
+font-size: 12px;
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+.header-content {
+    min-height: 58px;
+    padding: 0 13px;
+}
+
+.header-content h1 {
+    font-size: 19px;
+}
+
+.about-container {
+    width: 94%;
+    margin-top: 20px;
+}
+
+.about-card {
+    padding: 23px 18px;
+    border-radius: 15px;
+}
+
+.about-card h2 {
+    font-size: 21px;
+}
+
+.about-card p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.mission {
+    font-size: 13px;
+    padding: 13px;
+}
+
+.contact-card,
+.legal-card {
+    border-radius: 15px;
+    padding: 18px;
+}
+
+}

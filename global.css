@@ -154,7 +154,15 @@ body {
 body {
 
     background:
-        var(--swift-bg);
+        linear-gradient(
+            180deg,
+            rgba(255, 153, 51, 0.18) 0%,
+            rgba(255, 255, 255, 0.96) 45%,
+            rgba(255, 255, 255, 0.98) 60%,
+            rgba(19, 136, 8, 0.14) 100%
+        );
+
+    background-attachment: fixed;
 
     color:
         var(--swift-text);
@@ -167,10 +175,9 @@ body {
 
     transition:
 
-        background-color .25s ease,
+        background .25s ease,
 
         color .25s ease;
-
 }
 
 
@@ -282,7 +289,13 @@ textarea:focus {
         0 auto;
 
     background:
-        var(--swift-surface);
+    rgba(255, 255, 255, 0.82);
+
+backdrop-filter:
+    blur(8px);
+
+-webkit-backdrop-filter:
+    blur(8px);
 
     color:
         var(--swift-text);
@@ -1652,32 +1665,22 @@ body.dark-mode.theme-orange {
 @media (min-width: 431px) {
 
     body {
-       color: #000;
+
+        color: #000;
+
         background:
-            #dfe6e9;
+            linear-gradient(
+                180deg,
+                rgba(255, 153, 51, 0.22) 0%,
+                rgba(255, 255, 255, 0.95) 45%,
+                rgba(255, 255, 255, 0.98) 60%,
+                rgba(19, 136, 8, 0.18) 100%
+            );
+
+        background-attachment:
+            fixed;
 
     }
-
-
-    body.dark-mode {
-        color: #ffff;
-        background:
-            #090909;
-
-    }
-
-
-    .mobile {
-
-        border-radius:
-            20px 20px 0 0;
-
-        box-shadow:
-            0 10px 35px rgba(0,0,0,.15);
-
-    }
-
-}
 
 
 /* ==========================================================
