@@ -1,0 +1,675 @@
+
+/* =========================================
+   SwiftKart 404 - Premium Error Page
+   File: css/404.css
+========================================= */
+
+/* ---------- ROOT VARIABLES ---------- */
+
+:root {
+    --primary: #00a8ff;
+    --primary-dark: #0077ff;
+    --secondary: #6c63ff;
+
+    --bg: #f3f8ff;
+    --text: #172b4d;
+    --muted: #718096;
+
+    --card: rgba(255, 255, 255, 0.88);
+    --border: rgba(0, 168, 255, 0.15);
+
+    --shadow:
+        0 25px 70px rgba(0, 119, 255, 0.12),
+        0 5px 20px rgba(0, 0, 0, 0.04);
+
+    --radius: 28px;
+}
+
+/* ---------- RESET ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family:
+        "Inter",
+        "Poppins",
+        system-ui,
+        -apple-system,
+        sans-serif;
+
+    background: var(--bg);
+    color: var(--text);
+
+    overflow-x: hidden;
+}
+
+/* ---------- MAIN PAGE ---------- */
+
+.error-page {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 18px;
+
+    position: relative;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            rgba(0, 168, 255, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            rgba(108, 99, 255, 0.12),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #f8fbff,
+            #edf5ff,
+            #f7f9ff
+        );
+}
+
+/* ---------- BACKGROUND DECORATION ---------- */
+
+.error-page::before,
+.error-page::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    border-radius: 50%;
+    filter: blur(2px);
+
+    animation: float 8s ease-in-out infinite;
+}
+
+.error-page::before {
+    width: 220px;
+    height: 220px;
+
+    top: 8%;
+    left: 5%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0, 168, 255, 0.15),
+            rgba(108, 99, 255, 0.08)
+        );
+}
+
+.error-page::after {
+    width: 160px;
+    height: 160px;
+
+    bottom: 8%;
+    right: 7%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(108, 99, 255, 0.15),
+            rgba(0, 168, 255, 0.08)
+        );
+
+    animation-delay: -4s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(8deg);
+    }
+}
+
+/* ---------- ERROR CARD ---------- */
+
+.error-card {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 45px 40px;
+
+    text-align: center;
+
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    position: relative;
+    overflow: hidden;
+
+    animation: cardEnter 0.8s ease both;
+}
+
+.error-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            var(--secondary),
+            var(--primary)
+        );
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ---------- LOGO ---------- */
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+
+    color: var(--text);
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--primary-dark)
+        );
+
+    color: #fff;
+
+    font-size: 17px;
+    font-weight: 900;
+
+    box-shadow:
+        0 8px 20px rgba(0, 168, 255, 0.3);
+}
+
+/* ---------- 404 NUMBER ---------- */
+
+.error-number {
+    font-size: clamp(100px, 22vw, 190px);
+    font-weight: 950;
+
+    line-height: 0.95;
+    letter-spacing: -10px;
+
+    margin: 10px 0 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00c6ff 0%,
+            #0077ff 45%,
+            #6c63ff 100%
+        );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    filter:
+        drop-shadow(
+            0 12px 20px rgba(0, 119, 255, 0.12)
+        );
+
+    animation: numberFloat 4s ease-in-out infinite;
+}
+
+@keyframes numberFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* ---------- HEADING ---------- */
+
+.error-card h1 {
+    font-size: clamp(24px, 5vw, 34px);
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 15px;
+
+    color: #172b4d;
+}
+
+/* ---------- MESSAGE ---------- */
+
+.error-message {
+    max-width: 470px;
+    margin: 0 auto 25px;
+
+    color: var(--muted);
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ---------- URL BOX ---------- */
+
+.url-box {
+    width: 100%;
+
+    padding: 15px 18px;
+    margin-bottom: 28px;
+
+    background: #f1f7ff;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    transition:
+        background 0.3s,
+        border-color 0.3s;
+}
+
+.url-box:hover {
+    background: #e8f3ff;
+    border-color: rgba(0, 168, 255, 0.35);
+}
+
+#current-url {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- BUTTON GROUP ---------- */
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 14px;
+    flex-wrap: wrap;
+
+    margin-bottom: 35px;
+}
+
+.button-group button {
+    min-height: 52px;
+
+    padding: 14px 25px;
+
+    border: none;
+    border-radius: 14px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.button-group button:active {
+    transform: scale(0.96);
+}
+
+/* HOME BUTTON */
+
+.home-btn {
+    color: #fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00a8ff,
+            #0077ff
+        );
+
+    box-shadow:
+        0 8px 22px rgba(0, 119, 255, 0.25);
+}
+
+.home-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 13px 28px rgba(0, 119, 255, 0.35);
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+    color: #0077ff;
+
+    background: #edf6ff;
+
+    border: 1px solid rgba(0, 119, 255, 0.15) !important;
+}
+
+.back-btn:hover {
+    background: #dceeff;
+    transform: translateY(-3px);
+}
+
+/* ---------- SEARCH SECTION ---------- */
+
+.search-section {
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.search-section p {
+    margin-bottom: 15px;
+
+    color: #718096;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* SEARCH BOX */
+
+.search-box {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 7px;
+
+    background: #f7faff;
+
+    border: 1px solid #e1edff;
+    border-radius: 15px;
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+.search-box:focus-within {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 4px rgba(0, 168, 255, 0.1);
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 13px 12px;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: #9aa9bd;
+}
+
+/* SEARCH BUTTON */
+
+.search-box button {
+    padding: 13px 20px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: #0077ff;
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s,
+        transform 0.25s;
+}
+
+.search-box button:hover {
+    background: #005fe0;
+}
+
+.search-box button:active {
+    transform: scale(0.96);
+}
+
+/* ---------- QUICK LINKS ---------- */
+
+.quick-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 22px;
+
+    margin-top: 30px;
+}
+
+.quick-links a {
+    color: #718096;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    position: relative;
+
+    transition: color 0.25s;
+}
+
+.quick-links a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--primary);
+
+    border-radius: 10px;
+
+    transition: width 0.25s;
+}
+
+.quick-links a:hover {
+    color: #0077ff;
+}
+
+.quick-links a:hover::after {
+    width: 100%;
+}
+
+/* ---------- FOOTER ---------- */
+
+.error-card footer {
+    margin-top: 30px;
+    padding-top: 22px;
+
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+
+    color: #9aa9bd;
+
+    font-size: 12px;
+    letter-spacing: 0.2px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 600px) {
+    .error-page {
+        padding: 20px 14px;
+    }
+
+    .error-card {
+        padding: 35px 22px;
+
+        border-radius: 23px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .error-number {
+        letter-spacing: -6px;
+        margin: 15px 0 20px;
+    }
+
+    .error-card h1 {
+        font-size: 25px;
+    }
+
+    .error-message {
+        font-size: 14px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .button-group button {
+        width: 100%;
+    }
+
+    .search-box {
+        gap: 5px;
+    }
+
+    .search-box input {
+        font-size: 13px;
+        padding-left: 8px;
+    }
+
+    .search-box button {
+        padding: 13px 15px;
+    }
+
+    .quick-links {
+        gap: 18px;
+    }
+}
+
+/* ---------- SMALL PHONES ---------- */
+
+@media (max-width: 360px) {
+    .error-card {
+        padding: 30px 17px;
+    }
+
+    .error-number {
+        font-size: 115px;
+    }
+
+    .error-card h1 {
+        font-size: 22px;
+    }
+
+    .quick-links {
+        gap: 14px;
+    }
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
