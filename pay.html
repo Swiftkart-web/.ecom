@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#007bff">
+
+    <title>SwiftKart Pay</title>
+
+    <link rel="stylesheet" href="pay.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<header class="pay-header">
+    <a href="index.html" class="brand">
+        <span class="brand-icon">SK</span>
+        <span>SwiftKart <small>Pay</small></span>
+    </a>
+
+    <a href="cart.html" class="back-cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        Cart
+    </a>
+</header>
+
+<main class="payment-container">
+
+    <section class="welcome">
+        <div>
+            <span class="eyebrow">FAST • SIMPLE • SECURE</span>
+            <h1>Make your payment<span>.</span></h1>
+            <p>Choose your preferred payment method.</p>
+        </div>
+
+        <div class="welcome-icon">
+            <i class="fa-solid fa-wallet"></i>
+        </div>
+    </section>
+
+    <!-- Payment Summary -->
+    <section class="payment-summary">
+
+        <div class="summary-top">
+            <div>
+                <span class="muted">Total payable</span>
+                <h2 id="payAmount">₹0.00</h2>
+            </div>
+
+            <span class="order-badge">
+                <i class="fa-solid fa-shield-halved"></i>
+                Checkout
+            </span>
+        </div>
+
+        <div class="summary-line">
+            <span>Order amount</span>
+            <span id="orderAmount">₹0.00</span>
+        </div>
+
+        <div class="summary-line">
+            <span>Delivery</span>
+            <span id="deliveryAmount">₹0.00</span>
+        </div>
+
+        <div class="summary-line discount">
+            <span>Discount</span>
+            <span id="discountAmount">−₹0.00</span>
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-line total-line">
+            <span>Total</span>
+            <strong id="finalAmount">₹0.00</strong>
+        </div>
+
+    </section>
+
+    <!-- Payment Methods -->
+    <section class="methods-section">
+
+        <div class="section-heading">
+            <h2>Payment methods</h2>
+            <p>Select one to continue</p>
+        </div>
+
+        <div class="payment-methods">
+
+            <button class="method-card active"
+                    data-method="upi"
+                    type="button">
+
+                <span class="method-icon upi-icon">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </span>
+
+                <span class="method-info">
+                    <strong>UPI Payment</strong>
+                    <small>Google Pay, PhonePe, Paytm</small>
+                </span>
+
+                <span class="radio-circle"></span>
+            </button>
+
+            <button class="method-card"
+                    data-method="qr"
+                    type="button">
+
+                <span class="method-icon qr-icon">
+                    <i class="fa-solid fa-qrcode"></i>
+                </span>
+
+                <span class="method-info">
+                    <strong>Pay with QR</strong>
+                    <small>Scan using any UPI app</small>
+                </span>
+
+                <span class="radio-circle"></span>
+            </button>
+
+            <button class="method-card"
+                    data-method="cod"
+                    type="button">
+
+                <span class="method-icon cod-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </span>
+
+                <span class="method-info">
+                    <strong>Cash on Delivery</strong>
+                    <small>Pay when your order arrives</small>
+                </span>
+
+                <span class="radio-circle"></span>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- UPI Section -->
+    <section class="payment-panel" id="upiPanel">
+
+        <div class="panel-heading">
+            <h3><i class="fa-solid fa-bolt"></i> UPI Payment</h3>
+            <span class="live-badge">Instant</span>
+        </div>
+
+        <label for="upiId">Merchant UPI ID</label>
+
+        <input type="text"
+               id="upiId"
+               placeholder="merchant@upi"
+               autocomplete="off">
+
+        <p class="input-help">
+            Enter your store's verified merchant UPI ID.
+        </p>
+
+        <button class="pay-button" id="upiPayBtn">
+            Continue to UPI
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+    </section>
+
+    <!-- QR Section -->
+    <section class="payment-panel hidden" id="qrPanel">
+
+        <div class="panel-heading">
+            <h3><i class="fa-solid fa-qrcode"></i> QR Payment</h3>
+        </div>
+
+        <div class="qr-placeholder">
+            <i class="fa-solid fa-qrcode"></i>
+            <p>Merchant QR code will appear here</p>
+        </div>
+
+        <p class="input-help">
+            Add your official merchant QR image here.
+            Do not use a personal or unverified QR.
+        </p>
+
+    </section>
+
+    <!-- COD Section -->
+    <section class="payment-panel hidden" id="codPanel">
+
+        <div class="cod-message">
+            <div class="cod-check">
+                <i class="fa-solid fa-box"></i>
+            </div>
+
+            <h3>Pay after delivery</h3>
+
+            <p>
+                You can pay the delivery partner when
+                your SwiftKart order arrives.
+            </p>
+        </div>
+
+        <button class="pay-button" id="codBtn">
+            Confirm Cash on Delivery
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+    </section>
+
+    <!-- Security Note -->
+    <div class="security-note">
+        <i class="fa-solid fa-lock"></i>
+
+        <span>
+            Never share your UPI PIN, OTP or banking password.
+            SwiftKart will never ask for them.
+        </span>
+    </div>
+
+    <footer class="pay-footer">
+        <div class="footer-logo">
+            <span class="brand-icon">SK</span>
+            SwiftKart
+        </div>
+
+        <p>© <span id="year"></span> SwiftKart. All rights reserved.</p>
+    </footer>
+
+</main>
+
+<script src="js/pay.js"></script>
+
+</body>
+  </html>
+  
