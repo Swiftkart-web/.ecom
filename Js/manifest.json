@@ -1,13 +1,13 @@
 {
-  "name": "SwiftKart",
+  "name": "SwiftKartco",
   "short_name": "SwiftKart",
-  "start_url": "Index.html",
+  "start_url": "index.html",
   "display": "standalone",
   "background_color": "#00a2ead8",
   "theme_color": "#aaea00ac",
   "icons": [
     {
-      "src": "Images/logo.jpg",
+      "src": "./images/logo.jpg",
       "sizes": "192x192",
       "type": "image/jpeg"
     }
