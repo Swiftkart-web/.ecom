@@ -12,6 +12,56 @@
    - LocalStorage cache
    ========================================================== */
 
+let deferredInstallPrompt = null;
+
+const installButton =
+    document.getElementById("installSwiftKart");
+
+window.addEventListener("beforeinstallprompt", function(event) {
+    event.preventDefault();
+
+    deferredInstallPrompt = event;
+
+    installButton.innerHTML =
+        '<i class="fas fa-download"></i> Install App';
+});
+
+installButton.addEventListener("click", async function() {
+
+    if (deferredInstallPrompt) {
+
+        deferredInstallPrompt.prompt();
+
+        const result =
+            await deferredInstallPrompt.userChoice;
+
+        if (result.outcome === "accepted") {
+            installButton.innerHTML =
+                '<i class="fas fa-check"></i> Installing...';
+        }
+
+        deferredInstallPrompt = null;
+
+    } else {
+
+        alert(
+            "To install SwiftKart:\n\n" +
+            "1. Open this website in Chrome.\n" +
+            "2. Tap the three-dot menu (⋮).\n" +
+            "3. Select Install app or Add to Home screen."
+        );
+
+    }
+
+});
+
+window.addEventListener("appinstalled", function() {
+    installButton.innerHTML =
+        '<i class="fas fa-check"></i> App Installed';
+
+    installButton.disabled = true;
+});
+
 import {
     getAuth,
     onAuthStateChanged
