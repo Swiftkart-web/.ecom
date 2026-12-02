@@ -1,15 +1,24 @@
 {
-  "name": "SwiftKartco",
+  "name": "SwiftKart",
   "short_name": "SwiftKart",
-  "start_url": "index.html",
+  "description": "SwiftKart online shopping",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#00a2ead8",
-  "theme_color": "#aaea00ac",
+  "background_color": "#064eaa",
+  "theme_color": "#064eaa",
   "icons": [
     {
-      "src": "./images/logo.jpg",
+      "src": "./swiftkart-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./swiftkart-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
