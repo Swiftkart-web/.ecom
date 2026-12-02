@@ -2,7 +2,7 @@ const CACHE_NAME = "swiftkart-pwa-v1";
 const CORE_FILES = [
   "./",
   "./index.html",
-  "./manifest.json",
+  " manifest.json",
   "./swiftkart-192.png",
   "./swiftkart-512.png"
 ];
