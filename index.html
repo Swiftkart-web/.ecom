@@ -122,7 +122,7 @@
   function goToDashboard() {
     if (redirected) return;
     redirected = true;
-    window.location.replace("./dashboard.html");
+    window.location.replace("dashboard.html");
   }
 
   // Redirect after the loading animation has been visible for 3 seconds.
@@ -131,7 +131,7 @@
   // Keep the existing SwiftKart service-worker registration.
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("./Js/SK.js")
+      navigator.serviceWorker.register("Js/SK.js")
         .then(function () {
           console.log("SwiftKart Service Worker registered.");
         })
