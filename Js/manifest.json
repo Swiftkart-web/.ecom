@@ -9,9 +9,9 @@
   "theme_color": "#064eaa",
   "icons": [
     {
-      "src": "../swiftkart-icon.svg",
+      "src": "../Images/swiftkart-192.png",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
