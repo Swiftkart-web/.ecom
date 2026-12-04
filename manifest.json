@@ -2,14 +2,14 @@
   "name": "SwiftKart",
   "short_name": "SwiftKart",
   "description": "SwiftKart online shopping",
-  "start_url": "../index.html",
+  "start_url": "index.html",
   "scope": "../",
   "display": "standalone",
   "background_color": "#ded8cc",
   "theme_color": "#064eaa",
   "icons": [
     {
-      "src": "../Images/swiftkart-192.png",
+      "src": "Images/swiftkart-192.png",
       "sizes": "any",
       "type": "image/png",
       "purpose": "any"
